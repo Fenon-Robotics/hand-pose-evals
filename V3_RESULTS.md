@@ -2,7 +2,7 @@
 
 **78 windows, 5,603 decoded frames, five datasets.** v3 improved GigaHands position accuracy and reduced some hand-overlap flips. Crossings did not improve. On the eight additional EHLE sessions, both recall and side stability were worse. Keep v2 forward depth as the reference for general tracking.
 
-[Reproduce the experiment](V3.md) · [56 target rows in CSV](HART21_V3.csv) · [HART-21 results](https://humynlabs.ai/humyn-hart-21)
+[Reproduce the experiment](FENHANDS.md) · [56 target rows in CSV](HART21_V3.csv) · [HART-21 results](https://humynlabs.ai/humyn-hart-21)
 
 These are local comparisons with the previous ensemble. Humyn’s 3,148 clips, 28 slices, ground truth, scoring configuration and paired outputs were unavailable. The local samples and the 3D diagnostic differ from Humyn’s protocol. No head-to-head win is established. EgoStandard and Ego-Exo4D still require provider access.
 

@@ -16,11 +16,11 @@ trap 'rm -f "$work"/{vidi,ego,fah,reverse,base,extra,extra.partial}.npz; rmdir "
 ../gpu.sh python infer.py "$video" "$camera" "$work/vidi.npz" --reverse "$work/reverse.npz"
 ./nv_run.sh nv_hand.py "$video" "$camera" "$work/ego.npz" --weights nv_residual.npz
 ./fah_run.sh fah_hand.py "$video" "$camera" "$work/fah.npz"
-mode=$(python tracking_v3.py "$work")
+mode=$(python fenhands.py "$work")
 case "$mode" in
     contact) ./nv_run.sh observed_boxes.py "$video" "$work/fah.npz" "$work/extra.npz" ;;
     views) ./fah_run.sh view_ensemble.py "$video" "$work/fah.npz" "$work/extra.npz" ;;
     standard) ;;
     *) echo "Unknown camera route $mode" >&2; exit 1 ;;
 esac
-python tracking_v3.py "$work" --output "$output"
+python fenhands.py "$work" --output "$output"

@@ -3,7 +3,7 @@
 import argparse, json
 from pathlib import Path
 import numpy as np
-from tracking_v3 import baseline, enhance, load, route
+from fenhands import baseline, enhance, load, route
 from blend import check_pair, files
 from studio_pose import margin_diagnostic
 from benchmark_v2 import (
@@ -182,7 +182,7 @@ def run(out, groups, only=None):
             f: digest(Path(f))
             for f in [
                 "contact_tracking.py",
-                "tracking_v3.py",
+                "fenhands.py",
                 "studio_pose.py",
                 "studio_pose.npz",
                 "view_ensemble.py",
@@ -217,7 +217,7 @@ def official(out, paths):
         dest = out / "ehle" / label
         dest.mkdir(parents=True, exist_ok=True)
         system = dict(
-            name="v2 forward depth" if label == "previous" else "v3",
+            name="v2 forward depth" if label == "previous" else "FenHands",
             score_threshold=0.05,
             outputs=dict(
                 score=True, side=True, owner="wearer_only", track_id=True, kp2d=True

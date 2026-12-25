@@ -1,25 +1,42 @@
-# Hand pose evaluations
+# FenHands
 
-[Read the evaluation](https://fenon-robotics.github.io/hand-pose-evals/) · [Benchmark report](V3_RESULTS.md) · [All 56 comparisons](HART21_V3.csv) · [Run the model](V3.md)
+[Read the evaluation](https://fenon-robotics.github.io/hand-pose-evals/) · [Download 56 benchmark comparisons](docs/fenhands.csv) · [Tracking and calibration](FENHANDS.md)
 
-The v3 ensemble combines ViDiHand2, NVIDIA EgoHand-v1 and FAH-H. The evaluation covers 78 windows on five datasets. The HART-21 values come from Humyn’s publication and use different evaluation clips. The implementation uses the GPU environment and separately obtained inputs documented below.
+FenHands takes one calibrated RGB video and predicts 21 joints for each hand. It uses ViDiHand2, NVIDIA EgoHand-v1 and FAH-H together, then tracks left and right hands across the clip. A single inference command selects the processing path from camera calibration. The model uses future frames and processes the video offline.
+
+We evaluated FenHands on 78 windows and 5,603 frames across five datasets. Humyn’s published HART-21 results use different clips and scoring. We have no paired ranking or local measurements for EgoStandard and Ego-Exo4D.
+
+## Run FenHands
+
+Use the [configured GPU environment](FENHANDS.md#run-on-this-host) with the required model weights, MANO template and GPU lock. The repository includes the local calibration parameters. Upstream assets and datasets require separate access. FAH limits use to noncommercial research.
+
+```bash
+./fenhands.sh input.mp4 camera.npz output.npz
+```
+
+Supply a short, rectified clip with constant calibration. The camera file contains the 3×3 intrinsic matrix `K` in decoded pixels, `size` in width–height order, increasing `frame_ids` and `fps`. Choose a new output filename. Check `valid` before using `xyz` in camera metres or `xy` in pixels. The first slot is the anatomical left hand, the second is the right. Joint zero is the wrist.
 
 ## Preview the evaluation page
 
-The `docs` directory contains the static article, a replay of predicted 2D joints and the comparison CSV. Open `docs/index.html` or run the following from the checkout.
+The article builds from the checked-in metrics, timings and predicted joint replays. Python 3.10 or later is sufficient for the static build.
 
 ```sh
 python3 tools/build_evals.py
 python3 -m http.server 8000 --directory docs
 ```
 
-Visit `http://localhost:8000`. GitHub Pages serves the `/docs` directory of the `main` branch. To refresh the published tables after reproducing the evaluation, export the CSV with `report_v3.py` and run `python3 tools/build_evals.py --refresh runs/v3`. Source footage, reference annotations, upstream backbone weights and the licensed MANO template are acquired separately. The small NPZ files at the root contain the local calibration parameters.
+Open [the local preview](http://localhost:8000). GitHub Pages serves `docs` from the main branch. After [reproducing the measurements](FENHANDS.md#reproduce-the-measurements) in the GPU environment, pass the completed run directory to rebuild the measurements and replays. The two full-process timings are recorded separately in [tools/timings.json](tools/timings.json).
 
-## Model and evaluation history
+```bash
+source activate.sh
+python tools/build_evals.py --refresh runs/fenhands
+python tools/render_hand_replay.py runs/fenhands docs/assets
+```
 
-See the [v3 contact and studio experiment](V3.md) and [78-window results](V3_RESULTS.md). Use [bidirectional tracking v2 with forward depth](TRACKING.md) as the general tracking reference. See the [paired rerun and limitations](TRACKING_RESULTS.md). The [original three-model estimator](FUSION.md) and [v1 results](FUSION_RESULTS.md) remain available.
+<details>
+<summary>Earlier experiments, environment setup and dataset preparation</summary>
 
-See the [NVIDIA implementation and combined model](NVIDIA.md) and [paired pilot results](NV_RESULTS.md).
+The following instructions document the component experiments. Use [fenhands.sh](fenhands.sh) for the full model. The [paired research report](V3_RESULTS.md), [tracking experiments](TRACKING.md), [fusion experiments](FUSION.md) and [NVIDIA setup](NVIDIA.md) record how the components were evaluated.
 
 Research prototype for the [HART-21 comparison](https://humynlabs.ai/humyn-hart-21). The model takes one rectified RGB video and a pinhole camera and returns two anatomical hand slots, 21 metric camera-space joints, projections, confidence and validity for each frame. The frozen video backbone comes from [ViDiHand2 via Fenon](https://github.com/Fenon-Robotics/ViDiHand-fenon/tree/27e4eda6b485eb8395a354e5e9d16cf129e5dae1). The local residual checkpoint is trained separately. See [measured results](RESULTS.md) and [published targets](published.json).
 
@@ -116,3 +133,5 @@ After observing a two-hand failure on InterHand2.6M, I ran an alternative that u
 ```bash
 CUDA_VISIBLE_DEVICES="" __EGL_VENDOR_LIBRARY_FILENAMES=/usr/share/glvnd/egl_vendor.d/50_mesa.json LIBGL_ALWAYS_SOFTWARE=1 python narrow.py data/external/InterHand2.6M runs/narrow
 ```
+
+</details>
