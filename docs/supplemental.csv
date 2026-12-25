@@ -1,0 +1,5 @@
+dataset,local_sample,fps,windows,frames,matched_hands,reference_hands,recall,pa_mpjpe_mm,mpjpe_mm,box_ap50,pck2d,pck20,scope
+HOT3D,Quest 3,30,6,246,469,469,1.0,9.740004688988197,29.102678166004637,0.920413917035727,0.8534395690719335,0.5651442037930647,Labeled Quest 3 training split. Central windows from the left monochrome camera.
+HOT3D,Hard clips,30,7,287,465,465,1.0,8.097359736152436,22.682334087761564,0.9999953851123725,0.9653650254668931,0.6234295415959253,Labeled Aria training split. Six local difficulty selections and an easier control.
+InterHand2.6M,10 camera minutes,1,20,600,544,549,0.9908925318761385,7.694235325979907,30.227808514210082,0.7614652273041785,0.8858211101524303,0.36305243984277635,"First 20 views from the one-hour sample, one frame per second."
+InterHand2.6M,60 camera minutes,1,120,3600,3172,3242,0.9784083898827884,7.737185815656395,31.54785235773093,0.74792679047765,0.8640377934348518,0.38046689827591806,"120 views, one frame per second. Includes multiple cameras filming the same actions."

@@ -8,6 +8,8 @@ We evaluated FenHands on 78 windows and 5,603 frames across five datasets. Humyn
 
 ## Compare the results
 
+The [supplemental evaluation](SLICES.md) covers HOT3D hard cases, HOT3D Quest 3 and two nested InterHand2.6M samples at 1 Hz. It adds four local shape measurements without changing the original dataset averages.
+
 The [published HART-21 benchmark](https://humynlabs.ai/humyn-hart-21) supplies the comparison systems, 20 shape estimates and available 95% intervals. [Local slice assignments](tools/shape_groups.py) group explicit tasks and verified Aria recordings. We weight each local shape error by the number of matched hands. Empty comparisons have no corresponding local measure. The GigaHands estimate pools five demo windows and ten studio windows.
 
 Two extra EgoDex measurements use the central 41 frames of test clip 0 for cloth folding and piano. They appear only in the shape table. To reproduce them from the public EgoDex test archive, run the following in the configured GPU environment. Use a fresh directory under `runs/egodex_slices` to avoid reusing cached predictions.

@@ -6,6 +6,7 @@ https://humynlabs.ai/humyn-hart-21. No HART-21 predictions are available.
 
 import csv
 import json
+import math
 from html import escape
 from pathlib import Path
 
@@ -155,7 +156,7 @@ def datasets(table):
 
 def heat_cell(value, note):
     if value is None:
-        return '<td class="missing" aria-label="No local measurement">—</td>'
+        return '<td class="missing" aria-label="Dataset access required"><a href="#access">Access required</a></td>'
     t = min(1, max(0, (float(value) - 4) / 11))
     color = tuple(
         round(a + (b - a) * t) for a, b in zip((255, 242, 234), (255, 105, 53))
@@ -163,8 +164,128 @@ def heat_cell(value, note):
     return f'<td style="background:rgb{color}"><b>{float(value):.2f} mm</b><small>{note}</small></td>'
 
 
+SUPPLEMENTAL = {
+    "hard": (
+        "HOT3D",
+        "Hard clips",
+        30,
+        "Labeled Aria training split. Six local difficulty selections and an easier control.",
+    ),
+    "quest": (
+        "HOT3D",
+        "Quest 3",
+        30,
+        "Labeled Quest 3 training split. Central windows from the left monochrome camera.",
+    ),
+    "ten": (
+        "InterHand2.6M",
+        "10 camera minutes",
+        1,
+        "First 20 views from the one-hour sample, one frame per second.",
+    ),
+    "hour": (
+        "InterHand2.6M",
+        "60 camera minutes",
+        1,
+        "120 views, one frame per second. Includes multiple cameras filming the same actions.",
+    ),
+}
+
+
+def supplemental(sources):
+    rows = [
+        [
+            "dataset",
+            "local_sample",
+            "fps",
+            "windows",
+            "frames",
+            "matched_hands",
+            "reference_hands",
+            "recall",
+            "pa_mpjpe_mm",
+            "mpjpe_mm",
+            "box_ap50",
+            "pck2d",
+            "pck20",
+            "scope",
+        ]
+    ]
+    individual = [
+        [
+            "window",
+            "local_group",
+            "frames",
+            "matched_hands",
+            "reference_hands",
+            "pa_mpjpe_mm",
+        ]
+    ]
+    for batch in ("hot", "inter"):
+        run = json.loads((HERE / f"{batch}_results.json").read_text())
+        for name, item in run["windows"].items():
+            individual.append(
+                [
+                    name,
+                    " + ".join(item["slices"]),
+                    item["frames"],
+                    item["matches"],
+                    item["references"],
+                    item["pa_mpjpe_mm"],
+                ]
+            )
+        for key, totals in run["totals"].items():
+            ds, label, fps, scope = SUPPLEMENTAL[key]
+            windows = [
+                dict(source=name, **item)
+                for name, item in run["windows"].items()
+                if key in item["slices"]
+            ]
+            sources[key] = windows
+            for name, col in [
+                ("frames", "frames"),
+                ("matches", "matched"),
+                ("references", "references"),
+            ]:
+                if sum(w[name] for w in windows) != totals[col]:
+                    raise ValueError(f"{key}: inconsistent {col}")
+            if not math.isclose(
+                sum(w["matches"] * (w["pa_mpjpe_mm"] or 0) for w in windows),
+                totals["matched"] * totals["pa_mpjpe_mm"],
+            ):
+                raise ValueError(f"{key}: inconsistent matched-hand error")
+            rows.append(
+                [
+                    ds,
+                    label,
+                    fps,
+                    len(windows),
+                    *[
+                        totals[k]
+                        for k in (
+                            "frames",
+                            "matched",
+                            "references",
+                            "recall",
+                            "pa_mpjpe_mm",
+                            "mpjpe_mm",
+                            "box_ap50",
+                            "pck2d",
+                            "pck20",
+                        )
+                    ],
+                    scope,
+                ]
+            )
+    write_csv(
+        "supplemental.csv", [rows[0], *sorted(rows[1:], key=lambda r: (r[0], r[4]))]
+    )
+    write_csv("slice-windows.csv", individual)
+
+
 def heatmap(s):
     sources = s["shape_groups"].copy()
+    supplemental(sources)
     extra = json.loads((HERE / "egodex_slices.json").read_text())
     sources.update({k: [v] for k, v in extra.items()})
     with (HERE / "hart_shape.csv").open() as f:
@@ -188,6 +309,8 @@ def heatmap(s):
         ]
     ]
     sections = []
+    measured = 0
+    ahead = 0
     for ds in dict.fromkeys(r["dataset"] for r in records):
         lines = []
         for rec in records:
@@ -207,29 +330,26 @@ def heatmap(s):
             )
             interval = f"[{lo}, {hi}]" if lo else "No interval"
             note = f'{len(rows)} window{"s" if len(rows)!=1 else ""} · {n:,} matches'
-            if key in extra:
+            if local is not None:
+                measured += 1
+                ahead += int(local < float(hart))
+            if key in SUPPLEMENTAL:
+                scope = SUPPLEMENTAL[key][3]
+                note = f"{n:,}/{refs:,} matched · {SUPPLEMENTAL[key][2]}&nbsp;Hz"
+            elif key in extra:
                 note += " *"
-            if key == "studio":
-                note = "15 windows · pooled"
+                scope = "Supplemental EgoDex test window"
+            elif key == "studio":
+                note = f"{len(rows)} windows · pooled"
+                scope = "Pooled demo and studio windows, different sampling"
+            elif key == "aria":
+                scope = "Fitted landmarks, different samples"
+            elif not rows:
+                scope = "Dataset access required"
+            else:
+                scope = "Local task grouping, different samples"
             lines.append(
                 f'<tr><th scope="row">{escape(label)}</th>{heat_cell(hart,interval)}{heat_cell(local,note)}</tr>'
-            )
-            scope = (
-                "No equivalent local sample"
-                if not rows
-                else (
-                    "Supplemental EgoDex test window"
-                    if key in extra
-                    else (
-                        "Pooled demo and studio windows, different sampling"
-                        if key == "studio"
-                        else (
-                            "Fitted landmarks, different samples"
-                            if key == "aria"
-                            else "Local task grouping, different samples"
-                        )
-                    )
-                )
             )
             out.append(
                 [
@@ -251,14 +371,19 @@ def heatmap(s):
         )
     write_csv("shape-slices.csv", out)
     return (
-        '<table class="heatmap" aria-label="Hand shape error by 3D slice"><thead><tr>'
-        '<th scope="col">3D slice</th><th scope="col">Humyn HART-21</th><th scope="col">FenHands</th></tr></thead>'
-        + "".join(sections)
-        + "</table>"
+        measured,
+        ahead,
+        (
+            '<table class="heatmap" aria-label="Hand shape error by 3D slice"><thead><tr>'
+            '<th scope="col">3D slice</th><th scope="col">Humyn HART-21</th><th scope="col">FenHands</th></tr></thead>'
+            + "".join(sections)
+            + "</table>"
+        ),
     )
 
 
 def comparisons(s, table):
+    measured, ahead, slices = heatmap(s)
     jitter = s["jitter"]
     motion = model_table(
         "Jitter in millimetres per frame squared",
@@ -273,6 +398,8 @@ def comparisons(s, table):
     return dict(
         SYSTEMS=systems(table),
         DATASETTABLES=datasets(table),
-        SLICES=heatmap(s),
+        SLICES=slices,
+        COVERED=measured,
+        LOWER=ahead,
         JITTER=motion,
     )

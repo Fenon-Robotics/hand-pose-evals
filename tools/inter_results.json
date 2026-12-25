@@ -1,0 +1,1128 @@
+{
+  "totals": {
+    "hour": {
+      "frames": 3600,
+      "matched": 3172,
+      "references": 3242,
+      "recall": 0.9784083898827884,
+      "mpjpe_mm": 31.54785235773093,
+      "pa_mpjpe_mm": 7.737185815656395,
+      "pck20": 0.38046689827591806,
+      "pck2d": 0.8640377934348518,
+      "box_ap50": 0.74792679047765
+    },
+    "ten": {
+      "frames": 600,
+      "matched": 544,
+      "references": 549,
+      "recall": 0.9908925318761385,
+      "mpjpe_mm": 30.227808514210082,
+      "pa_mpjpe_mm": 7.694235325979907,
+      "pck20": 0.36305243984277635,
+      "pck2d": 0.8858211101524303,
+      "box_ap50": 0.7614652273041785
+    }
+  },
+  "windows": {
+    "000_1_ROM07_Rt_Finger_Occlusions_400346_27226": {
+      "matches": 28,
+      "references": 28,
+      "pa_mpjpe_mm": 8.455478302367444,
+      "frames": 30,
+      "slices": [
+        "hour",
+        "ten"
+      ]
+    },
+    "001_1_ROM08_Lt_Finger_Occlusions_400447_28283": {
+      "matches": 23,
+      "references": 23,
+      "pa_mpjpe_mm": 7.546696012413965,
+      "frames": 30,
+      "slices": [
+        "hour",
+        "ten"
+      ]
+    },
+    "002_1_ROM01_No_Interaction_2_Hand_400451_25098": {
+      "matches": 45,
+      "references": 45,
+      "pa_mpjpe_mm": 6.24146905249665,
+      "frames": 30,
+      "slices": [
+        "hour",
+        "ten"
+      ]
+    },
+    "003_1_ROM03_LT_No_Occlusion_400293_19247": {
+      "matches": 26,
+      "references": 26,
+      "pa_mpjpe_mm": 7.852080009769298,
+      "frames": 30,
+      "slices": [
+        "hour",
+        "ten"
+      ]
+    },
+    "004_1_ROM02_Interaction_2_Hand_400502_26162": {
+      "matches": 26,
+      "references": 29,
+      "pa_mpjpe_mm": 8.79787516624792,
+      "frames": 30,
+      "slices": [
+        "hour",
+        "ten"
+      ]
+    },
+    "005_1_ROM03_RT_No_Occlusion_400348_21646": {
+      "matches": 24,
+      "references": 24,
+      "pa_mpjpe_mm": 7.5384897284199015,
+      "frames": 30,
+      "slices": [
+        "hour",
+        "ten"
+      ]
+    },
+    "006_0_ROM07_RT_Finger_Occlusions_400460_22360": {
+      "matches": 25,
+      "references": 25,
+      "pa_mpjpe_mm": 8.087823281354993,
+      "frames": 30,
+      "slices": [
+        "hour",
+        "ten"
+      ]
+    },
+    "007_0_ROM08_LT_Finger_Occlusions_400289_23429": {
+      "matches": 26,
+      "references": 26,
+      "pa_mpjpe_mm": 6.29264227101473,
+      "frames": 30,
+      "slices": [
+        "hour",
+        "ten"
+      ]
+    },
+    "008_0_ROM03_LT_No_Occlusion_400263_15350": {
+      "matches": 23,
+      "references": 23,
+      "pa_mpjpe_mm": 6.960208200457266,
+      "frames": 30,
+      "slices": [
+        "hour",
+        "ten"
+      ]
+    },
+    "009_0_ROM02_Interaction_2_Hand_400433_21293": {
+      "matches": 24,
+      "references": 26,
+      "pa_mpjpe_mm": 7.52228356450547,
+      "frames": 30,
+      "slices": [
+        "hour",
+        "ten"
+      ]
+    },
+    "010_1_ROM08_Lt_Finger_Occlusions_400425_28283": {
+      "matches": 23,
+      "references": 23,
+      "pa_mpjpe_mm": 8.542608912175066,
+      "frames": 30,
+      "slices": [
+        "hour",
+        "ten"
+      ]
+    },
+    "011_1_ROM02_Interaction_2_Hand_400422_26162": {
+      "matches": 29,
+      "references": 29,
+      "pa_mpjpe_mm": 8.189545213819178,
+      "frames": 30,
+      "slices": [
+        "hour",
+        "ten"
+      ]
+    },
+    "012_1_ROM07_Rt_Finger_Occlusions_400425_27226": {
+      "matches": 28,
+      "references": 28,
+      "pa_mpjpe_mm": 8.09766995256059,
+      "frames": 30,
+      "slices": [
+        "hour",
+        "ten"
+      ]
+    },
+    "013_1_ROM08_Lt_Finger_Occlusions_400451_28283": {
+      "matches": 23,
+      "references": 23,
+      "pa_mpjpe_mm": 9.678960706019463,
+      "frames": 30,
+      "slices": [
+        "hour",
+        "ten"
+      ]
+    },
+    "014_1_ROM01_No_Interaction_2_Hand_400321_25098": {
+      "matches": 45,
+      "references": 45,
+      "pa_mpjpe_mm": 5.970045212945131,
+      "frames": 30,
+      "slices": [
+        "hour",
+        "ten"
+      ]
+    },
+    "015_1_ROM03_LT_No_Occlusion_400359_19247": {
+      "matches": 22,
+      "references": 22,
+      "pa_mpjpe_mm": 10.502649821618025,
+      "frames": 30,
+      "slices": [
+        "hour",
+        "ten"
+      ]
+    },
+    "016_1_ROM02_Interaction_2_Hand_400426_26162": {
+      "matches": 29,
+      "references": 29,
+      "pa_mpjpe_mm": 8.561781190514276,
+      "frames": 30,
+      "slices": [
+        "hour",
+        "ten"
+      ]
+    },
+    "017_1_ROM03_RT_No_Occlusion_400272_21646": {
+      "matches": 24,
+      "references": 24,
+      "pa_mpjpe_mm": 7.47312965382083,
+      "frames": 30,
+      "slices": [
+        "hour",
+        "ten"
+      ]
+    },
+    "018_0_ROM07_RT_Finger_Occlusions_400285_22360": {
+      "matches": 25,
+      "references": 25,
+      "pa_mpjpe_mm": 8.009232618663393,
+      "frames": 30,
+      "slices": [
+        "hour",
+        "ten"
+      ]
+    },
+    "019_0_ROM08_LT_Finger_Occlusions_400293_23429": {
+      "matches": 26,
+      "references": 26,
+      "pa_mpjpe_mm": 6.281094711124102,
+      "frames": 30,
+      "slices": [
+        "hour",
+        "ten"
+      ]
+    },
+    "020_0_ROM03_LT_No_Occlusion_400312_15350": {
+      "matches": 23,
+      "references": 23,
+      "pa_mpjpe_mm": 7.701385374395819,
+      "frames": 30,
+      "slices": [
+        "hour"
+      ]
+    },
+    "021_0_ROM02_Interaction_2_Hand_400267_21293": {
+      "matches": 21,
+      "references": 26,
+      "pa_mpjpe_mm": 9.34627404593861,
+      "frames": 30,
+      "slices": [
+        "hour"
+      ]
+    },
+    "022_1_ROM08_Lt_Finger_Occlusions_400274_28283": {
+      "matches": 23,
+      "references": 23,
+      "pa_mpjpe_mm": 7.9262317568760325,
+      "frames": 30,
+      "slices": [
+        "hour"
+      ]
+    },
+    "023_1_ROM02_Interaction_2_Hand_400483_26162": {
+      "matches": 27,
+      "references": 29,
+      "pa_mpjpe_mm": 7.794800508652338,
+      "frames": 30,
+      "slices": [
+        "hour"
+      ]
+    },
+    "024_1_ROM07_Rt_Finger_Occlusions_400274_27226": {
+      "matches": 28,
+      "references": 28,
+      "pa_mpjpe_mm": 7.773237707386812,
+      "frames": 30,
+      "slices": [
+        "hour"
+      ]
+    },
+    "025_1_ROM08_Lt_Finger_Occlusions_400321_28283": {
+      "matches": 23,
+      "references": 23,
+      "pa_mpjpe_mm": 8.085659766655528,
+      "frames": 30,
+      "slices": [
+        "hour"
+      ]
+    },
+    "026_1_ROM01_No_Interaction_2_Hand_400279_25098": {
+      "matches": 35,
+      "references": 45,
+      "pa_mpjpe_mm": 7.033996546803639,
+      "frames": 30,
+      "slices": [
+        "hour"
+      ]
+    },
+    "027_1_ROM03_LT_No_Occlusion_400435_19247": {
+      "matches": 26,
+      "references": 26,
+      "pa_mpjpe_mm": 9.119373787597187,
+      "frames": 30,
+      "slices": [
+        "hour"
+      ]
+    },
+    "028_1_ROM02_Interaction_2_Hand_400298_26162": {
+      "matches": 29,
+      "references": 29,
+      "pa_mpjpe_mm": 7.549891552903495,
+      "frames": 30,
+      "slices": [
+        "hour"
+      ]
+    },
+    "029_1_ROM03_RT_No_Occlusion_400372_21646": {
+      "matches": 24,
+      "references": 24,
+      "pa_mpjpe_mm": 7.972413571000155,
+      "frames": 30,
+      "slices": [
+        "hour"
+      ]
+    },
+    "030_0_ROM07_RT_Finger_Occlusions_400479_22360": {
+      "matches": 25,
+      "references": 25,
+      "pa_mpjpe_mm": 9.351619107411357,
+      "frames": 30,
+      "slices": [
+        "hour"
+      ]
+    },
+    "031_0_ROM08_LT_Finger_Occlusions_400359_23429": {
+      "matches": 26,
+      "references": 26,
+      "pa_mpjpe_mm": 7.680353719248019,
+      "frames": 30,
+      "slices": [
+        "hour"
+      ]
+    },
+    "032_0_ROM03_LT_No_Occlusion_400417_15350": {
+      "matches": 23,
+      "references": 23,
+      "pa_mpjpe_mm": 6.863784662208476,
+      "frames": 30,
+      "slices": [
+        "hour"
+      ]
+    },
+    "033_0_ROM02_Interaction_2_Hand_400288_21293": {
+      "matches": 25,
+      "references": 26,
+      "pa_mpjpe_mm": 7.449617929620404,
+      "frames": 30,
+      "slices": [
+        "hour"
+      ]
+    },
+    "034_1_ROM08_Lt_Finger_Occlusions_400356_28283": {
+      "matches": 23,
+      "references": 23,
+      "pa_mpjpe_mm": 7.373118989887471,
+      "frames": 30,
+      "slices": [
+        "hour"
+      ]
+    },
+    "035_1_ROM02_Interaction_2_Hand_400401_26162": {
+      "matches": 29,
+      "references": 29,
+      "pa_mpjpe_mm": 8.651978043674182,
+      "frames": 30,
+      "slices": [
+        "hour"
+      ]
+    },
+    "036_1_ROM07_Rt_Finger_Occlusions_400356_27226": {
+      "matches": 28,
+      "references": 28,
+      "pa_mpjpe_mm": 7.952442653429342,
+      "frames": 30,
+      "slices": [
+        "hour"
+      ]
+    },
+    "037_1_ROM08_Lt_Finger_Occlusions_400279_28283": {
+      "matches": 23,
+      "references": 23,
+      "pa_mpjpe_mm": 9.295433162321007,
+      "frames": 30,
+      "slices": [
+        "hour"
+      ]
+    },
+    "038_1_ROM01_No_Interaction_2_Hand_400416_25098": {
+      "matches": 45,
+      "references": 45,
+      "pa_mpjpe_mm": 6.090149105772333,
+      "frames": 30,
+      "slices": [
+        "hour"
+      ]
+    },
+    "039_1_ROM03_LT_No_Occlusion_400451_19247": {
+      "matches": 18,
+      "references": 18,
+      "pa_mpjpe_mm": 9.101291300059785,
+      "frames": 30,
+      "slices": [
+        "hour"
+      ]
+    },
+    "040_1_ROM02_Interaction_2_Hand_400281_26162": {
+      "matches": 23,
+      "references": 29,
+      "pa_mpjpe_mm": 7.5310630825093785,
+      "frames": 30,
+      "slices": [
+        "hour"
+      ]
+    },
+    "041_1_ROM03_RT_No_Occlusion_400263_21646": {
+      "matches": 24,
+      "references": 24,
+      "pa_mpjpe_mm": 7.588378957667643,
+      "frames": 30,
+      "slices": [
+        "hour"
+      ]
+    },
+    "042_0_ROM07_RT_Finger_Occlusions_400320_22360": {
+      "matches": 25,
+      "references": 25,
+      "pa_mpjpe_mm": 8.057445655261516,
+      "frames": 30,
+      "slices": [
+        "hour"
+      ]
+    },
+    "043_0_ROM08_LT_Finger_Occlusions_400435_23429": {
+      "matches": 26,
+      "references": 26,
+      "pa_mpjpe_mm": 7.735416611204657,
+      "frames": 30,
+      "slices": [
+        "hour"
+      ]
+    },
+    "044_0_ROM03_LT_No_Occlusion_400330_15350": {
+      "matches": 23,
+      "references": 23,
+      "pa_mpjpe_mm": 7.588462397942712,
+      "frames": 30,
+      "slices": [
+        "hour"
+      ]
+    },
+    "045_0_ROM02_Interaction_2_Hand_400488_21293": {
+      "matches": 24,
+      "references": 26,
+      "pa_mpjpe_mm": 8.930448247581673,
+      "frames": 30,
+      "slices": [
+        "hour"
+      ]
+    },
+    "046_1_ROM08_Lt_Finger_Occlusions_400456_28283": {
+      "matches": 23,
+      "references": 23,
+      "pa_mpjpe_mm": 7.624175241110968,
+      "frames": 30,
+      "slices": [
+        "hour"
+      ]
+    },
+    "047_1_ROM02_Interaction_2_Hand_400347_26162": {
+      "matches": 29,
+      "references": 29,
+      "pa_mpjpe_mm": 7.445405508147843,
+      "frames": 30,
+      "slices": [
+        "hour"
+      ]
+    },
+    "048_1_ROM07_Rt_Finger_Occlusions_400456_27226": {
+      "matches": 28,
+      "references": 28,
+      "pa_mpjpe_mm": 7.813749803535235,
+      "frames": 30,
+      "slices": [
+        "hour"
+      ]
+    },
+    "049_1_ROM08_Lt_Finger_Occlusions_400416_28283": {
+      "matches": 23,
+      "references": 23,
+      "pa_mpjpe_mm": 8.755809122075604,
+      "frames": 30,
+      "slices": [
+        "hour"
+      ]
+    },
+    "050_1_ROM01_No_Interaction_2_Hand_400354_25098": {
+      "matches": 42,
+      "references": 42,
+      "pa_mpjpe_mm": 6.222806043520382,
+      "frames": 30,
+      "slices": [
+        "hour"
+      ]
+    },
+    "051_1_ROM03_LT_No_Occlusion_400321_19247": {
+      "matches": 26,
+      "references": 26,
+      "pa_mpjpe_mm": 7.4884365850751,
+      "frames": 30,
+      "slices": [
+        "hour"
+      ]
+    },
+    "052_1_ROM02_Interaction_2_Hand_400345_26162": {
+      "matches": 25,
+      "references": 29,
+      "pa_mpjpe_mm": 8.452280245235439,
+      "frames": 30,
+      "slices": [
+        "hour"
+      ]
+    },
+    "053_1_ROM03_RT_No_Occlusion_400312_21646": {
+      "matches": 24,
+      "references": 24,
+      "pa_mpjpe_mm": 7.836959733067831,
+      "frames": 30,
+      "slices": [
+        "hour"
+      ]
+    },
+    "054_0_ROM07_RT_Finger_Occlusions_400338_22360": {
+      "matches": 25,
+      "references": 25,
+      "pa_mpjpe_mm": 7.619321004230765,
+      "frames": 30,
+      "slices": [
+        "hour"
+      ]
+    },
+    "055_0_ROM08_LT_Finger_Occlusions_400447_23429": {
+      "matches": 26,
+      "references": 26,
+      "pa_mpjpe_mm": 6.350000187468389,
+      "frames": 30,
+      "slices": [
+        "hour"
+      ]
+    },
+    "056_0_ROM03_LT_No_Occlusion_400481_15350": {
+      "matches": 23,
+      "references": 23,
+      "pa_mpjpe_mm": 7.765854384488261,
+      "frames": 30,
+      "slices": [
+        "hour"
+      ]
+    },
+    "057_0_ROM02_Interaction_2_Hand_400400_21293": {
+      "matches": 26,
+      "references": 26,
+      "pa_mpjpe_mm": 7.449325415019225,
+      "frames": 30,
+      "slices": [
+        "hour"
+      ]
+    },
+    "058_1_ROM08_Lt_Finger_Occlusions_400487_28283": {
+      "matches": 23,
+      "references": 23,
+      "pa_mpjpe_mm": 8.188135096582057,
+      "frames": 30,
+      "slices": [
+        "hour"
+      ]
+    },
+    "059_1_ROM02_Interaction_2_Hand_400500_26162": {
+      "matches": 28,
+      "references": 29,
+      "pa_mpjpe_mm": 8.118011797720184,
+      "frames": 30,
+      "slices": [
+        "hour"
+      ]
+    },
+    "060_1_ROM07_Rt_Finger_Occlusions_400487_27226": {
+      "matches": 28,
+      "references": 28,
+      "pa_mpjpe_mm": 8.994357211941942,
+      "frames": 30,
+      "slices": [
+        "hour"
+      ]
+    },
+    "061_1_ROM08_Lt_Finger_Occlusions_400354_28283": {
+      "matches": 23,
+      "references": 23,
+      "pa_mpjpe_mm": 7.271956227817501,
+      "frames": 30,
+      "slices": [
+        "hour"
+      ]
+    },
+    "062_1_ROM01_No_Interaction_2_Hand_400322_25098": {
+      "matches": 45,
+      "references": 45,
+      "pa_mpjpe_mm": 5.812016296239812,
+      "frames": 30,
+      "slices": [
+        "hour"
+      ]
+    },
+    "063_1_ROM03_LT_No_Occlusion_400279_19247": {
+      "matches": 24,
+      "references": 24,
+      "pa_mpjpe_mm": 8.352873865513754,
+      "frames": 30,
+      "slices": [
+        "hour"
+      ]
+    },
+    "064_1_ROM02_Interaction_2_Hand_400449_26162": {
+      "matches": 28,
+      "references": 29,
+      "pa_mpjpe_mm": 7.839682738061585,
+      "frames": 30,
+      "slices": [
+        "hour"
+      ]
+    },
+    "065_1_ROM03_RT_No_Occlusion_400417_21646": {
+      "matches": 24,
+      "references": 24,
+      "pa_mpjpe_mm": 7.253427988945863,
+      "frames": 30,
+      "slices": [
+        "hour"
+      ]
+    },
+    "066_0_ROM07_RT_Finger_Occlusions_400289_22360": {
+      "matches": 25,
+      "references": 25,
+      "pa_mpjpe_mm": 6.789812368413787,
+      "frames": 30,
+      "slices": [
+        "hour"
+      ]
+    },
+    "067_0_ROM08_LT_Finger_Occlusions_400451_23429": {
+      "matches": 26,
+      "references": 26,
+      "pa_mpjpe_mm": 7.4317368130525,
+      "frames": 30,
+      "slices": [
+        "hour"
+      ]
+    },
+    "068_0_ROM03_LT_No_Occlusion_400379_15350": {
+      "matches": 23,
+      "references": 23,
+      "pa_mpjpe_mm": 7.24688981126681,
+      "frames": 30,
+      "slices": [
+        "hour"
+      ]
+    },
+    "069_0_ROM02_Interaction_2_Hand_400310_21293": {
+      "matches": 21,
+      "references": 26,
+      "pa_mpjpe_mm": 8.97451912136838,
+      "frames": 30,
+      "slices": [
+        "hour"
+      ]
+    },
+    "070_1_ROM08_Lt_Finger_Occlusions_400326_28283": {
+      "matches": 23,
+      "references": 23,
+      "pa_mpjpe_mm": 8.710012215545603,
+      "frames": 30,
+      "slices": [
+        "hour"
+      ]
+    },
+    "071_1_ROM02_Interaction_2_Hand_400316_26162": {
+      "matches": 18,
+      "references": 29,
+      "pa_mpjpe_mm": 7.960349583316875,
+      "frames": 30,
+      "slices": [
+        "hour"
+      ]
+    },
+    "072_1_ROM07_Rt_Finger_Occlusions_400326_27226": {
+      "matches": 28,
+      "references": 28,
+      "pa_mpjpe_mm": 8.679888235377044,
+      "frames": 30,
+      "slices": [
+        "hour"
+      ]
+    },
+    "073_1_ROM08_Lt_Finger_Occlusions_400265_28283": {
+      "matches": 23,
+      "references": 23,
+      "pa_mpjpe_mm": 7.587863388951574,
+      "frames": 30,
+      "slices": [
+        "hour"
+      ]
+    },
+    "074_1_ROM01_No_Interaction_2_Hand_400502_25098": {
+      "matches": 44,
+      "references": 44,
+      "pa_mpjpe_mm": 6.788321896457494,
+      "frames": 30,
+      "slices": [
+        "hour"
+      ]
+    },
+    "075_1_ROM03_LT_No_Occlusion_400416_19247": {
+      "matches": 26,
+      "references": 26,
+      "pa_mpjpe_mm": 8.426621731188812,
+      "frames": 30,
+      "slices": [
+        "hour"
+      ]
+    },
+    "076_1_ROM02_Interaction_2_Hand_400280_26162": {
+      "matches": 29,
+      "references": 29,
+      "pa_mpjpe_mm": 7.604875407387095,
+      "frames": 30,
+      "slices": [
+        "hour"
+      ]
+    },
+    "077_1_ROM03_RT_No_Occlusion_400330_21646": {
+      "matches": 24,
+      "references": 24,
+      "pa_mpjpe_mm": 7.9261837589510575,
+      "frames": 30,
+      "slices": [
+        "hour"
+      ]
+    },
+    "078_0_ROM07_RT_Finger_Occlusions_400293_22360": {
+      "matches": 25,
+      "references": 25,
+      "pa_mpjpe_mm": 7.274133442149325,
+      "frames": 30,
+      "slices": [
+        "hour"
+      ]
+    },
+    "079_0_ROM08_LT_Finger_Occlusions_400321_23429": {
+      "matches": 26,
+      "references": 26,
+      "pa_mpjpe_mm": 6.691970134678301,
+      "frames": 30,
+      "slices": [
+        "hour"
+      ]
+    },
+    "080_0_ROM03_LT_No_Occlusion_400264_15350": {
+      "matches": 23,
+      "references": 23,
+      "pa_mpjpe_mm": 6.899179652786798,
+      "frames": 30,
+      "slices": [
+        "hour"
+      ]
+    },
+    "081_0_ROM02_Interaction_2_Hand_400270_21293": {
+      "matches": 26,
+      "references": 26,
+      "pa_mpjpe_mm": 8.06413265021619,
+      "frames": 30,
+      "slices": [
+        "hour"
+      ]
+    },
+    "082_1_ROM08_Lt_Finger_Occlusions_400337_28283": {
+      "matches": 23,
+      "references": 23,
+      "pa_mpjpe_mm": 8.870386793588857,
+      "frames": 30,
+      "slices": [
+        "hour"
+      ]
+    },
+    "083_1_ROM02_Interaction_2_Hand_400485_26162": {
+      "matches": 29,
+      "references": 29,
+      "pa_mpjpe_mm": 7.340646445331416,
+      "frames": 30,
+      "slices": [
+        "hour"
+      ]
+    },
+    "084_1_ROM07_Rt_Finger_Occlusions_400337_27226": {
+      "matches": 28,
+      "references": 28,
+      "pa_mpjpe_mm": 8.521290778116352,
+      "frames": 30,
+      "slices": [
+        "hour"
+      ]
+    },
+    "085_1_ROM08_Lt_Finger_Occlusions_400322_28283": {
+      "matches": 23,
+      "references": 23,
+      "pa_mpjpe_mm": 8.631020569184468,
+      "frames": 30,
+      "slices": [
+        "hour"
+      ]
+    },
+    "086_1_ROM01_No_Interaction_2_Hand_400426_25098": {
+      "matches": 45,
+      "references": 45,
+      "pa_mpjpe_mm": 5.94584579239033,
+      "frames": 30,
+      "slices": [
+        "hour"
+      ]
+    },
+    "087_1_ROM03_LT_No_Occlusion_400354_19247": {
+      "matches": 26,
+      "references": 26,
+      "pa_mpjpe_mm": 7.5183691096344,
+      "frames": 30,
+      "slices": [
+        "hour"
+      ]
+    },
+    "088_1_ROM02_Interaction_2_Hand_400406_26162": {
+      "matches": 29,
+      "references": 29,
+      "pa_mpjpe_mm": 7.4996212012247,
+      "frames": 30,
+      "slices": [
+        "hour"
+      ]
+    },
+    "089_1_ROM03_RT_No_Occlusion_400481_21646": {
+      "matches": 24,
+      "references": 24,
+      "pa_mpjpe_mm": 8.037641592268386,
+      "frames": 30,
+      "slices": [
+        "hour"
+      ]
+    },
+    "090_0_ROM07_RT_Finger_Occlusions_400359_22360": {
+      "matches": 25,
+      "references": 25,
+      "pa_mpjpe_mm": 7.283793157184811,
+      "frames": 30,
+      "slices": [
+        "hour"
+      ]
+    },
+    "091_0_ROM08_LT_Finger_Occlusions_400279_23429": {
+      "matches": 26,
+      "references": 26,
+      "pa_mpjpe_mm": 7.3111696117148846,
+      "frames": 30,
+      "slices": [
+        "hour"
+      ]
+    },
+    "092_0_ROM03_LT_No_Occlusion_400371_15350": {
+      "matches": 23,
+      "references": 23,
+      "pa_mpjpe_mm": 7.08636572201663,
+      "frames": 30,
+      "slices": [
+        "hour"
+      ]
+    },
+    "093_0_ROM02_Interaction_2_Hand_400442_21293": {
+      "matches": 25,
+      "references": 26,
+      "pa_mpjpe_mm": 7.279037374107265,
+      "frames": 30,
+      "slices": [
+        "hour"
+      ]
+    },
+    "094_1_ROM08_Lt_Finger_Occlusions_400282_28283": {
+      "matches": 23,
+      "references": 23,
+      "pa_mpjpe_mm": 8.079469121582177,
+      "frames": 30,
+      "slices": [
+        "hour"
+      ]
+    },
+    "095_1_ROM02_Interaction_2_Hand_400486_26162": {
+      "matches": 27,
+      "references": 29,
+      "pa_mpjpe_mm": 8.363237985275457,
+      "frames": 30,
+      "slices": [
+        "hour"
+      ]
+    },
+    "096_1_ROM07_Rt_Finger_Occlusions_400282_27226": {
+      "matches": 28,
+      "references": 28,
+      "pa_mpjpe_mm": 9.737088378738742,
+      "frames": 30,
+      "slices": [
+        "hour"
+      ]
+    },
+    "097_1_ROM08_Lt_Finger_Occlusions_400441_28283": {
+      "matches": 23,
+      "references": 23,
+      "pa_mpjpe_mm": 7.622418227346478,
+      "frames": 30,
+      "slices": [
+        "hour"
+      ]
+    },
+    "098_1_ROM01_No_Interaction_2_Hand_400298_25098": {
+      "matches": 44,
+      "references": 44,
+      "pa_mpjpe_mm": 6.153856992350908,
+      "frames": 30,
+      "slices": [
+        "hour"
+      ]
+    },
+    "099_1_ROM03_LT_No_Occlusion_400265_19247": {
+      "matches": 22,
+      "references": 22,
+      "pa_mpjpe_mm": 8.370642841884791,
+      "frames": 30,
+      "slices": [
+        "hour"
+      ]
+    },
+    "100_1_ROM02_Interaction_2_Hand_400440_26162": {
+      "matches": 28,
+      "references": 29,
+      "pa_mpjpe_mm": 9.268398932829198,
+      "frames": 30,
+      "slices": [
+        "hour"
+      ]
+    },
+    "101_1_ROM03_RT_No_Occlusion_400379_21646": {
+      "matches": 24,
+      "references": 24,
+      "pa_mpjpe_mm": 7.580991968497718,
+      "frames": 30,
+      "slices": [
+        "hour"
+      ]
+    },
+    "102_0_ROM07_RT_Finger_Occlusions_400435_22360": {
+      "matches": 25,
+      "references": 25,
+      "pa_mpjpe_mm": 9.833674176947863,
+      "frames": 30,
+      "slices": [
+        "hour"
+      ]
+    },
+    "103_0_ROM08_LT_Finger_Occlusions_400416_23429": {
+      "matches": 26,
+      "references": 26,
+      "pa_mpjpe_mm": 7.0807237012789015,
+      "frames": 30,
+      "slices": [
+        "hour"
+      ]
+    },
+    "104_0_ROM03_LT_No_Occlusion_400404_15350": {
+      "matches": 23,
+      "references": 23,
+      "pa_mpjpe_mm": 6.606389819042062,
+      "frames": 30,
+      "slices": [
+        "hour"
+      ]
+    },
+    "105_0_ROM02_Interaction_2_Hand_400430_21293": {
+      "matches": 21,
+      "references": 26,
+      "pa_mpjpe_mm": 9.232773864891234,
+      "frames": 30,
+      "slices": [
+        "hour"
+      ]
+    },
+    "106_1_ROM08_Lt_Finger_Occlusions_400431_28283": {
+      "matches": 23,
+      "references": 23,
+      "pa_mpjpe_mm": 10.690450585758246,
+      "frames": 30,
+      "slices": [
+        "hour"
+      ]
+    },
+    "107_1_ROM02_Interaction_2_Hand_400324_26162": {
+      "matches": 28,
+      "references": 29,
+      "pa_mpjpe_mm": 8.832649047964031,
+      "frames": 30,
+      "slices": [
+        "hour"
+      ]
+    },
+    "108_1_ROM07_Rt_Finger_Occlusions_400431_27226": {
+      "matches": 28,
+      "references": 28,
+      "pa_mpjpe_mm": 7.813081873920151,
+      "frames": 30,
+      "slices": [
+        "hour"
+      ]
+    },
+    "109_1_ROM08_Lt_Finger_Occlusions_400502_28283": {
+      "matches": 23,
+      "references": 23,
+      "pa_mpjpe_mm": 9.803502609450451,
+      "frames": 30,
+      "slices": [
+        "hour"
+      ]
+    },
+    "110_1_ROM01_No_Interaction_2_Hand_400281_25098": {
+      "matches": 45,
+      "references": 45,
+      "pa_mpjpe_mm": 5.878074120003691,
+      "frames": 30,
+      "slices": [
+        "hour"
+      ]
+    },
+    "111_1_ROM03_LT_No_Occlusion_400322_19247": {
+      "matches": 21,
+      "references": 21,
+      "pa_mpjpe_mm": 8.487373129644759,
+      "frames": 30,
+      "slices": [
+        "hour"
+      ]
+    },
+    "112_1_ROM02_Interaction_2_Hand_400348_26162": {
+      "matches": 27,
+      "references": 29,
+      "pa_mpjpe_mm": 8.339480953079004,
+      "frames": 30,
+      "slices": [
+        "hour"
+      ]
+    },
+    "113_1_ROM03_RT_No_Occlusion_400264_21646": {
+      "matches": 24,
+      "references": 24,
+      "pa_mpjpe_mm": 7.345039070886629,
+      "frames": 30,
+      "slices": [
+        "hour"
+      ]
+    },
+    "114_0_ROM07_RT_Finger_Occlusions_400447_22360": {
+      "matches": 25,
+      "references": 25,
+      "pa_mpjpe_mm": 6.887202238293813,
+      "frames": 30,
+      "slices": [
+        "hour"
+      ]
+    },
+    "115_0_ROM08_LT_Finger_Occlusions_400354_23429": {
+      "matches": 26,
+      "references": 26,
+      "pa_mpjpe_mm": 5.987040986317918,
+      "frames": 30,
+      "slices": [
+        "hour"
+      ]
+    },
+    "116_0_ROM03_LT_No_Occlusion_400503_15350": {
+      "matches": 23,
+      "references": 23,
+      "pa_mpjpe_mm": 7.611670062517639,
+      "frames": 30,
+      "slices": [
+        "hour"
+      ]
+    },
+    "117_0_ROM02_Interaction_2_Hand_400419_21293": {
+      "matches": 22,
+      "references": 26,
+      "pa_mpjpe_mm": 8.670565762791638,
+      "frames": 30,
+      "slices": [
+        "hour"
+      ]
+    },
+    "118_1_ROM08_Lt_Finger_Occlusions_400317_28283": {
+      "matches": 23,
+      "references": 23,
+      "pa_mpjpe_mm": 8.346109681031317,
+      "frames": 30,
+      "slices": [
+        "hour"
+      ]
+    },
+    "119_1_ROM02_Interaction_2_Hand_400408_26162": {
+      "matches": 28,
+      "references": 29,
+      "pa_mpjpe_mm": 7.62198186412303,
+      "frames": 30,
+      "slices": [
+        "hour"
+      ]
+    }
+  }
+}

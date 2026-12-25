@@ -6,9 +6,17 @@
 <title>FenHands vs HART-21 · Fenon</title>
 <meta name="description" content="FenHands tracks 21 joints per hand in video. A Fenon research note on crossings, occlusions and 3D accuracy across five datasets, with published HART-21 figures.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400;500&amp;family=Inter:wght@400;500&amp;family=Fira+Code:wght@400&amp;display=swap">
-<link rel="stylesheet" href="assets/fenhands.css?comparison">
+<link rel="stylesheet" href="assets/fenhands.css?slices">
 <script>
 document.addEventListener('DOMContentLoaded', () => {
+const access = document.getElementById('access');
+if (location.hash === '#access') access.open = true;
+document.querySelectorAll('a[href="#access"]').forEach(link => {
+  link.addEventListener('click', () => { access.open = true; });
+});
+window.addEventListener('hashchange', () => {
+  if (location.hash === '#access') access.open = true;
+});
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
   const observer = new IntersectionObserver(entries => {
     for (const entry of entries) {
@@ -27,7 +35,7 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObse
 <div class="hero"><div class="wrap">
 <div class="mono">Research note · December 2026</div>
 <h1>FenHands <span>vs</span> HART-21</h1>
-<p class="lead">FenHands had lower 3D hand-shape error on our EgoDex sample. Humyn HART-21 reported fewer left/right flips when hands crossed or overlapped. We compare our @@WINDOWS@@ windows with <a href="https://humynlabs.ai/humyn-hart-21">Humyn’s published results</a> on different clips.</p>
+<p class="lead">FenHands had lower 3D hand-shape error on our EgoDex sample. Humyn HART-21 reported fewer left/right flips when hands crossed or overlapped. We compare the main @@WINDOWS@@-window run and additional tests with <a href="https://humynlabs.ai/humyn-hart-21">Humyn’s published results</a>. The clips and sampling differ.</p>
 <nav aria-label="Comparison sections"><a href="#tracking">Tracking</a><a href="#shape">Hand shape</a><a href="#datasets">All datasets</a><a href="#replays">Replays</a></nav>
 </div></div>
 <div class="wrap"><div class="stats">
@@ -47,18 +55,29 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObse
 <p>HART-21 reports lower errors on four of these five measures. FenHands recorded no side errors on its one glove clip. During overlap, FenHands recorded @@OVERFLIPS@@ flips per 100 matched pairs, about ten times Humyn’s 0.32.</p>
 
 <h2 id="shape">Hand-shape error on all 20 published 3D slices</h2>
-<p>FenHands had lower hand-shape error in all five local EgoDex task groups. HART-21 reported lower error on GigaHands. The local cooking result rests on just 11 matched hands in one window.</p>
+<p>FenHands has local results for <strong>@@COVERED@@ of 20 slices</strong>. Its measured error was lower than the published HART-21 value on @@LOWER@@ of those @@COVERED@@. Some samples are small and the two InterHand samples overlap. Different clips and scoring rules limit what we can infer about which model performs better.</p>
 <figure>
 <div class="label"><span>PA-MPJPE · millimetres</span><em>Lower is better</em></div>
 @@SLICES@@
 <div class="scale"><span>4 mm</span><i></i><span>15 mm</span></div>
-<figcaption>Darker cells mean larger errors after aligning position, rotation and scale. Brackets show Humyn’s 95% intervals where reported. A dash means we lack a corresponding sample. FenHands averages over matched hands. Local task groups use different clips. <a href="shape-slices.csv" download>Download scores, counts and source IDs</a>.</figcaption>
+<figcaption>Darker cells mean larger errors after aligning position, rotation and scale. Brackets show Humyn’s 95% intervals where reported. A fraction shows matched hands over eligible reference hands. Only matches contribute to the error. Local task groups use different clips. <a href="shape-slices.csv" download>Download scores, counts and source IDs</a>.</figcaption>
 </figure>
-<p>* We ran two extra 41-frame EgoDex windows for cloth folding and piano. They appear only in the slice comparison. The other EgoDex rows group furniture assembly, egg preparation and pick-and-place tasks from the main evaluation.</p>
-<p>All 12 HOT3D windows came from Aria recordings. We use fitted hand landmarks where Humyn uses native ones. The GigaHands row compares Humyn’s random sample with our five demo and ten studio windows. The three local InterHand2.6M windows cannot represent either timed sample.</p>
+<h3>How we measured the new slices</h3>
+<p><b>HOT3D.</b> We used native landmarks from the labeled training split of <a href="https://huggingface.co/datasets/bop-benchmark/hot3d">HOT3D-Clips</a>. The Quest 3 result covers six 41-frame windows from the left monochrome camera. For the hard sample we chose one Aria window each for motion, blur, low light, occlusion, frame edge and hand angle, plus one easier control. Each came from a different participant. We chose them before running FenHands.</p>
+<p><b>InterHand2.6M.</b> We sampled one frame per second from 120 separate 30-second camera views. The first 20 views give 600 frames over 10 camera minutes. All 120 give 3,600 frames over one camera hour. Multiple cameras filmed the same actions. The durations add up across views, and these samples cannot measure full-speed tracking.</p>
+<p><a href="supplemental.csv" download>Four new slice results</a> · <a href="slice-windows.csv" download>Per-window scores</a> · <a href="https://github.com/Fenon-Robotics/hand-pose-evals/blob/main/SLICES.md">Sampling and scoring details</a></p>
+<details class="slice-notes">
+<summary>How the other local samples were selected</summary>
+<p>* The EgoDex cloth and piano rows each use one additional 41-frame window. The cooking result rests on 11 matched hands. The remaining EgoDex groups cover furniture assembly and pick-and-place tasks.</p>
+<p>The original Aria row uses fitted hand landmarks from 12 windows. It is separate from the native-landmark hard sample. GigaHands pools five demo and ten studio windows.</p>
+</details>
+<details class="slice-notes" id="access">
+<summary>Why nine slices still need dataset access</summary>
+<p>Five slices require approval from <a href="https://huggingface.co/datasets/LightwheelAI/EgoStandard">Lightwheel for EgoStandard</a>. Four require <a href="https://www.lab22.ai/ego4d">Ego-Exo4D access through Lab22</a>. These rows have no local score and are excluded from the comparison count.</p>
+</details>
 
 <h2 id="datasets">HART-21 and FenHands across seven datasets</h2>
-<p>On the five datasets we measured, @@AHEAD@@ of @@MEASURED@@ main FenHands scores were better than the strongest end of Humyn’s published range. That count excludes the individual hard cases and alternate protocols. Different samples and scoring rules prevent a controlled ranking.</p>
+<p>In the original @@WINDOWS@@-window evaluation, @@AHEAD@@ of @@MEASURED@@ main FenHands scores were better than the strongest end of Humyn’s published range. This table keeps the original samples separate from the supplemental tests above. Different samples and scoring rules prevent a controlled ranking.</p>
 <figure class="datasets">
 <div class="label"><span>Published clips and local windows</span><em>↑ Higher or ↓ lower is better</em></div>
 @@DATASETTABLES@@
@@ -137,7 +156,7 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObse
 <ul class="limits">
 <li>We did not run HART-21. We used Humyn’s published figures and could not verify the comparison on identical clips.</li>
 <li>The main evaluation covers @@FRAMES@@ frames in @@WINDOWS@@ windows across five datasets. We have no local results for EgoStandard or Ego-Exo4D.</li>
-<li>InterHand2.6M covers three windows. The EHLE glove result comes from a single session.</li>
+<li>The original InterHand2.6M result covers three windows. The EHLE glove result comes from a single session.</li>
 <li>EHLE measures 2D tracking. It cannot tell us how accurate the predicted depth was during a crossing.</li>
 <li>We held GigaHands studio subjects out of calibration. We cannot rule out overlap with the training data of the underlying networks.</li>
 <li>The replays show predictions alone. Both angles come from one camera, so neither provides independent confirmation of the pose.</li>

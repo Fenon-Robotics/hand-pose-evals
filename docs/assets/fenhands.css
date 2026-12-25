@@ -136,3 +136,9 @@ thead th,.heatmap th[scope=rowgroup]{font:11px/1.55 var(--mono);letter-spacing:.
   .swipe{display:block;text-align:right;margin-bottom:6px;color:var(--mute);font:11px var(--mono)}
   .table-frame:is(.systems,.jitter) th:first-child{width:125px}
 }
+.heatmap .missing a{font:12px var(--mono);color:var(--mute);text-underline-offset:3px;text-decoration-color:var(--line)}
+.slice-notes{border-top:1px solid var(--line);padding:12px 0;scroll-margin-top:24px}
+.slice-notes summary{cursor:pointer;font-size:15px}
+.slice-notes summary::marker{color:var(--rust)}
+.slice-notes p{font-size:15px;color:var(--mute)}
+@media(max-width:600px){.heatmap .missing a{font-size:10px}}

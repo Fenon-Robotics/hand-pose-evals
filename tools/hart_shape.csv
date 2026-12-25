@@ -13,9 +13,9 @@ Ego-Exo4D,Assembly and repair,14.28,12.9,16.3,
 Ego-Exo4D,Cooking,12.76,11.7,13.9,
 Ego-Exo4D,COVID test,9.89,9.3,10.6,
 Ego-Exo4D,"Music, fine motor",9.15,8.0,10.7,
-HOT3D,Hard clips,7.54,,,
+HOT3D,Hard clips,7.54,,,hard
 HOT3D,Aria glasses,8.55,,,aria
-HOT3D,Quest 3,8.67,,,
+HOT3D,Quest 3,8.67,,,quest
 GigaHands,"Studio, random",6.34,6.0,6.7,studio
-InterHand2.6M,"Studio, 10-minute sample",9.53,8.6,10.5,
-InterHand2.6M,"Studio, 1-hour sample",9.70,9.1,10.4,
+InterHand2.6M,"Studio, 10-minute sample",9.53,8.6,10.5,ten
+InterHand2.6M,"Studio, 1-hour sample",9.70,9.1,10.4,hour
