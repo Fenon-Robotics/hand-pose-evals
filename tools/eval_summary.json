@@ -1,4 +1,232 @@
 {
+  "shape_groups": {
+    "cooking": [
+      {
+        "source": "boil_serve_egg__0",
+        "matches": 11,
+        "references": 12,
+        "pa_mpjpe_mm": 8.250461824606091
+      }
+    ],
+    "aria": [
+      {
+        "source": "P0001_95eabc0a_seg_000",
+        "matches": 82,
+        "references": 82,
+        "pa_mpjpe_mm": 2.838332265893275
+      },
+      {
+        "source": "P0003_f4730606_seg_000",
+        "matches": 0,
+        "references": 0,
+        "pa_mpjpe_mm": null
+      },
+      {
+        "source": "P0011_76ea6d47_seg_000_qc_cut_000",
+        "matches": 82,
+        "references": 82,
+        "pa_mpjpe_mm": 5.331487999844817
+      },
+      {
+        "source": "P0001_83b755aa_seg_004_qc_cut_000",
+        "matches": 74,
+        "references": 74,
+        "pa_mpjpe_mm": 4.69459158390329
+      },
+      {
+        "source": "P0009_5bb7cc2a_seg_006_qc_cut_001",
+        "matches": 56,
+        "references": 56,
+        "pa_mpjpe_mm": 5.903541120054722
+      },
+      {
+        "source": "P0011_76ea6d47_seg_000_qc_cut_002",
+        "matches": 50,
+        "references": 50,
+        "pa_mpjpe_mm": 5.252693881844488
+      },
+      {
+        "source": "P0001_83b755aa_seg_000_qc_cut_000",
+        "matches": 162,
+        "references": 162,
+        "pa_mpjpe_mm": 3.3156187072894885
+      },
+      {
+        "source": "P0003_5766eae8_seg_001",
+        "matches": 5,
+        "references": 5,
+        "pa_mpjpe_mm": 6.035202618957117
+      },
+      {
+        "source": "P0009_5bb7cc2a_seg_000",
+        "matches": 162,
+        "references": 162,
+        "pa_mpjpe_mm": 9.318100066569414
+      },
+      {
+        "source": "P0010_924e574e_seg_000",
+        "matches": 162,
+        "references": 162,
+        "pa_mpjpe_mm": 3.3184289145508696
+      },
+      {
+        "source": "P0011_0c2d00ed_seg_000_qc_cut_000",
+        "matches": 119,
+        "references": 119,
+        "pa_mpjpe_mm": 3.6660008450937687
+      },
+      {
+        "source": "P0014_65c6a968_seg_000",
+        "matches": 162,
+        "references": 162,
+        "pa_mpjpe_mm": 2.4941434863712013
+      }
+    ],
+    "assembly": [
+      {
+        "source": "assemble_disassemble_furniture_bench_chair__26",
+        "matches": 82,
+        "references": 82,
+        "pa_mpjpe_mm": 7.533436493364006
+      },
+      {
+        "source": "assemble_disassemble_furniture_bench_drawer__24",
+        "matches": 82,
+        "references": 82,
+        "pa_mpjpe_mm": 4.870943293267656
+      },
+      {
+        "source": "assemble_disassemble_furniture_bench_lamp__20",
+        "matches": 74,
+        "references": 74,
+        "pa_mpjpe_mm": 6.3564687139037925
+      }
+    ],
+    "pick": [
+      {
+        "source": "pick_place_food__32",
+        "matches": 41,
+        "references": 41,
+        "pa_mpjpe_mm": 7.826013338417513
+      },
+      {
+        "source": "stock_unstock_fridge__19",
+        "matches": 82,
+        "references": 82,
+        "pa_mpjpe_mm": 5.89761878151002
+      },
+      {
+        "source": "pick_up_and_put_down_case_or_bag__12",
+        "matches": 42,
+        "references": 42,
+        "pa_mpjpe_mm": 7.434732448817668
+      },
+      {
+        "source": "vertical_pick_place__12",
+        "matches": 152,
+        "references": 152,
+        "pa_mpjpe_mm": 3.900652627053472
+      }
+    ],
+    "studio": [
+      {
+        "source": "p36-tea-0010_brics-odroid-014_cam1",
+        "matches": 138,
+        "references": 162,
+        "pa_mpjpe_mm": 5.721240845180865
+      },
+      {
+        "source": "p41-boxing-0021_brics-odroid-014_cam1",
+        "matches": 150,
+        "references": 159,
+        "pa_mpjpe_mm": 7.577301982365111
+      },
+      {
+        "source": "p41-plant-0004_brics-odroid-014_cam1",
+        "matches": 148,
+        "references": 162,
+        "pa_mpjpe_mm": 6.938248158926717
+      },
+      {
+        "source": "p44-dog-0004_brics-odroid-014_cam1",
+        "matches": 81,
+        "references": 162,
+        "pa_mpjpe_mm": 5.637413513925938
+      },
+      {
+        "source": "p52-instrument-0034_brics-odroid-014_cam1",
+        "matches": 162,
+        "references": 162,
+        "pa_mpjpe_mm": 9.226955438241266
+      },
+      {
+        "source": "p046-cleaning-tool",
+        "matches": 30,
+        "references": 40,
+        "pa_mpjpe_mm": 7.709915404097563
+      },
+      {
+        "source": "p047-folder",
+        "matches": 40,
+        "references": 40,
+        "pa_mpjpe_mm": 5.07621133435168
+      },
+      {
+        "source": "p048-baking",
+        "matches": 38,
+        "references": 40,
+        "pa_mpjpe_mm": 6.8276110795443135
+      },
+      {
+        "source": "p049-dog",
+        "matches": 40,
+        "references": 40,
+        "pa_mpjpe_mm": 11.974856763981135
+      },
+      {
+        "source": "p050-tea",
+        "matches": 20,
+        "references": 40,
+        "pa_mpjpe_mm": 4.480776936508916
+      },
+      {
+        "source": "p051-dog",
+        "matches": 39,
+        "references": 40,
+        "pa_mpjpe_mm": 5.6215090167362884
+      },
+      {
+        "source": "p053-baking",
+        "matches": 40,
+        "references": 40,
+        "pa_mpjpe_mm": 7.476166275401387
+      },
+      {
+        "source": "p054-instrument-folder",
+        "matches": 40,
+        "references": 40,
+        "pa_mpjpe_mm": 5.122485186009214
+      },
+      {
+        "source": "p055-plant",
+        "matches": 21,
+        "references": 29,
+        "pa_mpjpe_mm": 8.282041870116078
+      },
+      {
+        "source": "p056-firstaid",
+        "matches": 34,
+        "references": 40,
+        "pa_mpjpe_mm": 10.01689422527794
+      }
+    ]
+  },
+  "jitter": {
+    "EgoDex": 1.5911940818913681,
+    "GigaHands": 11.039604430692968,
+    "HOT3D": 1.7858616170991681,
+    "InterHand2.6M": 3.041583005571765
+  },
   "frames": 5603,
   "windows": 78,
   "clips": {

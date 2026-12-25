@@ -8,6 +8,7 @@ from html import escape
 from pathlib import Path
 
 from examples import EXAMPLES
+from comparisons import comparisons
 
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs"
@@ -156,6 +157,8 @@ def duel(table):
         ("hand_object", "Left/right errors, objects"),
         ("gloves", "Left/right errors, gloves"),
         ("frame_boundary", "Left/right errors, frame edge"),
+        ("low_quality", "Left/right errors, low quality"),
+        ("no_hands", "False boxes per frame, no hands"),
         ("crossing", "Flips per 100, crossing"),
         ("hand_overlap", "Flips per 100, overlap"),
         ("gloves", "Wearer recall, gloves"),
@@ -165,15 +168,23 @@ def duel(table):
         metric = (
             "side_flips_per_100"
             if title.startswith("Flips")
-            else "wearer_recall" if title.startswith("Wearer") else "side_error"
+            else (
+                "fp_per_image_no_hands_window"
+                if group == "no_hands"
+                else "wearer_recall" if title.startswith("Wearer") else "side_error"
+            )
         )
         row = table["EHLE " + group, metric]
-        values = [float(row[k]) for k in ("FenHands", "published_min")]
-        fmt = "{:.2%}" if row["unit"] == "fraction" else "{:.2f}"
+        values = [float(row[k]) for k in ("published_min", "FenHands")]
+        fmt = (
+            "{:.2%}"
+            if row["unit"] == "fraction"
+            else "{:.3f}" if group == "no_hands" else "{:.2f}"
+        )
         n = int(row["local_windows"])
         bars = "".join(
             f'<div class="pair" aria-label="{name} {fmt.format(v)}"><i class="{style}" style="width:{70*v/max(values):.3f}%"></i><b>{fmt.format(v)}</b></div>'
-            for v, style, name in zip(values, ("kept", "them"), ("FenHands", "HART-21"))
+            for v, style, name in zip(values, ("them", "kept"), ("HART-21", "FenHands"))
         )
         content.append(
             f'<div><h4>{title}</h4><p>{row["preferred"]} is better · {n} local clip{"s" if n!=1 else ""}</p>{bars}</div>'
@@ -228,22 +239,22 @@ def make_site(s):
     total, found, correct = map(sum, zip(*s["clips"].values()))
     slow, fast = s["speed"][0], s["speed"][-1]
     values = dict(
+        **comparisons(s, table),
+        CROSSFLIPS=f'{value("EHLE crossing","side_flips_per_100"):.2f}',
+        OVERFLIPS=f'{value("EHLE hand_overlap","side_flips_per_100"):.2f}',
+        EGOSHAPE=f'{value("EgoDex","pa_mpjpe_mm"):.2f}',
+        GIGAPOS=f'{value("GigaHands","mpjpe_mm"):.2f}',
         FOUND=f"{found:,}",
         TOTAL=f"{total:,}",
         WRONG=f"{found-correct:,}",
         SLOW=f"{slow[1]/slow[0]:.1%}",
         FAST=f"{fast[1]/fast[0]:.1%}",
         ELIGIBLE=rec[0],
-        OVERLAPERROR=f'{groups["hand_overlap"]["side_error"]:.1%}',
         FRAMES=f'{s["frames"]:,}',
         WINDOWS=s["windows"],
         AHEAD=ahead,
         MEASURED=len(measured),
-        WEARER=f'{value("EHLE","wearer_recall"):.1%}',
-        RECOVERED=f"{rec[2]}/{rec[0]}",
         EVENTUAL=rec[1],
-        HIDDEN=f'{groups["all"]["partly_hidden_recall"]:.1%}',
-        GIGA=f'{value("GigaHands","mpjpe_mm"):.1f}',
         STACKS=stacks(groups),
         MOTION=motion(s["speed"]),
         DUEL=duel(table),

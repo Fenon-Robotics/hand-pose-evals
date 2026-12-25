@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>FenHands</title>
+<title>FenHands vs HART-21 · Fenon</title>
 <meta name="description" content="FenHands tracks 21 joints per hand in video. A Fenon research note on crossings, occlusions and 3D accuracy across five datasets, with published HART-21 figures.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400;500&amp;family=Inter:wght@400;500&amp;family=Fira+Code:wght@400&amp;display=swap">
-<link rel="stylesheet" href="assets/fenhands.css">
+<link rel="stylesheet" href="assets/fenhands.css?comparison">
 <script>
 document.addEventListener('DOMContentLoaded', () => {
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
@@ -26,17 +26,62 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObse
 <header><div class="wrap"><a href="https://fenon.ai"><img class="logo" src="assets/fenon.svg" alt="Fenon"></a><a href="https://www.fenon.ai/blogs">Blogs</a></div></header>
 <div class="hero"><div class="wrap">
 <div class="mono">Research note · December 2026</div>
-<h1>FenHands</h1>
-<p class="lead">When two hands cross, can a tracker keep left and right straight? FenHands follows 21 joints on each hand from a single camera. We tested it on @@FRAMES@@ frames across five datasets. In clips with overlapping hands, it got the side wrong on @@OVERLAPERROR@@ of matches.</p>
+<h1>FenHands <span>vs</span> HART-21</h1>
+<p class="lead">FenHands had lower 3D hand-shape error on our EgoDex sample. Humyn HART-21 reported fewer left/right flips when hands crossed or overlapped. We compare our @@WINDOWS@@ windows with <a href="https://humynlabs.ai/humyn-hart-21">Humyn’s published results</a> on different clips.</p>
+<nav aria-label="Comparison sections"><a href="#tracking">Tracking</a><a href="#shape">Hand shape</a><a href="#datasets">All datasets</a><a href="#replays">Replays</a></nav>
 </div></div>
 <div class="wrap"><div class="stats">
-<div><b>@@WEARER@@</b><span>of the camera wearer’s hands found across 28 EHLE sessions</span></div>
-<div><b>@@HIDDEN@@</b><span>of partly hidden wearer hands found in those sessions</span></div>
-<div><b>@@RECOVERED@@</b><span>tracks back on the correct side within 250 ms after an event</span></div>
-<div><b>@@GIGA@@</b><span>mm average 3D joint position error across 15 GigaHands windows</span></div>
+<div><span>Crossing flips / 100</span><small>FenHands</small><b>@@CROSSFLIPS@@</b><span>HART-21 &nbsp;0.26</span></div>
+<div><span>Overlap flips / 100</span><small>FenHands</small><b>@@OVERFLIPS@@</b><span>HART-21 &nbsp;0.32</span></div>
+<div><span>EgoDex shape · mm</span><small>FenHands</small><b>@@EGOSHAPE@@</b><span>HART-21 &nbsp;8.5–9.3</span></div>
+<div><span>GigaHands position · mm</span><small>FenHands</small><b>@@GIGAPOS@@</b><span>HART-21 &nbsp;127</span></div>
 </div></div>
 <main class="wrap">
-<h2>When hands overlap</h2>
+<h2 id="tracking">Which tracker keeps left and right straight?</h2>
+<figure>
+<div class="label"><span>EHLE · side errors and flips</span><em>Lower is better</em></div>
+<div class="swipe">Scroll across for all five metrics →</div>
+@@SYSTEMS@@
+<figcaption>The first five rows come from <a href="https://humynlabs.ai/humyn-hart-21">Humyn’s comparison</a>. The first four systems used full condition sets. HART-21 used about 120 clips per condition. FenHands used 9 bystander, 1 glove, 10 crossing and 11 overlap clips. A flip is a change of side between matches on the same track. <a href="ehle-systems.csv" download>Download the table</a>.</figcaption>
+</figure>
+<p>HART-21 reports lower errors on four of these five measures. FenHands recorded no side errors on its one glove clip. During overlap, FenHands recorded @@OVERFLIPS@@ flips per 100 matched pairs, about ten times Humyn’s 0.32.</p>
+
+<h2 id="shape">Hand-shape error on all 20 published 3D slices</h2>
+<p>FenHands had lower hand-shape error in all five local EgoDex task groups. HART-21 reported lower error on GigaHands. The local cooking result rests on just 11 matched hands in one window.</p>
+<figure>
+<div class="label"><span>PA-MPJPE · millimetres</span><em>Lower is better</em></div>
+@@SLICES@@
+<div class="scale"><span>4 mm</span><i></i><span>15 mm</span></div>
+<figcaption>Darker cells mean larger errors after aligning position, rotation and scale. Brackets show Humyn’s 95% intervals where reported. A dash means we lack a corresponding sample. FenHands averages over matched hands. Local task groups use different clips. <a href="shape-slices.csv" download>Download scores, counts and source IDs</a>.</figcaption>
+</figure>
+<p>* We ran two extra 41-frame EgoDex windows for cloth folding and piano. They appear only in the slice comparison. The other EgoDex rows group furniture assembly, egg preparation and pick-and-place tasks from the main evaluation.</p>
+<p>All 12 HOT3D windows came from Aria recordings. We use fitted hand landmarks where Humyn uses native ones. The GigaHands row compares Humyn’s random sample with our five demo and ten studio windows. The three local InterHand2.6M windows cannot represent either timed sample.</p>
+
+<h2 id="datasets">HART-21 and FenHands across seven datasets</h2>
+<p>On the five datasets we measured, @@AHEAD@@ of @@MEASURED@@ main FenHands scores were better than the strongest end of Humyn’s published range. That count excludes the individual hard cases and alternate protocols. Different samples and scoring rules prevent a controlled ranking.</p>
+<figure class="datasets">
+<div class="label"><span>Published clips and local windows</span><em>↑ Higher or ↓ lower is better</em></div>
+@@DATASETTABLES@@
+<figcaption>HART-21 ranges span slices. FenHands reports one pooled result per dataset. Shape is PA-MPJPE and position is MPJPE in camera space. PCK counts joints within 10% of hand size in 2D or 20 mm in 3D. EHLE uses wearer recall, wearer AP50 and 2D keypoint recall. The alternate InterHand2.6M row uses Humyn’s second detector. A dash means no result and n/a means the metric does not apply. <a href="fenhands.csv" download>Download all 56 targets</a>.</figcaption>
+</figure>
+
+<h2>Where the trackers differ on EHLE</h2>
+<figure>
+<div class="label"><span>Eight conditions · EHLE</span><em>Published and local scores</em></div>
+<div class="key"><span class="them"></span>HART-21 (published)<span class="kept"></span>FenHands</div>
+<div class="duel">@@DUEL@@</div>
+<figcaption>Each pair has its own scale. For frames with no hands we count false detections. There is no side to score on an empty frame. FenHands used the public EHLE evaluator on the left view.</figcaption>
+</figure>
+
+<h2>How steady is the motion?</h2>
+<figure>
+<div class="label"><span>Jitter · mm/frame²</span><em>Lower is steadier</em></div>
+<div class="swipe">Scroll across for all datasets →</div>
+@@JITTER@@
+<figcaption>Humyn gives one range for each source without a dataset breakdown in its jitter table. We report FenHands separately on each 3D dataset. The local measure uses three successive matched frames and includes real changes in motion. Smoothing can reduce jitter while losing detail.</figcaption>
+</figure>
+
+<h2 id="replays">When hands overlap</h2>
 <figure>
 <div class="label"><span>What happened to the wearer’s hands · EHLE</span><em>FenHands</em></div>
 <div class="key"><span class="kept"></span>Correct side<span class="taken"></span>Wrong side<span class="lost"></span>Missed</div>
@@ -72,14 +117,6 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObse
 <p>The overhead view uses the depth FenHands predicted from the same camera. A jump in depth can be hard to spot in the front view.</p>
 <p><b>What the controlled test leaves out.</b> We introduced errors after inference in 27 EgoDex and HOT3D clips. A real occlusion may hide a hand from all the inputs FenHands uses for recovery.</p>
 
-<h2>How FenHands compares with HART-21</h2>
-<figure>
-<div class="label"><span>EHLE hard cases</span><em>Published HART-21 figures</em></div>
-<div class="key"><span class="kept"></span>FenHands<span class="them"></span>HART-21 (published)</div>
-<div class="duel">@@DUEL@@</div>
-<figcaption>Each pair has its own scale. Humyn reports fewer side flips during crossings and overlaps. The glove result comes from one local clip. Across the five datasets, FenHands scored better than the best figure in Humyn’s published range on @@AHEAD@@ of @@MEASURED@@ main metrics. The clips and scoring differ, so these figures cannot establish a head-to-head win. <a href="fenhands.csv" download>Download all 56 comparisons</a>.</figcaption>
-</figure>
-
 <h2>Finding the hand and placing the joints</h2>
 <div class="two">@@RECALL@@@@JOINTS@@</div>
 
@@ -99,7 +136,7 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObse
 <h2>What this does not show</h2>
 <ul class="limits">
 <li>We did not run HART-21. We used Humyn’s published figures and could not verify the comparison on identical clips.</li>
-<li>We evaluated @@WINDOWS@@ windows across five datasets. We have no local results for EgoStandard or Ego-Exo4D.</li>
+<li>The main evaluation covers @@FRAMES@@ frames in @@WINDOWS@@ windows across five datasets. We have no local results for EgoStandard or Ego-Exo4D.</li>
 <li>InterHand2.6M covers three windows. The EHLE glove result comes from a single session.</li>
 <li>EHLE measures 2D tracking. It cannot tell us how accurate the predicted depth was during a crossing.</li>
 <li>We held GigaHands studio subjects out of calibration. We cannot rule out overlap with the training data of the underlying networks.</li>
@@ -109,7 +146,7 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObse
 </ul>
 
 <h2>Credits and code</h2>
-<p>FenHands combines <a href="https://fenon-robotics.github.io/ViDiHand-fenon/">ViDiHand2</a>, <a href="https://huggingface.co/nvidia/EgoHand-v1">NVIDIA EgoHand-v1</a> and <a href="https://github.com/noahcao/FAH">FAH-H</a> with a shared tracker and camera calibration. The first-person evaluation uses the <a href="https://github.com/Ropedia/EHLE">EHLE scorer</a>. <a href="https://humynlabs.ai/HumynHART-21">Humyn Labs</a> published the HART-21 figures. See the <a href="https://github.com/Fenon-Robotics/hand-pose-evals">FenHands code and run instructions</a> and <a href="fenhands.csv" download>benchmark CSV</a>. Model and dataset licences apply separately.</p>
+<p>FenHands combines <a href="https://fenon-robotics.github.io/ViDiHand-fenon/">ViDiHand2</a>, <a href="https://huggingface.co/nvidia/EgoHand-v1">NVIDIA EgoHand-v1</a> and <a href="https://github.com/noahcao/FAH">FAH-H</a> with a shared tracker and camera calibration. The first-person evaluation uses the <a href="https://github.com/Ropedia/EHLE">EHLE scorer</a>. <a href="https://humynlabs.ai/humyn-hart-21">Humyn Labs</a> published the HART-21 figures. See the <a href="https://github.com/Fenon-Robotics/hand-pose-evals">FenHands code and run instructions</a> and <a href="fenhands.csv" download>benchmark CSV</a>. Model and dataset licences apply separately.</p>
 </main>
 
 </body>

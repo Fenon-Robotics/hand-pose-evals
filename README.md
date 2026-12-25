@@ -1,10 +1,22 @@
 # FenHands
 
-[Read the evaluation](https://fenon-robotics.github.io/hand-pose-evals/) · [Download 56 benchmark comparisons](docs/fenhands.csv) · [Tracking and calibration](FENHANDS.md)
+[FenHands vs HART-21](https://fenon-robotics.github.io/hand-pose-evals/) · [EHLE systems](docs/ehle-systems.csv) · [Hand shape by slice](docs/shape-slices.csv) · [All 56 targets](docs/fenhands.csv) · [Tracking and calibration](FENHANDS.md)
 
 FenHands takes one calibrated RGB video and predicts 21 joints for each hand. It uses ViDiHand2, NVIDIA EgoHand-v1 and FAH-H together, then tracks left and right hands across the clip. A single inference command selects the processing path from camera calibration. The model uses future frames and processes the video offline.
 
 We evaluated FenHands on 78 windows and 5,603 frames across five datasets. Humyn’s published HART-21 results use different clips and scoring. We have no paired ranking or local measurements for EgoStandard and Ego-Exo4D.
+
+## Compare the results
+
+The [published HART-21 benchmark](https://humynlabs.ai/humyn-hart-21) supplies the comparison systems, 20 shape estimates and available 95% intervals. [Local slice assignments](tools/shape_groups.py) group explicit tasks and verified Aria recordings. We weight each local shape error by the number of matched hands. Empty comparisons have no corresponding local measure. The GigaHands estimate pools five demo windows and ten studio windows.
+
+Two extra EgoDex measurements use the central 41 frames of test clip 0 for cloth folding and piano. They appear only in the shape table. To reproduce them from the public EgoDex test archive, run the following in the configured GPU environment. Use a fresh directory under `runs/egodex_slices` to avoid reusing cached predictions.
+
+```bash
+source activate.sh
+python tools/egodex_slices.py
+python tools/build_evals.py
+```
 
 ## Run FenHands
 

@@ -1,0 +1,18 @@
+{
+  "fold_stack_unstack_unfold_cloths": {
+    "source": "test/fold_stack_unstack_unfold_cloths/0",
+    "start": 129,
+    "frames": 41,
+    "matches": 41,
+    "references": 41,
+    "pa_mpjpe_mm": 7.590156107051024
+  },
+  "play_piano": {
+    "source": "test/play_piano/0",
+    "start": 129,
+    "frames": 41,
+    "matches": 82,
+    "references": 82,
+    "pa_mpjpe_mm": 5.247892082890246
+  }
+}

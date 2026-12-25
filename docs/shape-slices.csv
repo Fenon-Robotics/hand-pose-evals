@@ -1,0 +1,21 @@
+dataset,slice,HART-21_mm,HART-21_95_low,HART-21_95_high,FenHands_mm,windows,matched_hands,reference_hands,local_sources,scope
+EgoStandard,Assembly and repair,7.73,7.2,8.2,,0,,,,No equivalent local sample
+EgoStandard,Cooking,7.93,7.2,8.3,,0,,,,No equivalent local sample
+EgoStandard,Folding cloth,7.53,7.2,7.9,,0,,,,No equivalent local sample
+EgoStandard,Hard clips,7.48,6.5,8.3,,0,,,,No equivalent local sample
+EgoStandard,"Pick, place, organize",7.20,6.9,7.5,,0,,,,No equivalent local sample
+EgoDex,Assembly and repair,8.79,8.6,9.0,6.250158938372592,3,238,238,assemble_disassemble_furniture_bench_chair__26 | assemble_disassemble_furniture_bench_drawer__24 | assemble_disassemble_furniture_bench_lamp__20,"Local task grouping, different samples"
+EgoDex,Cooking,8.98,8.7,9.2,8.250461824606091,1,11,12,boil_serve_egg__0,"Local task grouping, different samples"
+EgoDex,Folding cloth,9.12,8.8,9.5,7.590156107051024,1,41,41,test/fold_stack_unstack_unfold_cloths/0,Supplemental EgoDex test window
+EgoDex,"Music, fine motor",8.49,8.2,8.8,5.247892082890246,1,82,82,test/play_piano/0,Supplemental EgoDex test window
+EgoDex,"Pick, place, organize",9.27,9.0,9.5,5.393152205430313,4,317,317,pick_place_food__32 | stock_unstock_fridge__19 | pick_up_and_put_down_case_or_bag__12 | vertical_pick_place__12,"Local task grouping, different samples"
+Ego-Exo4D,Assembly and repair,14.28,12.9,16.3,,0,,,,No equivalent local sample
+Ego-Exo4D,Cooking,12.76,11.7,13.9,,0,,,,No equivalent local sample
+Ego-Exo4D,COVID test,9.89,9.3,10.6,,0,,,,No equivalent local sample
+Ego-Exo4D,"Music, fine motor",9.15,8.0,10.7,,0,,,,No equivalent local sample
+HOT3D,Hard clips,7.54,,,,0,,,,No equivalent local sample
+HOT3D,Aria glasses,8.55,,,4.538787920958886,12,1116,1116,P0001_95eabc0a_seg_000 | P0003_f4730606_seg_000 | P0011_76ea6d47_seg_000_qc_cut_000 | P0001_83b755aa_seg_004_qc_cut_000 | P0009_5bb7cc2a_seg_006_qc_cut_001 | P0011_76ea6d47_seg_000_qc_cut_002 | P0001_83b755aa_seg_000_qc_cut_000 | P0003_5766eae8_seg_001 | P0009_5bb7cc2a_seg_000 | P0010_924e574e_seg_000 | P0011_0c2d00ed_seg_000_qc_cut_000 | P0014_65c6a968_seg_000,"Fitted landmarks, different samples"
+HOT3D,Quest 3,8.67,,,,0,,,,No equivalent local sample
+GigaHands,"Studio, random",6.34,6.0,6.7,7.2521759803957835,15,1021,1196,p36-tea-0010_brics-odroid-014_cam1 | p41-boxing-0021_brics-odroid-014_cam1 | p41-plant-0004_brics-odroid-014_cam1 | p44-dog-0004_brics-odroid-014_cam1 | p52-instrument-0034_brics-odroid-014_cam1 | p046-cleaning-tool | p047-folder | p048-baking | p049-dog | p050-tea | p051-dog | p053-baking | p054-instrument-folder | p055-plant | p056-firstaid,"Pooled demo and studio windows, different sampling"
+InterHand2.6M,"Studio, 10-minute sample",9.53,8.6,10.5,,0,,,,No equivalent local sample
+InterHand2.6M,"Studio, 1-hour sample",9.70,9.1,10.4,,0,,,,No equivalent local sample

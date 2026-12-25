@@ -9,6 +9,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "EHLE"))
 
+from shape_groups import groups as shape_groups
 from ehle.data import load_metadata, load_clip
 from ehle.metrics import score_clip_view
 from ehle.predictions import load_system, load_clip_predictions
@@ -93,6 +94,12 @@ def measure(run):
         assert group["side_output_coverage"] == 1
         conditions[name] = {k: group[k] for k in keys}
     return dict(
+        shape_groups=shape_groups(summary),
+        jitter={
+            ds: v["fusion"]["jitter_mm_frame2"]
+            for ds, v in summary["sets"].items()
+            if "/" not in ds
+        },
         frames=summary["frames"],
         windows=len(summary["clips"]),
         clips=clips,
