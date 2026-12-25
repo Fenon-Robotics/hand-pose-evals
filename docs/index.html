@@ -7,6 +7,20 @@
 <meta name="description" content="FenHands tracks 21 joints per hand in video. A Fenon research note on crossings, occlusions and 3D accuracy across five datasets, with published HART-21 figures.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400;500&amp;family=Inter:wght@400;500&amp;family=Fira+Code:wght@400&amp;display=swap">
 <link rel="stylesheet" href="assets/fenhands.css">
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      const video = entry.target;
+      if (entry.isIntersecting) video.play().catch(() => {});
+      else video.pause();
+    }
+  }, {threshold: 0.15});
+  document.querySelectorAll('video').forEach(video => observer.observe(video));
+}
+});
+</script>
 </head>
 <body>
 <header><div class="wrap"><a href="https://fenon.ai"><img class="logo" src="assets/fenon.svg" alt="Fenon"></a><a href="https://www.fenon.ai/blogs">Blogs</a></div></header>
@@ -85,8 +99,7 @@
 <figure><div class="label"><span>HOT3D shape · 21 joints · mm</span><em>lower is better</em></div><div class="chart" style="--t:20%"><div class="row"><div class="name">HART-21<small>98 published clips</small></div><div class="plot"><i style="width:79.580%"></i><b style="left:79.580%">3.979 mm</b></div></div><div class="row ours"><div class="name">FenHands<small>12 local windows</small></div><div class="plot"><i style="width:90.415%"></i><b style="left:90.415%">4.521 mm</b></div></div><div class="row axis"><div></div><div class="plot"><span style="left:0%">0</span><span style="left:20%">1</span><span style="left:40%">2</span><span style="left:60%">3</span><span style="left:80%">4</span><span style="left:100%">5</span></div></div></div><figcaption>Humyn reports a separate 21-joint result under the FAH protocol. Our local diagnostic uses different clips and reference boxes.</figcaption></figure>
 
 <h2>On subjects held out of calibration</h2>
-<figure><div class="label"><span>Camera-space position error · 19 joints · mm</span><em>lower is better</em></div><div class="chart" style="--t:25%"><div class="row ours"><div class="name">HOT3D<small>12 windows</small></div><div class="plot"><i style="width:16.489%"></i><b style="left:16.489%">13.19 mm</b></div></div><div class="row ours"><div class="name">EgoDex<small>20 windows</small></div><div class="plot"><i style="width:24.731%"></i><b style="left:24.731%">19.78 mm</b></div></div><div class="row ours"><div class="name">InterHand2.6M<small>3 windows</small></div><div class="plot"><i style="width:39.591%"></i><b style="left:39.591%">31.67 mm</b></div></div><div class="row ours"><div class="name">GigaHands<small>15 windows</small></div><div class="plot"><i style="width:79.942%"></i><b style="left:79.942%">63.95 mm</b></div></div><div class="row axis"><div></div><div class="plot"><span style="left:0%">0</span><span style="left:25%">20</span><span style="left:50%">40</span><span style="left:75%">60</span><span style="left:100%">80</span></div></div></div><figcaption>Position error includes depth and scale errors. We average over matched hands. The CSV also reports recall and the share of correct joints including misses.</figcaption></figure>
-<p>On GigaHands, position error averaged 80.22 mm on ten windows with subjects held out of camera calibration and 55.76 mm on five demo windows. The pooled result still missed Humyn’s targets for shape error (7.25 vs 6.30 mm) and box AP50 (60.14% vs 65%).</p>
+<figure><div class="label"><span>GigaHands position error · 19 joints · mm</span><em>lower is better</em></div><div class="chart" style="--t:20%"><div class="row ours"><div class="name">Demo<small>5 windows</small></div><div class="plot"><i style="width:55.762%"></i><b style="left:55.762%">55.76 mm</b></div></div><div class="row ours"><div class="name">Held-out subjects<small>10 windows</small></div><div class="plot"><i style="width:80.216%"></i><b style="left:80.216%">80.22 mm</b></div></div><div class="row ours"><div class="name">All subjects<small>15 windows</small></div><div class="plot"><i style="width:63.953%"></i><b style="left:63.953%">63.95 mm</b></div></div><div class="row axis"><div></div><div class="plot"><span style="left:0%">0</span><span style="left:20%">20</span><span style="left:40%">40</span><span style="left:60%">60</span><span style="left:80%">80</span><span style="left:100%">100</span></div></div></div><figcaption>We held the studio subjects out of camera calibration. Position error includes depth and scale and averages over matched hands. Across all 15 windows, FenHands missed Humyn’s targets for shape error (7.25 vs 6.30 mm) and box AP50 (60.14% vs 65%).</figcaption></figure>
 <div class="clips"><div class="clip"><video src="assets/p047-folder.mp4" poster="assets/p047-folder.jpg" controls muted loop playsinline preload="none" aria-label="Folder. GigaHands subject 047 · 20 frames at 30 fps."></video><p><b>Folder.</b> GigaHands subject 047 · 20 frames at 30 fps.</p></div>
 <div class="clip"><video src="assets/p053-baking.mp4" poster="assets/p053-baking.jpg" controls muted loop playsinline preload="none" aria-label="Baking. GigaHands subject 053 · 20 frames at 30 fps."></video><p><b>Baking.</b> GigaHands subject 053 · 20 frames at 30 fps.</p></div></div>
 <p class="mono">FenHands · blue left, orange right · selected GigaHands studio windows · original speed</p>
@@ -96,26 +109,19 @@
 
 <h2>What this does not show</h2>
 <ul class="limits">
-<li>We evaluated FenHands on 78 local windows. We did not run HART-21 or receive Humyn’s exact clip list, scoring configuration or predictions.</li>
-<li>We have no local results for EgoStandard or Ego-Exo4D. InterHand2.6M covers only three windows.</li>
+<li>We did not run HART-21. We used Humyn’s published figures and could not verify the comparison on identical clips.</li>
+<li>We evaluated 78 windows across five datasets. We have no local results for EgoStandard or Ego-Exo4D.</li>
+<li>InterHand2.6M covers three windows. The EHLE glove result comes from a single session.</li>
+<li>EHLE measures 2D tracking. It cannot tell us how accurate the predicted depth was during a crossing.</li>
 <li>We held GigaHands studio subjects out of calibration. We cannot rule out overlap with the training data of the underlying networks.</li>
-<li>FenHands uses future frames. These measurements describe offline processing. The replays show predictions alone, so they cannot establish accuracy by eye.</li>
+<li>The replays show predictions alone. Both angles come from one camera, so neither provides independent confirmation of the pose.</li>
+<li>FenHands uses future frames. The timings describe offline processing.</li>
+<li>The FAH weights are available for noncommercial research only.</li>
 </ul>
 
 <h2>Credits and code</h2>
 <p>FenHands combines <a href="https://fenon-robotics.github.io/ViDiHand-fenon/">ViDiHand2</a>, <a href="https://huggingface.co/nvidia/EgoHand-v1">NVIDIA EgoHand-v1</a> and <a href="https://github.com/noahcao/FAH">FAH-H</a> with a shared tracker and camera calibration. The first-person evaluation uses the <a href="https://github.com/Ropedia/EHLE">EHLE scorer</a>. <a href="https://humynlabs.ai/HumynHART-21">Humyn Labs</a> published the HART-21 figures. See the <a href="https://github.com/Fenon-Robotics/hand-pose-evals">FenHands code and run instructions</a> and <a href="fenhands.csv" download>benchmark CSV</a>. Model and dataset licences apply separately.</p>
 </main>
-<script>
-if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
-  const observer = new IntersectionObserver(entries => {
-    for (const entry of entries) {
-      const video = entry.target;
-      if (entry.isIntersecting) video.play().catch(() => {});
-      else video.pause();
-    }
-  }, {threshold: 0.15});
-  document.querySelectorAll('video').forEach(video => observer.observe(video));
-}
-</script>
+
 </body>
 </html>

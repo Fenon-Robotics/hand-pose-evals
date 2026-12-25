@@ -7,6 +7,20 @@
 <meta name="description" content="FenHands tracks 21 joints per hand in video. A Fenon research note on crossings, occlusions and 3D accuracy across five datasets, with published HART-21 figures.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400;500&amp;family=Inter:wght@400;500&amp;family=Fira+Code:wght@400&amp;display=swap">
 <link rel="stylesheet" href="assets/fenhands.css">
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      const video = entry.target;
+      if (entry.isIntersecting) video.play().catch(() => {});
+      else video.pause();
+    }
+  }, {threshold: 0.15});
+  document.querySelectorAll('video').forEach(video => observer.observe(video));
+}
+});
+</script>
 </head>
 <body>
 <header><div class="wrap"><a href="https://fenon.ai"><img class="logo" src="assets/fenon.svg" alt="Fenon"></a><a href="https://www.fenon.ai/blogs">Blogs</a></div></header>
@@ -76,7 +90,6 @@
 
 <h2>On subjects held out of calibration</h2>
 @@POSITION@@
-<p>On GigaHands, position error averaged @@HELD@@ mm on ten windows with subjects held out of camera calibration and @@DEMO@@ mm on five demo windows. The pooled result still missed Humyn’s targets for shape error (@@GIGASHAPE@@ vs 6.30 mm) and box AP50 (@@GIGAAP@@ vs 65%).</p>
 <div class="clips">@@STUDIO@@</div>
 <p class="mono">FenHands · blue left, orange right · selected GigaHands studio windows · original speed</p>
 
@@ -85,26 +98,19 @@
 
 <h2>What this does not show</h2>
 <ul class="limits">
-<li>We evaluated FenHands on @@WINDOWS@@ local windows. We did not run HART-21 or receive Humyn’s exact clip list, scoring configuration or predictions.</li>
-<li>We have no local results for EgoStandard or Ego-Exo4D. InterHand2.6M covers only three windows.</li>
+<li>We did not run HART-21. We used Humyn’s published figures and could not verify the comparison on identical clips.</li>
+<li>We evaluated @@WINDOWS@@ windows across five datasets. We have no local results for EgoStandard or Ego-Exo4D.</li>
+<li>InterHand2.6M covers three windows. The EHLE glove result comes from a single session.</li>
+<li>EHLE measures 2D tracking. It cannot tell us how accurate the predicted depth was during a crossing.</li>
 <li>We held GigaHands studio subjects out of calibration. We cannot rule out overlap with the training data of the underlying networks.</li>
-<li>FenHands uses future frames. These measurements describe offline processing. The replays show predictions alone, so they cannot establish accuracy by eye.</li>
+<li>The replays show predictions alone. Both angles come from one camera, so neither provides independent confirmation of the pose.</li>
+<li>FenHands uses future frames. The timings describe offline processing.</li>
+<li>The FAH weights are available for noncommercial research only.</li>
 </ul>
 
 <h2>Credits and code</h2>
 <p>FenHands combines <a href="https://fenon-robotics.github.io/ViDiHand-fenon/">ViDiHand2</a>, <a href="https://huggingface.co/nvidia/EgoHand-v1">NVIDIA EgoHand-v1</a> and <a href="https://github.com/noahcao/FAH">FAH-H</a> with a shared tracker and camera calibration. The first-person evaluation uses the <a href="https://github.com/Ropedia/EHLE">EHLE scorer</a>. <a href="https://humynlabs.ai/HumynHART-21">Humyn Labs</a> published the HART-21 figures. See the <a href="https://github.com/Fenon-Robotics/hand-pose-evals">FenHands code and run instructions</a> and <a href="fenhands.csv" download>benchmark CSV</a>. Model and dataset licences apply separately.</p>
 </main>
-<script>
-if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
-  const observer = new IntersectionObserver(entries => {
-    for (const entry of entries) {
-      const video = entry.target;
-      if (entry.isIntersecting) video.play().catch(() => {});
-      else video.pause();
-    }
-  }, {threshold: 0.15});
-  document.querySelectorAll('video').forEach(video => observer.observe(video));
-}
-</script>
+
 </body>
 </html>
