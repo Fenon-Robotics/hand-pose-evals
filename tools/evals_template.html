@@ -6,7 +6,8 @@
 <title>FenHands vs HART-21 · Fenon</title>
 <meta name="description" content="FenHands tracks 21 joints per hand in video. A Fenon research note on crossings, occlusions and 3D accuracy across five datasets, with published HART-21 figures.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400;500&amp;family=Inter:wght@400;500&amp;family=Fira+Code:wght@400&amp;display=swap">
-<link rel="stylesheet" href="assets/fenhands.css?slices">
+<link rel="stylesheet" href="assets/fenhands.css?ensemble">
+<script src="assets/ensemble.js" defer></script>
 <script>
 document.addEventListener('DOMContentLoaded', () => {
 const access = document.getElementById('access');
@@ -25,7 +26,7 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObse
       else video.pause();
     }
   }, {threshold: 0.15});
-  document.querySelectorAll('video').forEach(video => observer.observe(video));
+  document.querySelectorAll('.clips video').forEach(video => observer.observe(video));
 }
 });
 </script>
@@ -36,7 +37,7 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObse
 <div class="mono">Research note · December 2026</div>
 <h1>FenHands <span>vs</span> HART-21</h1>
 <p class="lead">FenHands had lower 3D hand-shape error on our EgoDex sample. Humyn HART-21 reported fewer left/right flips when hands crossed or overlapped. We compare the main @@WINDOWS@@-window run and additional tests with <a href="https://humynlabs.ai/humyn-hart-21">Humyn’s published results</a>. The clips and sampling differ.</p>
-<nav aria-label="Comparison sections"><a href="#tracking">Tracking</a><a href="#shape">Hand shape</a><a href="#datasets">All datasets</a><a href="#replays">Replays</a></nav>
+<nav aria-label="Comparison sections"><a href="#tracking">Tracking</a><a href="#shape">Hand shape</a><a href="#datasets">All datasets</a><a href="#ensemble">Ensemble videos</a><a href="#replays">Joint replays</a></nav>
 </div></div>
 <div class="wrap"><div class="stats">
 <div><span>Crossing flips / 100</span><small>FenHands</small><b>@@CROSSFLIPS@@</b><span>HART-21 &nbsp;0.26</span></div>
@@ -45,6 +46,46 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObse
 <div><span>GigaHands position · mm</span><small>FenHands</small><b>@@GIGAPOS@@</b><span>HART-21 &nbsp;127</span></div>
 </div></div>
 <main class="wrap">
+<section class="ensemble" aria-labelledby="ensemble">
+<h2 id="ensemble">FenHands ensemble</h2>
+<p>Watch FenHands track 21 joints per hand on all 14 clips from <a href="https://fenon-robotics.github.io/ViDiHand-fenon/">Fenon’s ViDiHand2 study</a>. Switch to the side-by-side view to see where the predictions diverge.</p>
+<div class="gallery">
+<div class="group-switch js-only" role="group" aria-label="Choose a dataset">@@GROUPS@@</div>
+<div class="gallery-head">
+<div class="clip-title" aria-live="polite"></div>
+<div class="modes js-only" role="group" aria-label="Video layout">
+<button type="button" data-pair="false" aria-pressed="true">FenHands</button>
+<button type="button" data-pair="true" aria-pressed="false">Side by side</button>
+</div>
+</div>
+<video id="ensemble-player" src="@@FIRST@@.mp4" poster="@@FIRST@@.jpg" aria-label="FenHands hand pose overlay" controls muted playsinline loop preload="metadata"></video>
+<div class="gallery-controls">
+<div class="hand-key"><span>Left hand</span><span>Right hand</span></div>
+<div class="step js-only">
+<button type="button" data-step="-1" aria-label="Previous frame">−1</button>
+<output aria-live="off" aria-label="Current frame"></output>
+<button type="button" data-step="1" aria-label="Next frame">+1</button>
+</div>
+<div class="rates js-only" role="group" aria-label="Playback speed">
+<button type="button" data-rate="0.25">¼×</button>
+<button type="button" data-rate="0.5">½×</button>
+<button type="button" data-rate="1">1×</button>
+</div>
+</div>
+<div class="tiles" aria-label="Video clips">@@TILES@@</div>
+<div class="resource-links">
+<a class="download js-only" download>Download overlay</a>
+<a class="reference js-only" target="_blank" rel="noopener">Original clip ↗</a>
+<a href="ensemble.csv" download>Clip manifest ↓</a>
+</div>
+</div>
+<p class="gallery-note">FenHands combines ViDiHand2, NVIDIA EgoHand-v1 and FAH-H on the original camera frames. Camera settings guide the tracker. Blue and orange show predicted sides. Watch <a href="?clip=eh_fail_1#ensemble">Jenga clip 07</a> for a pose that follows the other player. Missing predictions stay blank. The comparison pairs the study’s ViDiHand2 panel on the left with FenHands on the right. Green and red boxes on EHLE belong to the reference panel.</p>
+<details class="gallery-note"><summary>Source footage and processing</summary>
+<p>These @@GALLERYFRAMES@@ frames illustrate model behaviour and do not change the benchmark scores. We used the source frame rate for inference. Playback starts at half speed for EHLE and EgoHands and full speed for Gen-HumanEgo, matching the study. <a href="https://github.com/Fenon-Robotics/hand-pose-evals/blob/main/ENSEMBLE.md">Reproduce the overlays</a>.</p>
+<p>EHLE by <a href="https://github.com/Ropedia/EHLE">Ropedia</a> (<a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>). EgoHands by <a href="https://doi.org/10.1109/ICCV.2015.226">Bambach et al.</a> (ICCV 2015). We assumed a 54° horizontal field of view for EgoHands, as in the original study, and obscured faces for display. Gen-HumanEgo by <a href="https://huggingface.co/datasets/genrobot2025/Gen-HumanEgo">GenRobot</a> via <a href="https://huggingface.co/datasets/WANG-XIXI/EgoHandBench">EgoHandBench</a>. Gen-HumanEgo clips with overlays are shared under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
+</details>
+</section>
+
 <h2 id="tracking">Which tracker keeps left and right straight?</h2>
 <figure>
 <div class="label"><span>EHLE · side errors and flips</span><em>Lower is better</em></div>
@@ -159,7 +200,7 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObse
 <li>The original InterHand2.6M result covers three windows. The EHLE glove result comes from a single session.</li>
 <li>EHLE measures 2D tracking. It cannot tell us how accurate the predicted depth was during a crossing.</li>
 <li>We held GigaHands studio subjects out of calibration. We cannot rule out overlap with the training data of the underlying networks.</li>
-<li>The replays show predictions alone. Both angles come from one camera, so neither provides independent confirmation of the pose.</li>
+<li>The joint-only replays below the ensemble gallery show predictions alone. Both angles come from one camera, so neither provides independent confirmation of the pose.</li>
 <li>FenHands uses future frames. The timings describe offline processing.</li>
 <li>The FAH weights are available for noncommercial research only.</li>
 </ul>

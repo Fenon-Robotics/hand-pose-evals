@@ -142,3 +142,68 @@ thead th,.heatmap th[scope=rowgroup]{font:11px/1.55 var(--mono);letter-spacing:.
 .slice-notes summary::marker{color:var(--rust)}
 .slice-notes p{font-size:15px;color:var(--mute)}
 @media(max-width:600px){.heatmap .missing a{font-size:10px}}
+
+/* Ensemble viewer */
+.ensemble{max-width:1000px}
+#ensemble{scroll-margin-top:28px}
+.gallery{margin:28px 0 18px}
+.gallery button{font:inherit;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;background:none;color:var(--mute);padding:0}
+.gallery :is(button,a):focus-visible{outline:2px solid var(--rust);outline-offset:3px}
+.gallery button:hover{color:var(--rust)}
+.gallery button:disabled{opacity:.38;cursor:default}
+.gallery .group-switch{display:flex;gap:32px;border-bottom:1px solid var(--line)}
+.gallery .group-switch button{position:relative;font-size:15px;padding:10px 0 12px}
+.gallery .group-switch small{font:12px var(--mono)}
+.group-switch [aria-pressed=true]::after{content:"";position:absolute;bottom:-1px;height:3px;left:0;right:0;background:var(--orange)}
+.gallery .group-switch [aria-pressed=true]{color:var(--ink)}
+.gallery-head,.gallery-controls,.resource-links,.step,.rates,.hand-key,.modes{display:flex;align-items:center;gap:12px}
+.gallery-head,.gallery-controls{justify-content:space-between;flex-wrap:wrap}
+.gallery-head{padding:18px 0 12px}
+.clip-title{font:400 23px/1.22 var(--head);letter-spacing:-.025em}
+.clip-info{display:block;color:var(--mute);font:11px/1.6 var(--mono);margin-top:4px;letter-spacing:0}
+.gallery .modes,.gallery .rates{gap:0;background:var(--paper);padding:3px}
+.gallery .modes button{padding:7px 14px;font-size:13px}
+.gallery :is(.modes,.rates) [aria-pressed=true]{background:var(--ink);color:white}
+.gallery video{aspect-ratio:1;max-height:clamp(360px,58vh,595px);object-fit:contain;background:#161816}
+.gallery video[data-group="EgoHands"]{aspect-ratio:16/9}
+.gallery video[data-group="Gen-HumanEgo"]{aspect-ratio:6/5}
+.gallery video.paired{aspect-ratio:1032/514}
+.gallery video.paired[data-group="EgoHands"]{aspect-ratio:1288/362}
+.gallery video.paired[data-group="Gen-HumanEgo"]{aspect-ratio:1160/512}
+.gallery-controls{padding:12px 0;border-bottom:1px solid var(--line);font:12px var(--mono)}
+.hand-key{font:13px var(--body);gap:16px}
+.hand-key span{display:inline-flex;align-items:center;gap:6px}
+.hand-key span:before{content:"";height:10px;width:10px;border-radius:50%;background:#22aaff}
+.hand-key span+span:before{background:#ff740e}
+.gallery .step button,.gallery .rates button{min-width:42px;min-height:32px}
+.gallery .step button{border:1px solid var(--line);color:var(--ink)}
+.step output{text-align:center;min-width:9ch}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0}
+.tiles a{display:block;text-decoration:none;color:var(--mute);font-size:13px;line-height:1.4}
+.tiles img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--paper);margin-bottom:7px}
+.tiles a[aria-current=true] img,.tiles a:hover img{outline:3px solid var(--orange);outline-offset:-3px}
+.tiles a[aria-current=true]{color:var(--rust)}
+.resource-links{flex-wrap:wrap;gap:8px 22px;justify-content:flex-start;font-size:13px}
+.gallery-note{color:var(--mute);font-size:14px;max-width:80ch}
+.gallery-note summary{cursor:pointer;color:var(--ink)}
+.gallery:not(.ready) .js-only,.gallery [hidden]{display:none}
+@media(max-width:720px){
+ .gallery .group-switch{gap:10px;justify-content:space-between}
+ .gallery .group-switch button{gap:4px;font-size:13px}
+ .gallery .group-switch small{font-size:10px}
+ .gallery .step{gap:5px}
+ .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .clip-title{font-size:20px}
+ .gallery .modes button{padding:8px 10px}
+ .gallery-controls{gap:8px}
+ .gallery .rates button,.gallery .step button{min-width:38px;min-height:36px}
+}
+@media(max-width:540px){
+ .gallery-head{gap:10px;padding-top:14px}
+ .clip-title,.hand-key{width:100%}
+ .gallery .modes{width:100%}
+ .gallery .modes button{flex:1}
+ .gallery .group-switch button{font-size:12px}
+ .gallery .step,.gallery .rates{font-size:11px}
+ .gallery .rates button,.gallery .step button{min-width:32px}
+}

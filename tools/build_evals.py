@@ -8,6 +8,7 @@ from html import escape
 from pathlib import Path
 
 from examples import EXAMPLES
+from ensemble_gallery import gallery
 from comparisons import comparisons
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -239,6 +240,7 @@ def make_site(s):
     total, found, correct = map(sum, zip(*s["clips"].values()))
     slow, fast = s["speed"][0], s["speed"][-1]
     values = dict(
+        **gallery(DOCS),
         **comparisons(s, table),
         CROSSFLIPS=f'{value("EHLE crossing","side_flips_per_100"):.2f}',
         OVERFLIPS=f'{value("EHLE hand_overlap","side_flips_per_100"):.2f}',

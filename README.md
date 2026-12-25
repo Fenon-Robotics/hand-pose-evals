@@ -6,6 +6,8 @@ FenHands takes one calibrated RGB video and predicts 21 joints for each hand. It
 
 We evaluated FenHands on 78 windows and 5,603 frames across five datasets. Humyn’s published HART-21 results use different clips and scoring. We have no paired ranking or local measurements for EgoStandard and Ego-Exo4D.
 
+[Watch the FenHands ensemble](https://fenon-robotics.github.io/hand-pose-evals/#ensemble) on all 14 clips from the ViDiHand2 study, or [reproduce the overlays](ENSEMBLE.md).
+
 ## Compare the results
 
 The [supplemental evaluation](SLICES.md) covers HOT3D hard cases, HOT3D Quest 3 and two nested InterHand2.6M samples at 1 Hz. It adds four local shape measurements without changing the original dataset averages.
