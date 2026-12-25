@@ -1,0 +1,12 @@
+/vidi/
+/EHLE/
+/lib/
+/data/
+/runs/
+__pycache__/
+.pytest_cache/
+/IsaacCapture/
+/nv_env/
+
+/FAH/
+/fah_lib/

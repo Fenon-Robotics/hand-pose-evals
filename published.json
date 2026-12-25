@@ -1,0 +1,20 @@
+{
+  "source": "https://humynlabs.ai/humyn-hart-21",
+  "protocol": "HART-21 frozen pipeline. Published ranges over different slices, not confidence intervals. Singletons repeated. Null means not applicable.",
+  "metric_order": ["clips", "recall", "mpjpe_mm", "pa_mpjpe_mm", "box_ap50", "pck2d", "pck20"],
+  "sets": {
+    "HOT3D": [257, [0.84,0.89], [14,21], [7.5,8.7], [0.84,0.94], [0.74,0.83], [0.53,0.74]],
+    "EgoStandard": [404, [0.998,1], [24,33], [7.2,7.9], [0.99,1], [0.86,0.89], [0.31,0.51]],
+    "EgoDex": [468, [0.88,0.96], [26,32], [8.5,9.3], [0.44,0.74], [0.29,0.56], [0.25,0.38]],
+    "Ego-Exo4D": [397, [0.58,0.85], [30,44], [9.2,14.3], [0.49,0.92], [0.22,0.41], [0.10,0.22]],
+    "EHLE": [957, [0.71,0.88], null, null, [0.62,0.84], [0.19,0.55], null],
+    "InterHand2.6M": [578, [0.2,0.2], [46,46], [9.7,9.7], [0.40,0.40], [0.17,0.17], [0.06,0.06]],
+    "GigaHands": [87, [0.79,0.79], [127,127], [6.3,6.3], [0.65,0.65], [0.43,0.43], [0.003,0.003]]
+  },
+  "notes": {
+    "HOT3D": "Native 19-landmark scoring. The 3.979 mm result is a distinct FAH harness with fitted reference joints, 98 clips and different matching.",
+    "InterHand2.6M": "Separate alternative detector experiment reported 94% recall, AP50 0.93, 2D PCK 0.88 and PCK20 0.34.",
+    "GigaHands": "Position reference quality disputed.",
+    "EHLE": "The 2D column here is keypoint recall. Side error with bystanders 0.4%, gloves 0.1%, crossings 1.2%, overlap 1.6%. Flips/100 during crossings 0.26 and overlap 0.32."
+  }
+}

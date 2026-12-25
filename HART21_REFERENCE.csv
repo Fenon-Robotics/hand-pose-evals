@@ -1,0 +1,57 @@
+source,metric,unit,preferred,published_clips,published_min,published_max,local_windows,local_v1,local_v2,local_v2_forward_depth,comparison_limit
+HOT3D,recall,fraction,higher,257,0.84,0.89,12,1.0,1.0,1.0,Different samples and local scoring. Fitted MANO vs native labels.
+HOT3D,mpjpe_mm,mm,lower,257,14,21,12,13.38354190749301,14.42127024637797,13.191011691451784,Different samples and local scoring. Fitted MANO vs native labels.
+HOT3D,pa_mpjpe_mm,mm,lower,257,7.5,8.7,12,4.575227387918195,4.538787920958887,4.538787920958887,Different samples and local scoring. Fitted MANO vs native labels.
+HOT3D,box_ap50,fraction,higher,257,0.84,0.94,12,0.9979757234817752,0.9999983956000937,0.9999983956000937,Different samples and local scoring. Fitted MANO vs native labels.
+HOT3D,pck2d,fraction,higher,257,0.74,0.83,12,0.9288813431428032,0.9309092624033202,0.9309092624033202,Different samples and local scoring. Fitted MANO vs native labels.
+HOT3D,pck20,fraction,higher,257,0.53,0.74,12,0.8074891529900019,0.7654687794755707,0.8088568194680249,Different samples and local scoring. Fitted MANO vs native labels.
+EgoStandard,recall,fraction,higher,404,0.998,1,0,,,,No approved local dataset access.
+EgoStandard,mpjpe_mm,mm,lower,404,24,33,0,,,,No approved local dataset access.
+EgoStandard,pa_mpjpe_mm,mm,lower,404,7.2,7.9,0,,,,No approved local dataset access.
+EgoStandard,box_ap50,fraction,higher,404,0.99,1,0,,,,No approved local dataset access.
+EgoStandard,pck2d,fraction,higher,404,0.86,0.89,0,,,,No approved local dataset access.
+EgoStandard,pck20,fraction,higher,404,0.31,0.51,0,,,,No approved local dataset access.
+EgoDex,recall,fraction,higher,468,0.88,0.96,20,0.9994977398292315,0.9994977398292315,0.9994977398292315,Different samples and local scoring.
+EgoDex,mpjpe_mm,mm,lower,468,26,32,20,19.798069252276477,19.784354522046115,19.784606594921037,Different samples and local scoring.
+EgoDex,pa_mpjpe_mm,mm,lower,468,8.5,9.3,20,5.495408292823421,5.491383667725075,5.491383667725074,Different samples and local scoring.
+EgoDex,box_ap50,fraction,higher,468,0.44,0.74,20,0.9467222036706814,0.9563836903755663,0.9563836903755663,Different samples and local scoring.
+EgoDex,pck2d,fraction,higher,468,0.29,0.56,20,0.6420999762087287,0.6427079753628169,0.6427079753628169,Different samples and local scoring.
+EgoDex,pck20,fraction,higher,468,0.25,0.38,20,0.6210314837822835,0.6216130481905416,0.6215866134447118,Different samples and local scoring.
+Ego-Exo4D,recall,fraction,higher,397,0.58,0.85,0,,,,No approved local dataset access.
+Ego-Exo4D,mpjpe_mm,mm,lower,397,30,44,0,,,,No approved local dataset access.
+Ego-Exo4D,pa_mpjpe_mm,mm,lower,397,9.2,14.3,0,,,,No approved local dataset access.
+Ego-Exo4D,box_ap50,fraction,higher,397,0.49,0.92,0,,,,No approved local dataset access.
+Ego-Exo4D,pck2d,fraction,higher,397,0.22,0.41,0,,,,No approved local dataset access.
+Ego-Exo4D,pck20,fraction,higher,397,0.1,0.22,0,,,,No approved local dataset access.
+EHLE,wearer_recall,fraction,higher,957,0.71,0.88,20,0.8535320803629294,0.8768632534024627,0.8768632534024627,Different samples. Official public EHLE evaluator on local sessions.
+EHLE,wearer_ap50,fraction,higher,957,0.62,0.84,20,0.8188493396866853,0.8200923635224079,0.8200923635224079,Different samples. Official public EHLE evaluator on local sessions.
+EHLE,kp_recall@0.1,fraction,higher,957,0.19,0.55,20,0.3530792124542125,0.4236492673992674,0.4236492673992674,Different samples. Official public EHLE evaluator on local sessions.
+InterHand2.6M,recall,fraction,higher,578,0.2,0.2,3,1.0,1.0,1.0,Different samples and local scoring.
+InterHand2.6M,mpjpe_mm,mm,lower,578,46,46,3,31.930394683318376,31.672764296246385,31.672764296246385,Different samples and local scoring.
+InterHand2.6M,pa_mpjpe_mm,mm,lower,578,9.7,9.7,3,6.764234688842318,6.562810696996409,6.562810696996409,Different samples and local scoring.
+InterHand2.6M,box_ap50,fraction,higher,578,0.4,0.4,3,0.8033595169239568,0.8080112714045103,0.8080112714045103,Different samples and local scoring.
+InterHand2.6M,pck2d,fraction,higher,578,0.17,0.17,3,0.8963945296311645,0.9113137173642768,0.9113137173642768,Different samples and local scoring.
+InterHand2.6M,pck20,fraction,higher,578,0.06,0.06,3,0.4073767094902611,0.4115209283050145,0.4115209283050145,Different samples and local scoring.
+GigaHands,recall,fraction,higher,87,0.79,0.79,15,0.8520066889632107,0.8520066889632107,0.8520066889632107,Different samples and local scoring. Related camera calibration. Disputed labels.
+GigaHands,mpjpe_mm,mm,lower,87,127,127,15,71.2152900507381,66.41822550925582,66.41822550925582,Different samples and local scoring. Related camera calibration. Disputed labels.
+GigaHands,pa_mpjpe_mm,mm,lower,87,6.3,6.3,15,7.81142828703213,7.3270449509291335,7.3270449509291335,Different samples and local scoring. Related camera calibration. Disputed labels.
+GigaHands,box_ap50,fraction,higher,87,0.65,0.65,15,0.5853286329576659,0.5990871695835693,0.5990871695835693,Different samples and local scoring. Related camera calibration. Disputed labels.
+GigaHands,pck2d,fraction,higher,87,0.43,0.43,15,0.35759549375110017,0.4610983981693364,0.4610983981693364,Different samples and local scoring. Related camera calibration. Disputed labels.
+GigaHands,pck20,fraction,higher,87,0.003,0.003,15,0.10750748107727513,0.12893856715367014,0.12893856715367014,Different samples and local scoring. Related camera calibration. Disputed labels.
+EHLE crossing,side_flips_per_100,per 100 pairs,lower,,0.26,0.26,5,1.7751479289940828,1.9471488178025034,1.9471488178025034,Different samples or condition absent.
+EHLE hand_overlap,side_flips_per_100,per 100 pairs,lower,,0.32,0.32,7,4.813278008298755,3.451043338683788,3.451043338683788,Different samples or condition absent.
+EHLE crossing,side_error,fraction,lower,,0.012,0.012,5,0.008733624454148492,0.00952380952380949,0.00952380952380949,Different samples or condition absent.
+EHLE hand_overlap,side_error,fraction,lower,,0.016,0.016,7,0.05057096247960846,0.026045777426992878,0.026045777426992878,Different samples or condition absent.
+EHLE bystander,side_error,fraction,lower,,0.004,0.004,6,0.007042253521126751,0.0029325513196480912,0.0029325513196480912,Different samples or condition absent.
+EHLE gloves,side_error,fraction,lower,,0.001,0.001,0,,,,Different samples or condition absent.
+EHLE low_quality,side_error,fraction,lower,,0.001,0.001,1,0.0,0.0,0.0,Different samples or condition absent.
+EHLE frame_boundary,side_error,fraction,lower,,0.001,0.001,3,0.0,0.0,0.0,Different samples or condition absent.
+EHLE hand_object,side_error,fraction,lower,,0.003,0.003,0,,,,Different samples or condition absent.
+EHLE no_hands,side_error,fraction,lower,,0.0,0.0,1,,,,Different samples or condition absent.
+EHLE gloves,wearer_recall,fraction,higher,,0.858,0.858,0,,,,Different samples or condition absent.
+EHLE no_hands,fp_per_image_no_hands_window,per frame,lower,,0.012,0.012,1,0.0,0.0,0.0,Different samples or condition absent.
+InterHand2.6M alternate,recall,fraction,higher,,0.94,0.94,3,1.0,1.0,1.0,Separate Humyn detector experiment. Different local samples.
+InterHand2.6M alternate,box_ap50,fraction,higher,,0.93,0.93,3,0.8033595169239568,0.8080112714045103,0.8080112714045103,Separate Humyn detector experiment. Different local samples.
+InterHand2.6M alternate,pck2d,fraction,higher,,0.88,0.88,3,0.8963945296311645,0.9113137173642768,0.9113137173642768,Separate Humyn detector experiment. Different local samples.
+InterHand2.6M alternate,pck20,fraction,higher,,0.34,0.34,3,0.4073767094902611,0.4115209283050145,0.4115209283050145,Separate Humyn detector experiment. Different local samples.
+HOT3D FAH protocol,pa_mpjpe_21,mm,lower,98,3.979,3.979,12,4.5643814659726365,4.520761040600615,4.520761040600616,Different samples and reference boxes. Local 21-joint diagnostic.

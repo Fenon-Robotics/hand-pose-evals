@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fdfdfa">
+  <title>When hands cross · Fenon Robotics</title>
+  <meta name="description" content="Fenon evaluates hand identity during crossings, 3D accuracy on GigaHands and published HART-21 targets across five datasets.">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400;500;600&amp;family=Inter:wght@400;500;600&amp;family=Fira+Code:wght@400;500&amp;display=swap">
+  <link rel="stylesheet" href="assets/site.css">
+  <script defer src="assets/site.js"></script>
+</head>
+<body>
+<a href="#results" class="skip">Skip to results</a>
+<header class="top"><div class="wrap topbar"><a href="https://fenon.ai" aria-label="Fenon home"><img class="brand" src="assets/fenon.svg" alt="Fenon"></a><span class="division">Research</span><nav aria-label="Article navigation"><a href="#tracking">Tracking</a><a href="#accuracy">3D accuracy</a><a href="#comparison">HART-21</a><a class="repo" href="https://github.com/Fenon-Robotics/hand-pose-evals">GitHub ↗</a></nav></div></header>
+<main id="results" class="wrap">
+  <section class="hero">
+    <div class="herocopy"><div class="eyebrow"><span class="signal"></span>Research note <span class="sep">/</span> Hand tracking</div>
+    <h1>When hands cross<span>.</span></h1>
+    <p class="lead">Can a tracker keep left and right straight when one hand hides the other? We tested a three-model ensemble on first-person and studio footage.</p>
+    <a class="button" href="#tracking">Explore results <span aria-hidden="true">↓</span></a><a class="textlink" href="HART21_V3.csv" download>Download CSV</a></div>
+    <figure class="replay"><div class="replaytop"><span>EHLE <span class="soft">/</span> Crossing</span><span class="marker"><i></i> Pose replay</span></div>
+      <video width="880" height="520" controls muted playsinline preload="metadata" poster="assets/crossing.jpg" aria-label="Projected left and right hand joints during a crossing" aria-describedby="replaycaption" src="assets/crossing.mp4"></video>
+      <figcaption id="replaycaption"><span class="legend"><i class="dot ice"></i>Left hand <i class="dot hot"></i>Right hand</span><span>20 fps · 101 frames</span></figcaption>
+    </figure>
+  </section>
+  <section class="stats" aria-label="Evaluation scope"><div><b>@@WINDOWS@@</b><span>video windows</span></div><div><b>@@FRAMES@@</b><span>decoded frames</span></div><div><b>@@DATASETS@@</b><span>datasets evaluated</span></div><div><b>@@SESSIONS@@</b><span>EHLE sessions</span></div></section>
+  <section id="tracking" class="section">
+    <p class="eyebrow">Tracking <span class="sep">/</span> EHLE</p><h2>Overlap flips fell. Crossings held steady.</h2>
+    <p class="intro">On adjacent frame pairs where both versions found the same hand, v3 reduced overlap flips from <strong>64 to 57</strong>. Both versions flipped sides 17 times on crossings.</p>
+    <figure class="chart"><div class="fighead"><h3>Left/right flips</h3><span class="unit">per 100 matched pairs ↓</span></div>
+    <div class="chartkey"><span><i class="square grey"></i>v2</span><span><i class="square orange"></i>v3</span></div>
+    @@FLIPS@@
+    <figcaption>Lower is better. Each rate uses the matches from that version of the tracker. Conditions can overlap. The eight additional sessions were selected before evaluation.</figcaption></figure>
+    <div class="twocol copy"><div><h3>Which hands were missed?</h3><p>Across all 28 sessions, wearer recall fell from 88.73% to 87.63%. On the eight additional sessions, flips rose from 1.96 to 2.25 per 100 matched pairs. The 95% interval for the pooled change was −0.77 to +0.26.</p></div>
+    <div><h3>What changed the matches?</h3><p>v3 estimates each hand’s visible extent using depth and detector boxes. That changed the evaluator’s matches. On real EHLE clips the tracker reassigned zero frames and filled zero gaps.</p></div></div>
+  </section>
+  <section class="section" id="accuracy"><p class="eyebrow">3D accuracy <span class="sep">/</span> GigaHands</p><h2>A 2.46 mm gain in position accuracy</h2>
+    <p class="intro">The studio model combined FAH-H predictions from three views of the same video and smoothed their trajectories. Mean joint position error fell in 12 of the 15 windows.</p>
+    <div class="twocol metrics">@@STUDIO@@</div>
+    <p class="smallnote">Testing used different subjects from calibration with the same camera family. A confidence rule tried after inspecting the 15 windows reached 65.67% AP50. It reduced AP50 on both calibration checks, so the reported model uses its original ranking.</p>
+  </section>
+  <section class="section" id="comparison"><p class="eyebrow">Benchmark comparison <span class="sep">/</span> Humyn Labs</p><h2>How the numbers compare with HART-21</h2>
+    <p class="intro">The local run scored better than the strongest published endpoint on <strong>@@AHEAD@@ of @@MEASURED@@ measured main-table metrics</strong>. EgoDex, HOT3D and InterHand2.6M cleared all six main-table endpoints locally. Humyn evaluated 3,148 clips across 28 slices. A head-to-head result requires matched footage, references and scoring.</p>
+    <div class="twocol comparisons">
+      <div><h3>Flips at crossings</h3><div class="duel"><span class="swatch orange"></span><b>1.19</b><span>v3, 10 local windows</span><span class="swatch ink"></span><b>0.26</b><span>HART-21, published</span></div></div>
+      <div><h3>Flips during overlap</h3><div class="duel"><span class="swatch orange"></span><b>3.20</b><span>v3, 11 local windows</span><span class="swatch ink"></span><b>0.32</b><span>HART-21, published</span></div></div>
+      </div><p class="smallnote">Both comparisons count side flips per 100 matched pairs. Lower is better.</p>
+    <div class="explorer"><label for="dataset">Dataset</label><select id="dataset" disabled>@@OPTIONS@@</select><a href="HART21_V3.csv" download>All 56 rows ↓</a></div>
+    <noscript><p>All datasets are listed below.</p></noscript>
+    @@TABLES@@
+    <p class="smallnote">HOT3D uses fitted landmarks locally and native landmarks in Humyn’s main table. The CSV includes Humyn’s separate HOT3D FAH protocol, alternate InterHand2.6M detector and EHLE condition figures.</p>
+  </section>
+  <section class="section" id="method"><p class="eyebrow">Method &amp; sources</p><h2>Reading the evaluation</h2>
+    <div class="twocol copy"><div><h3>The two versions</h3><p>v2 combines ViDiHand2, NVIDIA EgoHand-v1 and FAH-H with forward depth. v3 adds visibility-aware tracking on wide views and multiple FAH-H passes on calibrated studio views. Both versions process the whole clip offline.</p></div>
+    <div><h3>Controlled failures</h3><p>The tracker repaired 81 injected swap frames and filled 162 simulated gaps in EgoDex and HOT3D. Auxiliary models could still see the hands. Across the reconstructed joints with references, 60.75% landed within 20 mm.</p></div></div>
+    <p class="sources"><a href="https://github.com/Fenon-Robotics/hand-pose-evals/blob/main/V3_RESULTS.md">Full benchmark report ↗</a> <a href="https://github.com/Fenon-Robotics/hand-pose-evals/blob/main/V3.md">Reproduce the run ↗</a> <a href="https://humynlabs.ai/HumynHART-21">Humyn’s results ↗</a> <a href="https://fenon-robotics.github.io/ViDiHand-fenon/">Earlier Fenon evaluation ↗</a></p>
+    <p class="credits">Models from <a href="https://github.com/NTUYWANG103/ViDiHand">ViDiHand</a>, <a href="https://huggingface.co/nvidia/EgoHand-v1">NVIDIA</a> and <a href="https://github.com/noahcao/FAH">FAH</a>. The replay shows v3’s projected joints on clip fb537d1d from <a href="https://github.com/Ropedia/EHLE">EHLE</a>. Dataset, backbone and MANO terms apply separately.</p>
+  </section>
+</main>
+<footer><div class="wrap foot"><a href="https://fenon.ai"><img src="assets/fenon.svg" alt="Fenon" class="brand"></a><a href="#results">Back to top ↑</a></div></footer>
+</body></html>

@@ -1,0 +1,13 @@
+diff --git a/bench/methods/fah.py b/bench/methods/fah.py
+index 6cdd0a4..b8393d1 100644
+--- a/bench/methods/fah.py
++++ b/bench/methods/fah.py
+@@ -914,7 +914,7 @@ class FAHMethod:
+             J, uv = np.concatenate([np.tile(J, (k, 1)), mesh[extra[0]]]), np.concatenate([np.tile(uv, (k, 1)), extra[1]])
+         ok, rv, tv = cv2.solvePnP(J - c, np.ascontiguousarray(uv), np.asarray(K, np.float64), None, rvec=np.zeros(3), tvec=c.copy(),
+                                   useExtrinsicGuess=True, flags=cv2.SOLVEPNP_ITERATIVE)
+-        if not ok or not np.isfinite(tv).all() or tv[2, 0] <= 0.05:
++        if not ok or not np.isfinite(tv).all() or tv.reshape(3)[2] <= 0.05:
+             return mesh
+         return (mesh - c) @ cv2.Rodrigues(rv)[0].T + tv.reshape(3)
+ 
