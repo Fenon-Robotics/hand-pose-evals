@@ -2,7 +2,7 @@
 
 [Read the FenHands research note](https://fenon-robotics.github.io/hand-pose-evals/) · [Single-model results](docs/replay/results/scores.csv) · [Video manifest](docs/replay/replays.csv) · [Frame outputs](docs/replay/frames.csv)
 
-The homepage compares one selectively fine-tuned FenHands checkpoint with the original ViDiHand2 video panels. It includes 14 paired clips and 14 additional camera replays. The 69-clip EHLE evaluation and the 27 published HART-21 targets use the samples and scoring described on the page. The videos alone do not measure model accuracy.
+The homepage compares a single FenHands checkpoint with published Humyn HART-21 results. It includes 28 FenHands-only replays and all 20 hand-shape slices. The 69-clip EHLE evaluation and the 27 published HART-21 targets use the samples and scoring described on the page. The videos alone do not measure model accuracy.
 
 Build the homepage from the checked-in results and media with Python 3.10 or later.
 
@@ -15,13 +15,13 @@ The new checkpoint and upstream weights are outside this web release. The infere
 
 ## Earlier ensemble
 
-[Ensemble vs HART-21](https://fenon-robotics.github.io/hand-pose-evals/ensemble.html) · [EHLE systems](docs/ehle-systems.csv) · [Hand shape by slice](docs/shape-slices.csv) · [All 56 targets](docs/fenhands.csv) · [Tracking and calibration](FENHANDS.md)
+[Ensemble vs HART-21](archive/ensemble.html) · [EHLE systems](archive/ehle-systems.csv) · [Hand shape by slice](archive/shape-slices.csv) · [All 56 targets](archive/fenhands.csv) · [Tracking and calibration](FENHANDS.md)
 
 FenHands takes one calibrated RGB video and predicts 21 joints for each hand. It uses ViDiHand2, NVIDIA EgoHand-v1 and FAH-H together, then tracks left and right hands across the clip. A single inference command selects the processing path from camera calibration. The model uses future frames and processes the video offline.
 
 We evaluated FenHands on 78 windows and 5,603 frames across five datasets. Humyn’s published HART-21 results use different clips and scoring. We have no paired ranking or local measurements for EgoStandard and Ego-Exo4D.
 
-[Watch the FenHands ensemble](https://fenon-robotics.github.io/hand-pose-evals/ensemble.html#ensemble) on all 14 clips from the ViDiHand2 study, or [reproduce the overlays](ENSEMBLE.md).
+[Watch the FenHands ensemble](archive/ensemble.html#ensemble) on all 14 clips from the ViDiHand2 study, or [reproduce the overlays](ENSEMBLE.md).
 
 ## Compare the results
 
@@ -53,15 +53,15 @@ The article builds from the checked-in metrics, timings and predicted joint repl
 
 ```sh
 python3 tools/build_evals.py
-python3 -m http.server 8000 --directory docs
+python3 -m http.server 8000 --directory archive
 ```
 
-Open [the ensemble preview](http://localhost:8000/ensemble.html). GitHub Pages serves `docs` from the main branch. After [reproducing the measurements](FENHANDS.md#reproduce-the-measurements) in the GPU environment, pass the completed run directory to rebuild the measurements and replays. The two full-process timings are recorded separately in [tools/timings.json](tools/timings.json).
+Open [the ensemble preview](http://localhost:8000/ensemble.html). The ensemble archive stays outside the published site. After [reproducing the measurements](FENHANDS.md#reproduce-the-measurements) in the GPU environment, pass the completed run directory to rebuild the measurements and replays. The two full-process timings are recorded separately in [tools/timings.json](tools/timings.json).
 
 ```bash
 source activate.sh
 python tools/build_evals.py --refresh runs/fenhands
-python tools/render_hand_replay.py runs/fenhands docs/assets
+python tools/render_hand_replay.py runs/fenhands archive/assets
 ```
 
 <details>

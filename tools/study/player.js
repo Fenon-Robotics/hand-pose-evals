@@ -4,17 +4,6 @@ const players=new Map();
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let expanded=null;
 
-function setView(section,view){
-  section.dataset.view=view;
-  all('[data-mode]',section).forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.mode===view)));
-  all('.player',section).forEach(p=>p.style.setProperty('--ratio',Number(p.dataset.ratio)*(view==='both'?2:1)));
-}
-all('.toolbar').forEach(t=>{
-  const section=t.closest('section');
-  for(const b of all('button',t)) b.addEventListener('click',()=>setView(section,b.dataset.mode));
-  setView(section,'both');
-});
-
 function zoom(p){
   if(expanded&&expanded!==p)zoom(expanded);
   const on=p.classList.toggle('large');

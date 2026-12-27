@@ -28,6 +28,12 @@ class Study(unittest.TestCase):
     def test_site(self):
         html = (D / "index.html").read_text()
         self.assertEqual(render(), html)
+        self.assertNotIn("vidihand", html.lower())
+        self.assertNotIn("data-mode=", html)
+        self.assertEqual(html.count('class="slice"'), 20)
+        self.assertEqual(html.count('class="missing"'), 9)
+        self.assertEqual(html.count('class="scores"'), 5)
+        self.assertEqual(html.count('<tr><th scope="row">FenHands</th>'), 6)
         page = Links()
         page.feed(html)
         self.assertEqual(len(set(page.videos)), 28)
@@ -36,6 +42,27 @@ class Study(unittest.TestCase):
                 self.assertIn(href[1:], page.ids)
             else:
                 self.assertTrue((D / href.split("#")[0]).is_file(), href)
+
+    def test_slice_coverage(self):
+        rows = read("results/shape-slices.csv")
+        tested = [r for r in rows if r["FenHands_mm"]]
+        self.assertEqual(len(tested), 11)
+        self.assertEqual(
+            sum(float(r["FenHands_mm"]) < float(r["HART-21_mm"]) for r in tested), 10
+        )
+        self.assertEqual(
+            {r["dataset"] for r in rows if not r["FenHands_mm"]},
+            {"EgoStandard", "Ego-Exo4D"},
+        )
+        systems = read("results/systems.csv")
+        self.assertEqual(
+            list(systems[-2].values()),
+            ["Humyn HART-21", "0.4", "0.1", "1.2", "0.26", "0.32"],
+        )
+        self.assertEqual(
+            list(systems[-1].values()),
+            ["FenHands", "1.27", "2.38", "1.96", "1.59", "3.59"],
+        )
 
     def test_counts(self):
         labels = read("results/overlaps.csv")
@@ -52,7 +79,11 @@ class Study(unittest.TestCase):
             10600,
         )
         self.assertEqual(
-            sum(int(r["frames"]) for r in read("replays.csv") if r["paired"] == "True"),
+            sum(
+                int(r["frames"])
+                for r in read("replays.csv")
+                if r["id"].startswith(("ehle_", "eh_", "gen_"))
+            ),
             2084,
         )
         self.assertEqual(len(read("frames.csv")), 3436)

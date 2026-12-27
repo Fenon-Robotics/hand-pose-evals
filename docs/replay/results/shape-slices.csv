@@ -1,0 +1,21 @@
+dataset,slice,HART-21_mm,ci95_low,ci95_high,local_group,FenHands_mm,windows,matched_hands,reference_hands
+EgoStandard,Assembly and repair,7.73,7.2,8.2,,,0,0,0
+EgoStandard,Cooking,7.93,7.2,8.3,,,0,0,0
+EgoStandard,Folding cloth,7.53,7.2,7.9,,,0,0,0
+EgoStandard,Hard clips,7.48,6.5,8.3,,,0,0,0
+EgoStandard,"Pick, place, organize",7.20,6.9,7.5,,,0,0,0
+EgoDex,Assembly and repair,8.79,8.6,9.0,assembly,6.336790726639263,3,238,238
+EgoDex,Cooking,8.98,8.7,9.2,cooking,8.274734484221574,1,11,12
+EgoDex,Folding cloth,9.12,8.8,9.5,fold_stack_unstack_unfold_cloths,7.686108081945022,1,41,41
+EgoDex,"Music, fine motor",8.49,8.2,8.8,play_piano,4.6598565094914655,1,82,82
+EgoDex,"Pick, place, organize",9.27,9.0,9.5,pick,5.465635915212625,4,317,317
+Ego-Exo4D,Assembly and repair,14.28,12.9,16.3,,,0,0,0
+Ego-Exo4D,Cooking,12.76,11.7,13.9,,,0,0,0
+Ego-Exo4D,COVID test,9.89,9.3,10.6,,,0,0,0
+Ego-Exo4D,"Music, fine motor",9.15,8.0,10.7,,,0,0,0
+HOT3D,Hard clips,7.54,,,hard,5.869278004353715,7,463,465
+HOT3D,Aria glasses,8.55,,,aria,5.80957813154176,12,1116,1116
+HOT3D,Quest 3,8.67,,,quest,6.7386815333526044,6,464,469
+GigaHands,"Studio, random",6.34,6.0,6.7,studio,6.935877198661248,15,1017,1196
+InterHand2.6M,"Studio, 10-minute sample",9.53,8.6,10.5,ten,7.581673891717957,20,535,549
+InterHand2.6M,"Studio, 1-hour sample",9.70,9.1,10.4,hour,7.666443384669393,120,3129,3242

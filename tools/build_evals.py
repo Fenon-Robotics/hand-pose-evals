@@ -12,7 +12,7 @@ from ensemble_gallery import gallery
 from comparisons import comparisons
 
 ROOT = Path(__file__).resolve().parents[1]
-DOCS = ROOT / "docs"
+DOCS = ROOT / "archive"
 TOOLS = ROOT / "tools"
 DATASETS = ("HOT3D", "EgoDex", "InterHand2.6M", "GigaHands", "EHLE")
 LABELS = {

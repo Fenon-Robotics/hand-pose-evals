@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Whose hand is it? · FenHands · Fenon</title>
-<meta name="description" content="Compare FenHands and ViDiHand2 on the same first-person video. See where the tracker loses hands, how motion changes recall and how local results compare with published HART-21 figures.">
+<title>Humyn HART-21 vs FenHands · Fenon</title>
+<meta name="description" content="Compare Humyn HART-21 with FenHands on hand shape, hand detection and left–right tracking. Inspect 20 activity and camera slices, 27 benchmark measures and 28 FenHands videos.">
 <style>@font-face {
   font-family: 'Fira Code';
   font-style: normal;
@@ -93,17 +93,11 @@ section{margin-top:74px}
 section:first-child{margin-top:48px}
 section>h2:first-child{margin-top:0}
 section>p{margin:14px 0 24px;max-width:67ch}
-.toolbar{margin:24px 0 28px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.toolbar .key{margin:0}
 .key .left{background:#13acff}.key .right{background:#ff740e}
 button,input{font:inherit;cursor:pointer}
 button{border:0;appearance:none;border-radius:0;background:none;padding:0;color:inherit}
 button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
 button:disabled{opacity:.35;cursor:default}
-.switcher{display:flex;gap:1px;background:var(--line);border:1px solid var(--line);font-size:13px}
-.switcher button{background:white;padding:7px 14px}
-.switcher button[aria-pressed=true]{background:var(--ink);color:#fff}
-.switcher button[aria-pressed=false]:hover{background:var(--paper)}
 .clips{gap:30px 20px;align-items:start}
 .clips.one{row-gap:38px}
 .label{margin-bottom:12px}
@@ -117,13 +111,7 @@ video{aspect-ratio:var(--vid-ratio);object-fit:contain;background:#101010}
 .names span{width:50%;padding:0 10px}
 .names span:last-child{font-weight:500}
 .names span:last-child:before{content:"";display:inline-block;width:.52em;height:.52em;border-radius:50%;background:var(--orange);margin-right:6px;vertical-align:.12em}
-[data-view=fen] .paired video,[data-view=vidi] .paired video{width:200%}
-[data-view=fen] .paired video{margin-left:-100%}
-[data-view=fen] .names span:first-child,[data-view=vidi] .names span:last-child{display:none}
-[data-view=both] .paired .screen:after{content:'';position:absolute;left:calc(50% - 1px);width:2px;background:#101010;top:0;bottom:0}
-.float .names span,.single .names span{background:#101010ce;align-self:start;width:auto;padding:6px 9px}
-.float .names span:nth-child(2){position:absolute;left:50%;top:0}
-[data-view=fen] .float .names span:nth-child(2){left:0}
+.single .names span{background:#101010ce;align-self:start;width:auto;padding:6px 9px}
 .controls{padding:2px 10px 4px;display:flex;align-items:center;gap:4px;min-height:41px}
 .controls button,.controls a{color:#f9f9f9;display:inline-flex;justify-content:center;align-items:center;min-width:30px;height:30px}
 .controls svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-linejoin:round;stroke-linecap:round;stroke-width:1.6}
@@ -135,7 +123,6 @@ video{aspect-ratio:var(--vid-ratio);object-fit:contain;background:#101010}
 .seek input::-moz-range-thumb{width:10px;height:10px;background:white;border-radius:50%;border:none}
 .frame{margin:0 auto 0 7px;font:11px var(--mono);color:#eee;white-space:nowrap}
 .status{font:10px var(--mono);color:#dededb;margin-right:6px;text-transform:uppercase}
-[data-view=vidi] .status{display:none}
 [data-playing=true] .playicon,[data-playing=false] .pauseicon{display:none}
 .caption{display:flex;gap:6px 12px;justify-content:space-between;align-items:baseline;flex-wrap:wrap;margin-top:9px}
 .caption h3{font:500 14px/1.35 var(--body);letter-spacing:0}
@@ -176,9 +163,8 @@ header .wrap{gap:20px;height:56px}.logo{width:83px}header a{font-size:13px}
 .hero{padding:36px 0 30px}.hero h1{font-size:clamp(35px,9.6vw,48px);margin:14px 0 16px}
 .hero p.lead{font-size:16px}.stats b{font-size:35px}.stats div{padding:18px 6px 20px 0}
 .stats span{font-size:12px}.stats{grid-template-columns:1fr 1fr .85fr}
-nav{gap:5px 14px}.switcher{width:100%}.switcher button{flex:auto;padding:8px 5px}
+nav{gap:5px 14px}
 .clips.one,.clips{gap:24px}.label{font-size:10px;gap:10px}
-.toolbar{margin-top:19px}.frame{font-size:10px;margin-left:4px}
 .controls{gap:0;padding:2px 6px 4px}.controls button{height:35px;min-width:29px}
 .status{display:none}.controls button.rate{min-width:43px}
 .one .player .names,.player .names{font-size:9px}.names span{padding:0 6px}
@@ -195,14 +181,11 @@ nav{gap:5px 14px}.switcher{width:100%}.switcher button{flex:auto;padding:8px 5px
 .stats b{font-size:50px}
 section:first-child{margin-top:34px}
 }
-.toolbar{position:sticky;top:0;z-index:2;background:var(--bg);padding:10px 0;margin:12px 0 14px}
-section>p:has(+.toolbar){margin-bottom:10px}
 .player:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
 .player.large{z-index:10}
 @media(max-width:560px){
 .hero{padding:26px 0 24px}
 section:first-child{margin-top:28px}
-.toolbar{gap:11px}
 }
 .hero{padding:56px 0 48px}
 .hero h1{margin:20px 0 24px;max-width:14ch}
@@ -214,7 +197,6 @@ section:first-child{margin-top:28px}
 section:first-child{margin-top:72px}
 h2{max-width:26ch}
 .subhead{font-size:24px;margin-top:42px}
-figure+div.toolbar{margin-top:12px}
 .clips+figcaption{margin:18px 0 28px}
 .label{margin-bottom:16px}
 .label em{color:var(--orange)}
@@ -241,17 +223,120 @@ section:first-child{margin-top:46px}
 .overlap-key{gap:6px 20px}
 .overlap-key label{display:inline-flex;align-items:center;gap:8px}
 @media(max-width:520px){.wide svg{min-width:0}.wide svg text{font-size:18px}.label{flex-wrap:wrap;gap:4px 10px}}
+.hero h1{max-width:none;font-size:clamp(38px,6.1vw,76px);letter-spacing:-.04em}
+.hero h1 span{color:var(--orange);font-size:.7em;letter-spacing:-.025em}
+.hero p.lead{max-width:66ch!important;color:var(--ink)}
+.scope,.guide{font-size:14px;line-height:1.6;color:var(--mute);max-width:78ch;margin:14px 0 0}
+.stats{grid-template-columns:repeat(3,1fr)}
+.stats span{max-width:28ch}
+section:first-child{margin-top:48px}
+.paper,.heatbox{background:#f2f1eb;border-radius:4px;padding:22px}
+.paper table,#heat{margin:0;text-align:left}
+.paper th,.paper td,#heat td,#heat th{white-space:normal;text-align:left;border:none}
+.paper thead th,#heat thead th,#heat .dataset th{font:11px/1.45 var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--mute);vertical-align:bottom}
+.paper th,.paper td{padding:15px 10px;border-bottom:2px solid #fff;font-size:15px;font-weight:400}
+.paper thead th:first-child,.paper tbody th{min-width:150px}
+.paper thead th{min-width:106px}
+.paper tbody tr:last-child{background:#fff}
+.paper tbody tr:last-child th,.paper tbody tr:last-child td{font-weight:500}
+.paper tbody tr:last-child td,#heat thead th:last-child{color:var(--rust)}
+.paper td small,#heat small{display:block;font-size:12px;color:var(--mute);font-weight:400;line-height:1.45}
+.paper td small{margin-top:3px;white-space:nowrap}
+.score-block{margin-top:34px}
+.scores td{white-space:nowrap}
+.score-block .label em{color:var(--mute);text-transform:none;letter-spacing:0}
+#heat{border-collapse:separate;border-spacing:4px;table-layout:fixed}
+#heat thead th{border-bottom:1px solid var(--stone);padding:3px 12px 12px}
+#heat .dataset th{padding:18px 12px 4px}
+#heat .slice th,#heat td{font-size:15px;font-weight:400;padding:9px 12px;line-height:1.4}
+#heat td b{display:inline-block;min-width:92px;font-weight:500}
+#heat small{display:inline;color:#393932}
+#heat .missing{background:#ffffffa1;font-size:13px;color:var(--mute)}
+.scale{display:flex;align-items:center;gap:12px;margin:16px 4px 0 33.33%;font:11px var(--mono);color:var(--mute)}
+.scale i{flex:1;height:11px;background:linear-gradient(to right,#ffeee3,#ff6939)}
+.replay-intro{margin-top:88px;border-top:1px solid var(--line);padding-top:44px}
+.replay-intro h2{font-size:clamp(36px,5vw,59px);margin-top:14px}
+.replay-intro+section{margin-top:44px}
+@media(max-width:960px){
+.paper,.heatbox{padding:14px}
+#heat small{display:block}
+.paper thead th:first-child,.paper tbody th{min-width:122px}
+.paper thead th{min-width:91px}
+.paper tr>th:first-child{position:sticky;left:0;background:#f2f1eb}
+.paper tbody tr:last-child th{background:white}
+.paper th,.paper td{padding:12px 7px;font-size:13px}
+}
+@media(max-width:650px){
+.hero h1{font-size:clamp(32px,9vw,50px);max-width:13ch}
+.stats span{font-size:12px}
+.stats b{font-size:clamp(26px,7vw,38px)}
+.stats div{padding-right:7px}
+.paper,.heatbox{padding:6px}
+#heat{border-spacing:2px}
+#heat .slice th,#heat td,#heat .missing{font-size:12px;padding:7px 4px}
+#heat td b{min-width:0}
+#heat small{font-size:10px;display:block}
+#heat thead th,#heat .dataset th{font-size:10px;padding:10px 4px 6px;letter-spacing:0}
+.scale{margin:12px 6px}
+.paper thead th:first-child,.paper tbody th{min-width:90px;max-width:108px;overflow-wrap:anywhere}
+.paper thead th{font-size:10px}
+.paper thead th,.paper tbody td{min-width:86px}
+}
 </style>
 </head>
 <body id="top">
 <header><div class="wrap"><a href="https://fenon.ai"><img class="logo" src="assets/fenon.svg" alt="Fenon"></a><a href="https://www.fenon.ai/blogs">Blogs</a></div></header>
 <div class="hero"><div class="wrap">
-<div class="mono">Research note · FenHands</div>
-<h1>Whose hand is it?</h1>
-<p class="lead">A player pulls back from the chessboard. Should the tracker still draw a hand? We compared FenHands with ViDiHand2 on the same footage. On 69 EHLE clips, FenHands made fewer false detections but missed more of the wearer’s hands.</p>
+<div class="mono">Research note · Hand pose estimation</div>
+<h1>Humyn HART-21 <span>vs</span> FenHands</h1>
+<p class="lead">FenHands recorded lower hand-shape error on most of the activities we could test. Humyn HART-21 reported fewer left–right errors and side flips when hands crossed or overlapped.</p>
+<p class="scope">We compared <a href="https://humynlabs.ai/humyn-hart-21">Humyn’s published results</a> with one FenHands checkpoint on different clips. These differences show how far FenHands is from each published target. A head-to-head test would require identical footage and scoring.</p>
 </div></div>
-<div class="wrap"><div class="stats"><div><b>84.0%</b><span>precision for wearer hands on the 69 EHLE clips, compared with 74.7% for ViDiHand2</span></div><div><b>70.3%</b><span>of labeled wearer hands found on the same clips, compared with 77.7% for ViDiHand2</span></div><div><b>24/26</b><span>wearer hands matched across 20 labeled chess frames in three games</span></div><div><b>6.94</b><span>mm of aligned hand-shape error on 15 local GigaHands windows</span></div></div></div>
+<div class="wrap"><div class="stats"><div><b>20/27</b><span>published HART-21 targets cleared by FenHands on local samples</span></div><div><b>10/11</b><span>measured 3D slices with lower hand-shape error for FenHands</span></div><div><b>5/5</b><span>tracking measures with lower error or fewer flips for HART-21</span></div></div>
+<nav aria-label="Study sections"><a href="#tracking">Left and right</a><a href="#shape">Hand shape</a><a href="#hart">All 27 metrics</a><a href="#overlap">Video replays</a><a href="#notes">Method</a></nav></div>
 <main class="wrap">
+<section id="tracking">
+<h2>Keeping left and right straight</h2>
+<p>When hands cross, FenHands switches sides 1.59 times per 100 tracked transitions. Humyn reports 0.26. Overlapping hands produce the largest gap in flips, with 3.59 for FenHands and 0.32 for HART-21.</p>
+<figure>
+<div class="label"><span>EHLE · Hand identity</span><em>Lower is better</em></div>
+<div class="paper wide"><table id="systems"><thead><tr><th scope="col">System</th><th scope="col">Side error, bystanders (%)</th><th scope="col">Side error, gloves (%)</th><th scope="col">Side error, crossing (%)</th><th scope="col">Flips per 100, crossing</th><th scope="col">Flips per 100, overlapping</th></tr></thead><tbody><tr><th scope="row">RopediaXHand-Mono</th><td>1.5</td><td>0.2</td><td>0.7</td><td>0.43</td><td>0.60</td></tr><tr><th scope="row">HaMeR</th><td>6.1</td><td>2.1</td><td>2.8</td><td>2.68</td><td>3.17</td></tr><tr><th scope="row">EgoHand-v1</th><td>17.1</td><td>3.5</td><td>19.8</td><td>3.60</td><td>2.33</td></tr><tr><th scope="row">Humyn HART-21</th><td>0.4</td><td>0.1</td><td>1.2</td><td>0.26</td><td>0.32</td></tr><tr><th scope="row">FenHands</th><td>1.27</td><td>2.38</td><td>1.96</td><td>1.59</td><td>3.59</td></tr></tbody></table></div>
+<figcaption>Humyn reports the first four systems on its EHLE sample of 957 clips. Our FenHands sample has 69 clips, including 41 with bystanders, 3 with gloves, 12 with crossings and 12 with overlap. Categories can overlap. Side error counts incorrect left or right assignments among matched hands. <a href="replay/results/systems.csv">Download table</a></figcaption>
+</figure>
+</section>
+<section id="shape">
+<h2>Hand-shape error across all 20 slices</h2>
+<p>On EgoDex, FenHands recorded 6.34 mm for assembly and repair against HART-21’s 8.79 mm. GigaHands went the other way, with 6.94 mm for FenHands and 6.34 mm for HART-21.</p>
+<figure>
+<div class="label"><span>PA-MPJPE · Millimeters</span><em>Lower is better</em></div>
+<div class="heatbox"><table id="heat"><thead><tr><th scope="col">3D slice</th><th scope="col">Humyn HART-21</th><th scope="col">FenHands</th></tr></thead><tbody><tr class="dataset"><th colspan="3">EgoStandard</th></tr><tr class="slice"><th scope="row">Assembly and repair</th><td style="background:rgb(255 193 169)"><b>7.73 mm</b><small>[7.2, 8.2]</small></td><td class="missing">Untested</td></tr><tr class="slice"><th scope="row">Cooking</th><td style="background:rgb(255 190 166)"><b>7.93 mm</b><small>[7.2, 8.3]</small></td><td class="missing">Untested</td></tr><tr class="slice"><th scope="row">Folding cloth</th><td style="background:rgb(255 195 172)"><b>7.53 mm</b><small>[7.2, 7.9]</small></td><td class="missing">Untested</td></tr><tr class="slice"><th scope="row">Hard clips</th><td style="background:rgb(255 196 173)"><b>7.48 mm</b><small>[6.5, 8.3]</small></td><td class="missing">Untested</td></tr><tr class="slice"><th scope="row">Pick, place, organize</th><td style="background:rgb(255 199 178)"><b>7.20 mm</b><small>[6.9, 7.5]</small></td><td class="missing">Untested</td></tr><tr class="dataset"><th colspan="3">EgoDex</th></tr><tr class="slice"><th scope="row">Assembly and repair</th><td style="background:rgb(255 180 153)"><b>8.79 mm</b><small>[8.6, 9.0]</small></td><td style="background:rgb(255 210 191)"><b>6.34 mm</b><small>3 windows · 238 matches</small></td></tr><tr class="slice"><th scope="row">Cooking</th><td style="background:rgb(255 178 150)"><b>8.98 mm</b><small>[8.7, 9.2]</small></td><td style="background:rgb(255 186 161)"><b>8.27 mm</b><small>1 window · 11 matches</small></td></tr><tr class="slice"><th scope="row">Folding cloth</th><td style="background:rgb(255 176 148)"><b>9.12 mm</b><small>[8.8, 9.5]</small></td><td style="background:rgb(255 193 170)"><b>7.69 mm</b><small>1 window · 41 matches</small></td></tr><tr class="slice"><th scope="row">Music, fine motor</th><td style="background:rgb(255 184 158)"><b>8.49 mm</b><small>[8.2, 8.8]</small></td><td style="background:rgb(255 230 217)"><b>4.66 mm</b><small>1 window · 82 matches</small></td></tr><tr class="slice"><th scope="row">Pick, place, organize</th><td style="background:rgb(255 174 146)"><b>9.27 mm</b><small>[9.0, 9.5]</small></td><td style="background:rgb(255 220 204)"><b>5.47 mm</b><small>4 windows · 317 matches</small></td></tr><tr class="dataset"><th colspan="3">Ego-Exo4D</th></tr><tr class="slice"><th scope="row">Assembly and repair</th><td style="background:rgb(255 114 68)"><b>14.28 mm</b><small>[12.9, 16.3]</small></td><td class="missing">Untested</td></tr><tr class="slice"><th scope="row">Cooking</th><td style="background:rgb(255 132 92)"><b>12.76 mm</b><small>[11.7, 13.9]</small></td><td class="missing">Untested</td></tr><tr class="slice"><th scope="row">COVID test</th><td style="background:rgb(255 167 136)"><b>9.89 mm</b><small>[9.3, 10.6]</small></td><td class="missing">Untested</td></tr><tr class="slice"><th scope="row">Music, fine motor</th><td style="background:rgb(255 176 147)"><b>9.15 mm</b><small>[8.0, 10.7]</small></td><td class="missing">Untested</td></tr><tr class="dataset"><th colspan="3">HOT3D</th></tr><tr class="slice"><th scope="row">Hard clips</th><td style="background:rgb(255 195 172)"><b>7.54 mm</b><small>No interval</small></td><td style="background:rgb(255 215 198)"><b>5.87 mm</b><small>7 windows · 463 matches</small></td></tr><tr class="slice"><th scope="row">Aria glasses</th><td style="background:rgb(255 183 157)"><b>8.55 mm</b><small>No interval</small></td><td style="background:rgb(255 216 199)"><b>5.81 mm</b><small>12 windows · 1,116 matches</small></td></tr><tr class="slice"><th scope="row">Quest 3</th><td style="background:rgb(255 182 155)"><b>8.67 mm</b><small>No interval</small></td><td style="background:rgb(255 205 185)"><b>6.74 mm</b><small>6 windows · 464 matches</small></td></tr><tr class="dataset"><th colspan="3">GigaHands</th></tr><tr class="slice"><th scope="row">Studio, random</th><td style="background:rgb(255 210 191)"><b>6.34 mm</b><small>[6.0, 6.7]</small></td><td style="background:rgb(255 203 182)"><b>6.94 mm</b><small>15 windows · 1,017 matches</small></td></tr><tr class="dataset"><th colspan="3">InterHand2.6M</th></tr><tr class="slice"><th scope="row">Studio, 10-minute sample</th><td style="background:rgb(255 171 142)"><b>9.53 mm</b><small>[8.6, 10.5]</small></td><td style="background:rgb(255 195 172)"><b>7.58 mm</b><small>20 windows · 535 matches</small></td></tr><tr class="slice"><th scope="row">Studio, 1-hour sample</th><td style="background:rgb(255 169 139)"><b>9.70 mm</b><small>[9.1, 10.4]</small></td><td style="background:rgb(255 194 170)"><b>7.67 mm</b><small>120 windows · 3,129 matches</small></td></tr></tbody></table>
+<div class="scale"><span>4 mm</span><i></i><span>15 mm</span></div></div>
+<figcaption>Darker cells indicate larger errors. Brackets show Humyn’s reported 95% intervals. FenHands cells list the local video windows and matched hands. We did not have access to EgoStandard or Ego-Exo4D. <a href="replay/results/shape-slices.csv">Download all slices</a></figcaption>
+</figure>
+<p>PA-MPJPE measures the average distance between corresponding joints after aligning position, rotation and scale. We weight each local window by matched hands. An aligned score cannot measure absolute depth.</p>
+<details><summary>How we grouped the footage</summary><p>We used the recorded activity for EgoDex. Cloth folding and piano each use a 41-frame supplemental window. The HOT3D hard set contains seven Aria windows, including one control. The separate Aria sample uses 12 windows with fitted hand references. The aggregate HOT3D benchmark below uses 13 native-label windows across Aria and Quest 3. The 10-minute InterHand2.6M sample is the first 20 of 120 windows in the hour sample, taken across multiple views at one frame per second. GigaHands combines 15 studio windows from our sample. <a href="replay/results/shape-windows.csv">Window measurements</a></p></details>
+</section>
+<section id="hart">
+<h2>All 27 benchmark measures</h2>
+<p>For each reported range we use its strongest endpoint as the HART-21 target. These rounded dataset targets can differ from the exact slice values above. FenHands cleared 20 of the 27 targets below. The hand-shape slices and tracking table above are separate comparisons.</p>
+<div class="guide">↑ Higher is better &nbsp; · &nbsp; ↓ Lower is better<br>Signed gaps show FenHands minus HART-21, in millimeters or percentage points (pp).</div>
+<div class="score-block"><div class="label"><span>HOT3D</span><em>257 clips / 13 local windows</em></div>
+<div class="wide paper"><table class="scores" aria-label="HOT3D benchmark"><thead><tr><th scope="col">System</th><th scope="col">Hand recall ↑</th><th scope="col">MPJPE ↓</th><th scope="col">PA-MPJPE ↓</th><th scope="col">Box AP50 ↑</th><th scope="col">2D PCK ↑</th><th scope="col">PCK at 20 mm ↑</th></tr></thead><tbody>
+<tr><th scope="row">Humyn HART-21</th><td>89.00%</td><td>14.00 mm</td><td>7.50 mm</td><td>94.00%</td><td>83.00%</td><td>74.00%</td></tr><tr><th scope="row">FenHands</th><td>99.25%<small>+10.25 pp</small></td><td>16.05 mm<small>+2.05 mm</small></td><td>6.30 mm<small>-1.20 mm</small></td><td>98.91%<small>+4.91 pp</small></td><td>91.99%<small>+8.99 pp</small></td><td>70.51%<small>-3.49 pp</small></td></tr></tbody></table></div></div><div class="score-block"><div class="label"><span>EgoDex</span><em>468 clips / 20 local windows</em></div>
+<div class="wide paper"><table class="scores" aria-label="EgoDex benchmark"><thead><tr><th scope="col">System</th><th scope="col">Hand recall ↑</th><th scope="col">MPJPE ↓</th><th scope="col">PA-MPJPE ↓</th><th scope="col">Box AP50 ↑</th><th scope="col">2D PCK ↑</th><th scope="col">PCK at 20 mm ↑</th></tr></thead><tbody>
+<tr><th scope="row">Humyn HART-21</th><td>96.00%</td><td>26.00 mm</td><td>8.50 mm</td><td>74.00%</td><td>56.00%</td><td>38.00%</td></tr><tr><th scope="row">FenHands</th><td>99.95%<small>+3.95 pp</small></td><td>21.52 mm<small>-4.48 mm</small></td><td>5.82 mm<small>-2.68 mm</small></td><td>86.03%<small>+12.03 pp</small></td><td>62.20%<small>+6.20 pp</small></td><td>55.31%<small>+17.31 pp</small></td></tr></tbody></table></div></div><div class="score-block"><div class="label"><span>EHLE</span><em>957 clips / 69 local windows</em></div>
+<div class="wide paper"><table class="scores" aria-label="EHLE benchmark"><thead><tr><th scope="col">System</th><th scope="col">Wearer recall ↑</th><th scope="col">Wearer AP50 ↑</th><th scope="col">Keypoint recall at 0.1 ↑</th></tr></thead><tbody>
+<tr><th scope="row">Humyn HART-21</th><td>88.00%</td><td>84.00%</td><td>55.00%</td></tr><tr><th scope="row">FenHands</th><td>70.31%<small>-17.69 pp</small></td><td>67.24%<small>-16.76 pp</small></td><td>30.28%<small>-24.72 pp</small></td></tr></tbody></table></div></div><div class="score-block"><div class="label"><span>InterHand2.6M</span><em>578 clips / 120 local windows</em></div>
+<div class="wide paper"><table class="scores" aria-label="InterHand2.6M benchmark"><thead><tr><th scope="col">System</th><th scope="col">Hand recall ↑</th><th scope="col">MPJPE ↓</th><th scope="col">PA-MPJPE ↓</th><th scope="col">Box AP50 ↑</th><th scope="col">2D PCK ↑</th><th scope="col">PCK at 20 mm ↑</th></tr></thead><tbody>
+<tr><th scope="row">Humyn HART-21</th><td>20.00%</td><td>46.00 mm</td><td>9.70 mm</td><td>40.00%</td><td>17.00%</td><td>6.00%</td></tr><tr><th scope="row">FenHands</th><td>96.51%<small>+76.51 pp</small></td><td>34.79 mm<small>-11.21 mm</small></td><td>7.67 mm<small>-2.03 mm</small></td><td>74.56%<small>+34.56 pp</small></td><td>79.73%<small>+62.73 pp</small></td><td>30.12%<small>+24.12 pp</small></td></tr></tbody></table></div></div><div class="score-block"><div class="label"><span>GigaHands</span><em>87 clips / 15 local windows</em></div>
+<div class="wide paper"><table class="scores" aria-label="GigaHands benchmark"><thead><tr><th scope="col">System</th><th scope="col">Hand recall ↑</th><th scope="col">MPJPE ↓</th><th scope="col">PA-MPJPE ↓</th><th scope="col">Box AP50 ↑</th><th scope="col">2D PCK ↑</th><th scope="col">PCK at 20 mm ↑</th></tr></thead><tbody>
+<tr><th scope="row">Humyn HART-21</th><td>79.00%</td><td>127.00 mm</td><td>6.30 mm</td><td>65.00%</td><td>43.00%</td><td>0.30%</td></tr><tr><th scope="row">FenHands</th><td>85.03%<small>+6.03 pp</small></td><td>63.81 mm<small>-63.19 mm</small></td><td>6.94 mm<small>+0.64 mm</small></td><td>64.72%<small>-0.28 pp</small></td><td>47.91%<small>+4.91 pp</small></td><td>17.33%<small>+17.03 pp</small></td></tr></tbody></table></div></div>
+<figcaption>AP50 measures detection precision across recall levels with at least 50% box overlap. PCK is the fraction of keypoints within the distance threshold. MPJPE is the mean joint position error. For InterHand2.6M we use Humyn’s primary detector. Humyn also reports 94% recall with an alternative detector. Humyn flags reference issues for GigaHands position error. <a href="replay/results/scores.csv">Download ranges, results and local intervals</a></figcaption>
+</section>
+<div class="replay-intro"><div class="mono">Video replays · 28 clips</div>
+<h2>FenHands in motion</h2>
+<p>Every video shows the same FenHands checkpoint. We have no HART-21 predictions for these clips. Use the arrows to step through source frames or enlarge a video to inspect individual joints.</p>
+<div class="key"><span class="left"></span>Left hand<span class="right"></span>Right hand</div></div>
 <section id="overlap">
 <h2>When hands overlap</h2>
 <figure>
@@ -260,15 +345,11 @@ section:first-child{margin-top:46px}
 <div class="chart"><div class="row stack ours"><div class="name">Overlap 1<small>169 hands</small></div><div class="track"><i class="kept" style="width:39.6450%">67</i><i class="taken" style="width:47.3373%">80</i><i class="lost" style="width:13.0178%">22</i></div><div class="big">40%<small>Found</small></div></div><div class="row stack ours"><div class="name">Overlap 2<small>165 hands</small></div><div class="track"><i class="kept" style="width:67.8788%">112</i><i class="taken" style="width:32.1212%">53</i></div><div class="big">68%<small>Found</small></div></div><div class="row stack ours"><div class="name">Overlap 3<small>200 hands</small></div><div class="track"><i class="kept" style="width:44.0000%">88</i><i class="taken" style="width:56.0000%">112</i></div><div class="big">44%<small>Found</small></div></div><div class="row stack ours"><div class="name">Overlap 4<small>150 hands</small></div><div class="track"><i class="kept" style="width:62.6667%">94</i><i class="taken" style="width:37.3333%">56</i></div><div class="big">63%<small>Found</small></div></div></div>
 <figcaption>Each labeled wearer hand counts once per reviewed frame. A match needs at least 50% box overlap by intersection over union. A miss with a prediction can mean the model found another hand or put the box in the wrong place.</figcaption>
 </figure>
-<div class="toolbar">
-<div class="switcher" role="group" aria-label="Video comparison"><button data-mode="both" aria-pressed="true">Side by side</button><button data-mode="fen" aria-pressed="false">FenHands</button><button data-mode="vidi" aria-pressed="false">ViDiHand2</button></div>
-<div class="key"><span class="left"></span>Left hand<span class="right"></span>Right hand</div>
-</div>
 <div class="clips"><article class="clip">
-<div class="player paired" tabindex="0" role="group" aria-label="Overlap 1 controls" id="clip-ehle_181720d1" data-playing="false" data-speed="0.5" data-first="0" data-outputs="11111131333333333333333322222222222222222222222000000000001111111111211111111111111111111111111111111" data-fps="20" data-ratio="1.0" data-poster="23" style="--ratio:2.0;--vid-ratio:2.0;--band:6.05469%">
+<div class="player single" tabindex="0" role="group" aria-label="Overlap 1 controls" id="clip-ehle_181720d1" data-playing="false" data-speed="0.5" data-first="0" data-outputs="11111131333333333333333322222222222222222222222000000000001111111111211111111111111111111111111111111" data-fps="20" data-ratio="1.0" data-poster="23" style="--ratio:1.0;--vid-ratio:1.0;--band:6.05469%">
 <div class="screen">
-<video data-src="replay/videos/ehle_181720d1.mp4" poster="replay/videos/ehle_181720d1.jpg" preload="none" playsinline muted loop aria-label="ViDiHand2 and FenHands · Overlap 1"></video>
-<div class="names"><span>ViDiHand2</span><span>FenHands</span></div>
+<video data-src="replay/videos/ehle_181720d1.mp4" poster="replay/videos/ehle_181720d1.jpg" preload="none" playsinline muted loop aria-label="FenHands · Overlap 1"></video>
+<div class="names"><span>FenHands</span></div>
 </div>
 <div class="error" hidden>Couldn’t load the video. Open this page in a browser that supports H.264 video.</div>
 <div class="seek"><input type="range" aria-label="Source frame for Overlap 1" min="0" max="100" step="1" value="0"></div>
@@ -278,12 +359,12 @@ section:first-child{margin-top:46px}
 <button class="rate" title="Change playback speed" aria-label="Change playback speed">0.5×</button><button type="button" title="Enlarge video" aria-label="Enlarge video" class="expand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6M14 4h6v6M20 14v6h-6M10 20H4v-6"/></svg></button>
 </div>
 </div>
-<div class="caption"><h3>Overlap 1</h3><a href="https://fenon-robotics.github.io/ViDiHand-fenon/videos/ehle_181720d1.mp4" aria-label="Published source for Overlap 1" target="_blank" rel="noopener">Frames 0–100 ↗</a></div>
+<div class="caption"><h3>Overlap 1</h3><a href="replay/videos/ehle_181720d1.mp4" aria-label="Open FenHands video for Overlap 1" target="_blank" rel="noopener">Frames 0–100 ↗</a></div>
 <p class="sub">FenHands · Left in 66/101 frames · Right in 41/101</p></article><article class="clip">
-<div class="player paired" tabindex="0" role="group" aria-label="Overlap 2 controls" id="clip-ehle_9689c787" data-playing="false" data-speed="0.5" data-first="0" data-outputs="33233333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333" data-fps="20" data-ratio="1.0" data-poster="50" style="--ratio:2.0;--vid-ratio:2.0;--band:6.05469%">
+<div class="player single" tabindex="0" role="group" aria-label="Overlap 2 controls" id="clip-ehle_9689c787" data-playing="false" data-speed="0.5" data-first="0" data-outputs="33233333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333" data-fps="20" data-ratio="1.0" data-poster="50" style="--ratio:1.0;--vid-ratio:1.0;--band:6.05469%">
 <div class="screen">
-<video data-src="replay/videos/ehle_9689c787.mp4" poster="replay/videos/ehle_9689c787.jpg" preload="none" playsinline muted loop aria-label="ViDiHand2 and FenHands · Overlap 2"></video>
-<div class="names"><span>ViDiHand2</span><span>FenHands</span></div>
+<video data-src="replay/videos/ehle_9689c787.mp4" poster="replay/videos/ehle_9689c787.jpg" preload="none" playsinline muted loop aria-label="FenHands · Overlap 2"></video>
+<div class="names"><span>FenHands</span></div>
 </div>
 <div class="error" hidden>Couldn’t load the video. Open this page in a browser that supports H.264 video.</div>
 <div class="seek"><input type="range" aria-label="Source frame for Overlap 2" min="0" max="100" step="1" value="0"></div>
@@ -293,12 +374,12 @@ section:first-child{margin-top:46px}
 <button class="rate" title="Change playback speed" aria-label="Change playback speed">0.5×</button><button type="button" title="Enlarge video" aria-label="Enlarge video" class="expand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6M14 4h6v6M20 14v6h-6M10 20H4v-6"/></svg></button>
 </div>
 </div>
-<div class="caption"><h3>Overlap 2</h3><a href="https://fenon-robotics.github.io/ViDiHand-fenon/videos/ehle_9689c787.mp4" aria-label="Published source for Overlap 2" target="_blank" rel="noopener">Frames 0–100 ↗</a></div>
+<div class="caption"><h3>Overlap 2</h3><a href="replay/videos/ehle_9689c787.mp4" aria-label="Open FenHands video for Overlap 2" target="_blank" rel="noopener">Frames 0–100 ↗</a></div>
 <p class="sub">FenHands · Left in 100/101 frames · Right in 101/101</p></article><article class="clip">
-<div class="player paired" tabindex="0" role="group" aria-label="Overlap 3 controls" id="clip-ehle_3f980849" data-playing="false" data-speed="0.5" data-first="0" data-outputs="33333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333" data-fps="20" data-ratio="1.0" data-poster="50" style="--ratio:2.0;--vid-ratio:2.0;--band:6.05469%">
+<div class="player single" tabindex="0" role="group" aria-label="Overlap 3 controls" id="clip-ehle_3f980849" data-playing="false" data-speed="0.5" data-first="0" data-outputs="33333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333" data-fps="20" data-ratio="1.0" data-poster="50" style="--ratio:1.0;--vid-ratio:1.0;--band:6.05469%">
 <div class="screen">
-<video data-src="replay/videos/ehle_3f980849.mp4" poster="replay/videos/ehle_3f980849.jpg" preload="none" playsinline muted loop aria-label="ViDiHand2 and FenHands · Overlap 3"></video>
-<div class="names"><span>ViDiHand2</span><span>FenHands</span></div>
+<video data-src="replay/videos/ehle_3f980849.mp4" poster="replay/videos/ehle_3f980849.jpg" preload="none" playsinline muted loop aria-label="FenHands · Overlap 3"></video>
+<div class="names"><span>FenHands</span></div>
 </div>
 <div class="error" hidden>Couldn’t load the video. Open this page in a browser that supports H.264 video.</div>
 <div class="seek"><input type="range" aria-label="Source frame for Overlap 3" min="0" max="100" step="1" value="0"></div>
@@ -308,12 +389,12 @@ section:first-child{margin-top:46px}
 <button class="rate" title="Change playback speed" aria-label="Change playback speed">0.5×</button><button type="button" title="Enlarge video" aria-label="Enlarge video" class="expand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6M14 4h6v6M20 14v6h-6M10 20H4v-6"/></svg></button>
 </div>
 </div>
-<div class="caption"><h3>Overlap 3</h3><a href="https://fenon-robotics.github.io/ViDiHand-fenon/videos/ehle_3f980849.mp4" aria-label="Published source for Overlap 3" target="_blank" rel="noopener">Frames 0–100 ↗</a></div>
+<div class="caption"><h3>Overlap 3</h3><a href="replay/videos/ehle_3f980849.mp4" aria-label="Open FenHands video for Overlap 3" target="_blank" rel="noopener">Frames 0–100 ↗</a></div>
 <p class="sub">FenHands · Left in 101/101 frames · Right in 101/101</p></article><article class="clip">
-<div class="player paired" tabindex="0" role="group" aria-label="Overlap 4 controls" id="clip-ehle_63eb502a" data-playing="false" data-speed="0.5" data-first="0" data-outputs="33223222222222222233223232322222222222222222222222222222222222222322333323333333222332223333333333333" data-fps="20" data-ratio="1.0" data-poster="65" style="--ratio:2.0;--vid-ratio:2.0;--band:6.05469%">
+<div class="player single" tabindex="0" role="group" aria-label="Overlap 4 controls" id="clip-ehle_63eb502a" data-playing="false" data-speed="0.5" data-first="0" data-outputs="33223222222222222233223232322222222222222222222222222222222222222322333323333333222332223333333333333" data-fps="20" data-ratio="1.0" data-poster="65" style="--ratio:1.0;--vid-ratio:1.0;--band:6.05469%">
 <div class="screen">
-<video data-src="replay/videos/ehle_63eb502a.mp4" poster="replay/videos/ehle_63eb502a.jpg" preload="none" playsinline muted loop aria-label="ViDiHand2 and FenHands · Overlap 4"></video>
-<div class="names"><span>ViDiHand2</span><span>FenHands</span></div>
+<video data-src="replay/videos/ehle_63eb502a.mp4" poster="replay/videos/ehle_63eb502a.jpg" preload="none" playsinline muted loop aria-label="FenHands · Overlap 4"></video>
+<div class="names"><span>FenHands</span></div>
 </div>
 <div class="error" hidden>Couldn’t load the video. Open this page in a browser that supports H.264 video.</div>
 <div class="seek"><input type="range" aria-label="Source frame for Overlap 4" min="0" max="100" step="1" value="0"></div>
@@ -323,9 +404,9 @@ section:first-child{margin-top:46px}
 <button class="rate" title="Change playback speed" aria-label="Change playback speed">0.5×</button><button type="button" title="Enlarge video" aria-label="Enlarge video" class="expand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6M14 4h6v6M20 14v6h-6M10 20H4v-6"/></svg></button>
 </div>
 </div>
-<div class="caption"><h3>Overlap 4</h3><a href="https://fenon-robotics.github.io/ViDiHand-fenon/videos/ehle_63eb502a.mp4" aria-label="Published source for Overlap 4" target="_blank" rel="noopener">Frames 0–100 ↗</a></div>
+<div class="caption"><h3>Overlap 4</h3><a href="replay/videos/ehle_63eb502a.mp4" aria-label="Open FenHands video for Overlap 4" target="_blank" rel="noopener">Frames 0–100 ↗</a></div>
 <p class="sub">FenHands · Left in 35/101 frames · Right in 101/101</p></article></div>
-<figcaption>The left panel shows ViDiHand2 from the <a href="https://fenon-robotics.github.io/ViDiHand-fenon/">original study</a>. The right panel shows FenHands on the same source frames. Green boxes in the left panel mark the wearer and red boxes mark other people. Playback starts at half speed. The counts under each video show when FenHands returned a pose, including incorrect poses.</figcaption>
+<figcaption>The four clips start at half speed. Left and right counts show frames with a returned pose, including incorrect predictions.</figcaption>
 </section>
 <section id="motion">
 <h2>When hands move fast</h2>
@@ -349,7 +430,7 @@ section:first-child{margin-top:46px}
 <button class="rate" title="Change playback speed" aria-label="Change playback speed">1×</button><button type="button" title="Enlarge video" aria-label="Enlarge video" class="expand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6M14 4h6v6M20 14v6h-6M10 20H4v-6"/></svg></button>
 </div>
 </div>
-<div class="caption"><h3>Crossing with a bystander</h3><a href="https://fenon-robotics.github.io/hand-pose-evals/assets/fb537d1d.mp4" aria-label="Published source for Crossing with a bystander" target="_blank" rel="noopener">Frames 0–100 ↗</a></div>
+<div class="caption"><h3>Crossing with a bystander</h3><a href="replay/videos/fb537d1d.mp4" aria-label="Open FenHands video for Crossing with a bystander" target="_blank" rel="noopener">Frames 0–100 ↗</a></div>
 <p class="sub">FenHands · Left in 101/101 frames · Right in 83/101</p></article><article class="clip">
 <div class="player single" tabindex="0" role="group" aria-label="Overlapping hands controls" id="clip-a87559ab" data-playing="false" data-speed="1" data-first="0" data-outputs="33333333333333333333333333333333333333333331111333322222333333333333333333333333333333333333333333333" data-fps="20" data-ratio="1.0" data-poster="50" style="--ratio:1.0;--vid-ratio:1.0;--band:6.05469%">
 <div class="screen">
@@ -364,7 +445,7 @@ section:first-child{margin-top:46px}
 <button class="rate" title="Change playback speed" aria-label="Change playback speed">1×</button><button type="button" title="Enlarge video" aria-label="Enlarge video" class="expand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6M14 4h6v6M20 14v6h-6M10 20H4v-6"/></svg></button>
 </div>
 </div>
-<div class="caption"><h3>Overlapping hands</h3><a href="https://fenon-robotics.github.io/hand-pose-evals/assets/a87559ab.mp4" aria-label="Published source for Overlapping hands" target="_blank" rel="noopener">Frames 0–100 ↗</a></div>
+<div class="caption"><h3>Overlapping hands</h3><a href="replay/videos/a87559ab.mp4" aria-label="Open FenHands video for Overlapping hands" target="_blank" rel="noopener">Frames 0–100 ↗</a></div>
 <p class="sub">FenHands · Left in 96/101 frames · Right in 97/101</p></article><article class="clip">
 <div class="player single" tabindex="0" role="group" aria-label="Crossing controls" id="clip-62318ab6" data-playing="false" data-speed="1" data-first="0" data-outputs="33333333333333333333323322333333333222222222323333332333333333333333333333333333333333333333333333333" data-fps="20" data-ratio="1.0" data-poster="50" style="--ratio:1.0;--vid-ratio:1.0;--band:6.05469%">
 <div class="screen">
@@ -379,7 +460,7 @@ section:first-child{margin-top:46px}
 <button class="rate" title="Change playback speed" aria-label="Change playback speed">1×</button><button type="button" title="Enlarge video" aria-label="Enlarge video" class="expand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6M14 4h6v6M20 14v6h-6M10 20H4v-6"/></svg></button>
 </div>
 </div>
-<div class="caption"><h3>Crossing</h3><a href="https://fenon-robotics.github.io/hand-pose-evals/assets/62318ab6.mp4" aria-label="Published source for Crossing" target="_blank" rel="noopener">Frames 0–100 ↗</a></div>
+<div class="caption"><h3>Crossing</h3><a href="replay/videos/62318ab6.mp4" aria-label="Open FenHands video for Crossing" target="_blank" rel="noopener">Frames 0–100 ↗</a></div>
 <p class="sub">FenHands · Left in 87/101 frames · Right in 101/101</p></article><article class="clip">
 <div class="player single" tabindex="0" role="group" aria-label="Crossing controls" id="clip-d1e3e2eb" data-playing="false" data-speed="1" data-first="0" data-outputs="33333333332233322333332233333333333333333333333333333333332233333333333333333333333333333333333333333" data-fps="20" data-ratio="1.0" data-poster="50" style="--ratio:1.0;--vid-ratio:1.0;--band:6.05469%">
 <div class="screen">
@@ -394,7 +475,7 @@ section:first-child{margin-top:46px}
 <button class="rate" title="Change playback speed" aria-label="Change playback speed">1×</button><button type="button" title="Enlarge video" aria-label="Enlarge video" class="expand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6M14 4h6v6M20 14v6h-6M10 20H4v-6"/></svg></button>
 </div>
 </div>
-<div class="caption"><h3>Crossing</h3><a href="https://fenon-robotics.github.io/hand-pose-evals/assets/d1e3e2eb.mp4" aria-label="Published source for Crossing" target="_blank" rel="noopener">Frames 0–100 ↗</a></div>
+<div class="caption"><h3>Crossing</h3><a href="replay/videos/d1e3e2eb.mp4" aria-label="Open FenHands video for Crossing" target="_blank" rel="noopener">Frames 0–100 ↗</a></div>
 <p class="sub">FenHands · Left in 93/101 frames · Right in 101/101</p></article></div>
 <figcaption>These four clips show FenHands alone. Blue marks the predicted left hand and orange marks the right. The same colors apply throughout.</figcaption>
 </section>
@@ -404,15 +485,11 @@ section:first-child{margin-top:46px}
 <h3 class="subhead">What happened at the chessboard</h3>
 <p>In the first game, only the opponent’s hands are labeled at frame 525. FenHands returns no pose. By frame 556 the wearer’s right hand is labeled again, and FenHands finds it. In the second game, the model misses the wearer’s right hand in two consecutive labeled frames.</p>
 <div class="jumps"><button data-jump="513">Frame 513</button><button data-jump="525">Frame 525</button><button data-jump="556">Frame 556</button><button data-clip="eh_win_3" data-jump="1051">Miss at 1051</button><button data-clip="eh_win_3" data-jump="1052">Miss at 1052</button></div>
-<div class="toolbar">
-<div class="switcher" role="group" aria-label="Video comparison"><button data-mode="both" aria-pressed="true">Side by side</button><button data-mode="fen" aria-pressed="false">FenHands</button><button data-mode="vidi" aria-pressed="false">ViDiHand2</button></div>
-<div class="key"><span class="left"></span>Left hand<span class="right"></span>Right hand</div>
-</div>
-<div class="clips one"><article class="clip">
-<div class="player paired" tabindex="0" role="group" aria-label="Chess · Living room B–S controls" id="clip-eh_win_1" data-playing="false" data-speed="0.5" data-first="450" data-outputs="222222222222222222222222222222222222222222222222222222222220200000000000000000000000000000222222222222222222222222222222222222222222200000000000000000" data-fps="30" data-ratio="1.7777777777777777" data-poster="510" style="--ratio:3.5555555555555554;--vid-ratio:3.5555555555555554;--band:8.61111%">
+<div class="clips"><article class="clip">
+<div class="player single" tabindex="0" role="group" aria-label="Chess · Living room B–S controls" id="clip-eh_win_1" data-playing="false" data-speed="0.5" data-first="450" data-outputs="222222222222222222222222222222222222222222222222222222222220200000000000000000000000000000222222222222222222222222222222222222222222200000000000000000" data-fps="30" data-ratio="1.7777777777777777" data-poster="510" style="--ratio:1.7777777777777777;--vid-ratio:1.7777777777777777;--band:4.30556%">
 <div class="screen">
-<video data-src="replay/videos/eh_win_1.mp4" poster="replay/videos/eh_win_1.jpg" preload="none" playsinline muted loop aria-label="ViDiHand2 and FenHands · Chess · Living room B–S"></video>
-<div class="names"><span>ViDiHand2</span><span>FenHands</span></div>
+<video data-src="replay/videos/eh_win_1.mp4" poster="replay/videos/eh_win_1.jpg" preload="none" playsinline muted loop aria-label="FenHands · Chess · Living room B–S"></video>
+<div class="names"><span>FenHands</span></div>
 </div>
 <div class="error" hidden>Couldn’t load the video. Open this page in a browser that supports H.264 video.</div>
 <div class="seek"><input type="range" aria-label="Source frame for Chess · Living room B–S" min="0" max="149" step="1" value="0"></div>
@@ -422,12 +499,12 @@ section:first-child{margin-top:46px}
 <button class="rate" title="Change playback speed" aria-label="Change playback speed">0.5×</button><button type="button" title="Enlarge video" aria-label="Enlarge video" class="expand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6M14 4h6v6M20 14v6h-6M10 20H4v-6"/></svg></button>
 </div>
 </div>
-<div class="caption"><h3>Chess · Living room B–S</h3><a href="https://fenon-robotics.github.io/ViDiHand-fenon/videos/eh_win_1.mp4" aria-label="Published source for Chess · Living room B–S" target="_blank" rel="noopener">Frames 450–599 ↗</a></div>
+<div class="caption"><h3>Chess · Living room B–S</h3><a href="replay/videos/eh_win_1.mp4" aria-label="Open FenHands video for Chess · Living room B–S" target="_blank" rel="noopener">Frames 450–599 ↗</a></div>
 <p class="sub">FenHands · Left in 0/150 frames · Right in 103/150</p></article><article class="clip">
-<div class="player paired" tabindex="0" role="group" aria-label="Puzzle · Courtyard B–S controls" id="clip-eh_win_2" data-playing="false" data-speed="0.5" data-first="486" data-outputs="111111113313333333333333333200000000000000000000000000000000000000000000000003333333333333333333332222222220000000002222222222222222222222222222222222" data-fps="30" data-ratio="1.7777777777777777" data-poster="563" style="--ratio:3.5555555555555554;--vid-ratio:3.5555555555555554;--band:8.61111%">
+<div class="player single" tabindex="0" role="group" aria-label="Puzzle · Courtyard B–S controls" id="clip-eh_win_2" data-playing="false" data-speed="0.5" data-first="486" data-outputs="111111113313333333333333333200000000000000000000000000000000000000000000000003333333333333333333332222222220000000002222222222222222222222222222222222" data-fps="30" data-ratio="1.7777777777777777" data-poster="563" style="--ratio:1.7777777777777777;--vid-ratio:1.7777777777777777;--band:4.30556%">
 <div class="screen">
-<video data-src="replay/videos/eh_win_2.mp4" poster="replay/videos/eh_win_2.jpg" preload="none" playsinline muted loop aria-label="ViDiHand2 and FenHands · Puzzle · Courtyard B–S"></video>
-<div class="names"><span>ViDiHand2</span><span>FenHands</span></div>
+<video data-src="replay/videos/eh_win_2.mp4" poster="replay/videos/eh_win_2.jpg" preload="none" playsinline muted loop aria-label="FenHands · Puzzle · Courtyard B–S"></video>
+<div class="names"><span>FenHands</span></div>
 </div>
 <div class="error" hidden>Couldn’t load the video. Open this page in a browser that supports H.264 video.</div>
 <div class="seek"><input type="range" aria-label="Source frame for Puzzle · Courtyard B–S" min="0" max="149" step="1" value="0"></div>
@@ -437,12 +514,12 @@ section:first-child{margin-top:46px}
 <button class="rate" title="Change playback speed" aria-label="Change playback speed">0.5×</button><button type="button" title="Enlarge video" aria-label="Enlarge video" class="expand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6M14 4h6v6M20 14v6h-6M10 20H4v-6"/></svg></button>
 </div>
 </div>
-<div class="caption"><h3>Puzzle · Courtyard B–S</h3><a href="https://fenon-robotics.github.io/ViDiHand-fenon/videos/eh_win_2.mp4" aria-label="Published source for Puzzle · Courtyard B–S" target="_blank" rel="noopener">Frames 486–635 ↗</a></div>
+<div class="caption"><h3>Puzzle · Courtyard B–S</h3><a href="replay/videos/eh_win_2.mp4" aria-label="Open FenHands video for Puzzle · Courtyard B–S" target="_blank" rel="noopener">Frames 486–635 ↗</a></div>
 <p class="sub">FenHands · Left in 48/150 frames · Right in 83/150</p></article><article class="clip">
-<div class="player paired" tabindex="0" role="group" aria-label="Chess · Living room H–T controls" id="clip-eh_win_3" data-playing="false" data-speed="0.5" data-first="967" data-outputs="333333333333333333333333333333333333333333333333111111111111111111111111111111111111111133333333333333333333333333333333333333333333333333333333333333" data-fps="30" data-ratio="1.7777777777777777" data-poster="1055" style="--ratio:3.5555555555555554;--vid-ratio:3.5555555555555554;--band:8.61111%">
+<div class="player single" tabindex="0" role="group" aria-label="Chess · Living room H–T controls" id="clip-eh_win_3" data-playing="false" data-speed="0.5" data-first="967" data-outputs="333333333333333333333333333333333333333333333333111111111111111111111111111111111111111133333333333333333333333333333333333333333333333333333333333333" data-fps="30" data-ratio="1.7777777777777777" data-poster="1055" style="--ratio:1.7777777777777777;--vid-ratio:1.7777777777777777;--band:4.30556%">
 <div class="screen">
-<video data-src="replay/videos/eh_win_3.mp4" poster="replay/videos/eh_win_3.jpg" preload="none" playsinline muted loop aria-label="ViDiHand2 and FenHands · Chess · Living room H–T"></video>
-<div class="names"><span>ViDiHand2</span><span>FenHands</span></div>
+<video data-src="replay/videos/eh_win_3.mp4" poster="replay/videos/eh_win_3.jpg" preload="none" playsinline muted loop aria-label="FenHands · Chess · Living room H–T"></video>
+<div class="names"><span>FenHands</span></div>
 </div>
 <div class="error" hidden>Couldn’t load the video. Open this page in a browser that supports H.264 video.</div>
 <div class="seek"><input type="range" aria-label="Source frame for Chess · Living room H–T" min="0" max="149" step="1" value="0"></div>
@@ -452,12 +529,12 @@ section:first-child{margin-top:46px}
 <button class="rate" title="Change playback speed" aria-label="Change playback speed">0.5×</button><button type="button" title="Enlarge video" aria-label="Enlarge video" class="expand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6M14 4h6v6M20 14v6h-6M10 20H4v-6"/></svg></button>
 </div>
 </div>
-<div class="caption"><h3>Chess · Living room H–T</h3><a href="https://fenon-robotics.github.io/ViDiHand-fenon/videos/eh_win_3.mp4" aria-label="Published source for Chess · Living room H–T" target="_blank" rel="noopener">Frames 967–1116 ↗</a></div>
+<div class="caption"><h3>Chess · Living room H–T</h3><a href="replay/videos/eh_win_3.mp4" aria-label="Open FenHands video for Chess · Living room H–T" target="_blank" rel="noopener">Frames 967–1116 ↗</a></div>
 <p class="sub">FenHands · Left in 150/150 frames · Right in 110/150</p></article><article class="clip">
-<div class="player paired" tabindex="0" role="group" aria-label="Chess · Office S–B controls" id="clip-eh_win_4" data-playing="false" data-speed="0.5" data-first="1333" data-outputs="111110000000000000000000000002220223333333322222222222222222222222222222222222200000000002222222222220000000002222220000000001111111111111111111111111" data-fps="30" data-ratio="1.7777777777777777" data-poster="1375" style="--ratio:3.5555555555555554;--vid-ratio:3.5555555555555554;--band:8.61111%">
+<div class="player single" tabindex="0" role="group" aria-label="Chess · Office S–B controls" id="clip-eh_win_4" data-playing="false" data-speed="0.5" data-first="1333" data-outputs="111110000000000000000000000002220223333333322222222222222222222222222222222222200000000002222222222220000000002222220000000001111111111111111111111111" data-fps="30" data-ratio="1.7777777777777777" data-poster="1375" style="--ratio:1.7777777777777777;--vid-ratio:1.7777777777777777;--band:4.30556%">
 <div class="screen">
-<video data-src="replay/videos/eh_win_4.mp4" poster="replay/videos/eh_win_4.jpg" preload="none" playsinline muted loop aria-label="ViDiHand2 and FenHands · Chess · Office S–B"></video>
-<div class="names"><span>ViDiHand2</span><span>FenHands</span></div>
+<video data-src="replay/videos/eh_win_4.mp4" poster="replay/videos/eh_win_4.jpg" preload="none" playsinline muted loop aria-label="FenHands · Chess · Office S–B"></video>
+<div class="names"><span>FenHands</span></div>
 </div>
 <div class="error" hidden>Couldn’t load the video. Open this page in a browser that supports H.264 video.</div>
 <div class="seek"><input type="range" aria-label="Source frame for Chess · Office S–B" min="0" max="149" step="1" value="0"></div>
@@ -467,12 +544,12 @@ section:first-child{margin-top:46px}
 <button class="rate" title="Change playback speed" aria-label="Change playback speed">0.5×</button><button type="button" title="Enlarge video" aria-label="Enlarge video" class="expand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6M14 4h6v6M20 14v6h-6M10 20H4v-6"/></svg></button>
 </div>
 </div>
-<div class="caption"><h3>Chess · Office S–B</h3><a href="https://fenon-robotics.github.io/ViDiHand-fenon/videos/eh_win_4.mp4" aria-label="Published source for Chess · Office S–B" target="_blank" rel="noopener">Frames 1333–1482 ↗</a></div>
+<div class="caption"><h3>Chess · Office S–B</h3><a href="replay/videos/eh_win_4.mp4" aria-label="Open FenHands video for Chess · Office S–B" target="_blank" rel="noopener">Frames 1333–1482 ↗</a></div>
 <p class="sub">FenHands · Left in 38/150 frames · Right in 67/150</p></article><article class="clip">
-<div class="player paired" tabindex="0" role="group" aria-label="Puzzle · Courtyard S–B controls" id="clip-eh_tie_1" data-playing="false" data-speed="0.5" data-first="2170" data-outputs="222222233222222222222222222222222222222222222222333333333333333130000220023222222223222222222322222222222222000000000000001111111111110000000022223333" data-fps="30" data-ratio="1.7777777777777777" data-poster="2244" style="--ratio:3.5555555555555554;--vid-ratio:3.5555555555555554;--band:8.61111%">
+<div class="player single" tabindex="0" role="group" aria-label="Puzzle · Courtyard S–B controls" id="clip-eh_tie_1" data-playing="false" data-speed="0.5" data-first="2170" data-outputs="222222233222222222222222222222222222222222222222333333333333333130000220023222222223222222222322222222222222000000000000001111111111110000000022223333" data-fps="30" data-ratio="1.7777777777777777" data-poster="2244" style="--ratio:1.7777777777777777;--vid-ratio:1.7777777777777777;--band:4.30556%">
 <div class="screen">
-<video data-src="replay/videos/eh_tie_1.mp4" poster="replay/videos/eh_tie_1.jpg" preload="none" playsinline muted loop aria-label="ViDiHand2 and FenHands · Puzzle · Courtyard S–B"></video>
-<div class="names"><span>ViDiHand2</span><span>FenHands</span></div>
+<video data-src="replay/videos/eh_tie_1.mp4" poster="replay/videos/eh_tie_1.jpg" preload="none" playsinline muted loop aria-label="FenHands · Puzzle · Courtyard S–B"></video>
+<div class="names"><span>FenHands</span></div>
 </div>
 <div class="error" hidden>Couldn’t load the video. Open this page in a browser that supports H.264 video.</div>
 <div class="seek"><input type="range" aria-label="Source frame for Puzzle · Courtyard S–B" min="0" max="149" step="1" value="0"></div>
@@ -482,12 +559,12 @@ section:first-child{margin-top:46px}
 <button class="rate" title="Change playback speed" aria-label="Change playback speed">0.5×</button><button type="button" title="Enlarge video" aria-label="Enlarge video" class="expand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6M14 4h6v6M20 14v6h-6M10 20H4v-6"/></svg></button>
 </div>
 </div>
-<div class="caption"><h3>Puzzle · Courtyard S–B</h3><a href="https://fenon-robotics.github.io/ViDiHand-fenon/videos/eh_tie_1.mp4" aria-label="Published source for Puzzle · Courtyard S–B" target="_blank" rel="noopener">Frames 2170–2319 ↗</a></div>
+<div class="caption"><h3>Puzzle · Courtyard S–B</h3><a href="replay/videos/eh_tie_1.mp4" aria-label="Open FenHands video for Puzzle · Courtyard S–B" target="_blank" rel="noopener">Frames 2170–2319 ↗</a></div>
 <p class="sub">FenHands · Left in 38/150 frames · Right in 109/150</p></article><article class="clip">
-<div class="player paired" tabindex="0" role="group" aria-label="Jenga · Courtyard T–S controls" id="clip-eh_tie_2" data-playing="false" data-speed="0.5" data-first="2489" data-outputs="022222222200000000000000000000000000000000000000000000000000000000002222222222222200011111113333333333333333333333333333333333333333333333333333333333" data-fps="30" data-ratio="1.7777777777777777" data-poster="2581" style="--ratio:3.5555555555555554;--vid-ratio:3.5555555555555554;--band:8.61111%">
+<div class="player single" tabindex="0" role="group" aria-label="Jenga · Courtyard T–S controls" id="clip-eh_tie_2" data-playing="false" data-speed="0.5" data-first="2489" data-outputs="022222222200000000000000000000000000000000000000000000000000000000002222222222222200011111113333333333333333333333333333333333333333333333333333333333" data-fps="30" data-ratio="1.7777777777777777" data-poster="2581" style="--ratio:1.7777777777777777;--vid-ratio:1.7777777777777777;--band:4.30556%">
 <div class="screen">
-<video data-src="replay/videos/eh_tie_2.mp4" poster="replay/videos/eh_tie_2.jpg" preload="none" playsinline muted loop aria-label="ViDiHand2 and FenHands · Jenga · Courtyard T–S"></video>
-<div class="names"><span>ViDiHand2</span><span>FenHands</span></div>
+<video data-src="replay/videos/eh_tie_2.mp4" poster="replay/videos/eh_tie_2.jpg" preload="none" playsinline muted loop aria-label="FenHands · Jenga · Courtyard T–S"></video>
+<div class="names"><span>FenHands</span></div>
 </div>
 <div class="error" hidden>Couldn’t load the video. Open this page in a browser that supports H.264 video.</div>
 <div class="seek"><input type="range" aria-label="Source frame for Jenga · Courtyard T–S" min="0" max="149" step="1" value="0"></div>
@@ -497,12 +574,12 @@ section:first-child{margin-top:46px}
 <button class="rate" title="Change playback speed" aria-label="Change playback speed">0.5×</button><button type="button" title="Enlarge video" aria-label="Enlarge video" class="expand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6M14 4h6v6M20 14v6h-6M10 20H4v-6"/></svg></button>
 </div>
 </div>
-<div class="caption"><h3>Jenga · Courtyard T–S</h3><a href="https://fenon-robotics.github.io/ViDiHand-fenon/videos/eh_tie_2.mp4" aria-label="Published source for Jenga · Courtyard T–S" target="_blank" rel="noopener">Frames 2489–2638 ↗</a></div>
+<div class="caption"><h3>Jenga · Courtyard T–S</h3><a href="replay/videos/eh_tie_2.mp4" aria-label="Open FenHands video for Jenga · Courtyard T–S" target="_blank" rel="noopener">Frames 2489–2638 ↗</a></div>
 <p class="sub">FenHands · Left in 65/150 frames · Right in 81/150</p></article><article class="clip">
-<div class="player paired" tabindex="0" role="group" aria-label="Jenga · Living room H–B controls" id="clip-eh_fail_1" data-playing="false" data-speed="0.5" data-first="1129" data-outputs="222222222222222222222222222222222222222222222222222223333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333" data-fps="30" data-ratio="1.7777777777777777" data-poster="1204" style="--ratio:3.5555555555555554;--vid-ratio:3.5555555555555554;--band:8.61111%">
+<div class="player single" tabindex="0" role="group" aria-label="Jenga · Living room H–B controls" id="clip-eh_fail_1" data-playing="false" data-speed="0.5" data-first="1129" data-outputs="222222222222222222222222222222222222222222222222222223333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333" data-fps="30" data-ratio="1.7777777777777777" data-poster="1204" style="--ratio:1.7777777777777777;--vid-ratio:1.7777777777777777;--band:4.30556%">
 <div class="screen">
-<video data-src="replay/videos/eh_fail_1.mp4" poster="replay/videos/eh_fail_1.jpg" preload="none" playsinline muted loop aria-label="ViDiHand2 and FenHands · Jenga · Living room H–B"></video>
-<div class="names"><span>ViDiHand2</span><span>FenHands</span></div>
+<video data-src="replay/videos/eh_fail_1.mp4" poster="replay/videos/eh_fail_1.jpg" preload="none" playsinline muted loop aria-label="FenHands · Jenga · Living room H–B"></video>
+<div class="names"><span>FenHands</span></div>
 </div>
 <div class="error" hidden>Couldn’t load the video. Open this page in a browser that supports H.264 video.</div>
 <div class="seek"><input type="range" aria-label="Source frame for Jenga · Living room H–B" min="0" max="149" step="1" value="0"></div>
@@ -512,12 +589,12 @@ section:first-child{margin-top:46px}
 <button class="rate" title="Change playback speed" aria-label="Change playback speed">0.5×</button><button type="button" title="Enlarge video" aria-label="Enlarge video" class="expand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6M14 4h6v6M20 14v6h-6M10 20H4v-6"/></svg></button>
 </div>
 </div>
-<div class="caption"><h3>Jenga · Living room H–B</h3><a href="https://fenon-robotics.github.io/ViDiHand-fenon/videos/eh_fail_1.mp4" aria-label="Published source for Jenga · Living room H–B" target="_blank" rel="noopener">Frames 1129–1278 ↗</a></div>
+<div class="caption"><h3>Jenga · Living room H–B</h3><a href="replay/videos/eh_fail_1.mp4" aria-label="Open FenHands video for Jenga · Living room H–B" target="_blank" rel="noopener">Frames 1129–1278 ↗</a></div>
 <p class="sub">FenHands · Left in 97/150 frames · Right in 150/150</p></article><article class="clip">
-<div class="player paired" tabindex="0" role="group" aria-label="Jenga · Living room B–H controls" id="clip-eh_fail_2" data-playing="false" data-speed="0.5" data-first="2550" data-outputs="333333333333333333333333333333333333333331311111111111131111111111111111111111111111111111111111111111111111311111101000000000000000000010022222222222" data-fps="30" data-ratio="1.7777777777777777" data-poster="2605" style="--ratio:3.5555555555555554;--vid-ratio:3.5555555555555554;--band:8.61111%">
+<div class="player single" tabindex="0" role="group" aria-label="Jenga · Living room B–H controls" id="clip-eh_fail_2" data-playing="false" data-speed="0.5" data-first="2550" data-outputs="333333333333333333333333333333333333333331311111111111131111111111111111111111111111111111111111111111111111311111101000000000000000000010022222222222" data-fps="30" data-ratio="1.7777777777777777" data-poster="2605" style="--ratio:1.7777777777777777;--vid-ratio:1.7777777777777777;--band:4.30556%">
 <div class="screen">
-<video data-src="replay/videos/eh_fail_2.mp4" poster="replay/videos/eh_fail_2.jpg" preload="none" playsinline muted loop aria-label="ViDiHand2 and FenHands · Jenga · Living room B–H"></video>
-<div class="names"><span>ViDiHand2</span><span>FenHands</span></div>
+<video data-src="replay/videos/eh_fail_2.mp4" poster="replay/videos/eh_fail_2.jpg" preload="none" playsinline muted loop aria-label="FenHands · Jenga · Living room B–H"></video>
+<div class="names"><span>FenHands</span></div>
 </div>
 <div class="error" hidden>Couldn’t load the video. Open this page in a browser that supports H.264 video.</div>
 <div class="seek"><input type="range" aria-label="Source frame for Jenga · Living room B–H" min="0" max="149" step="1" value="0"></div>
@@ -527,30 +604,14 @@ section:first-child{margin-top:46px}
 <button class="rate" title="Change playback speed" aria-label="Change playback speed">0.5×</button><button type="button" title="Enlarge video" aria-label="Enlarge video" class="expand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6M14 4h6v6M20 14v6h-6M10 20H4v-6"/></svg></button>
 </div>
 </div>
-<div class="caption"><h3>Jenga · Living room B–H</h3><a href="https://fenon-robotics.github.io/ViDiHand-fenon/videos/eh_fail_2.mp4" aria-label="Published source for Jenga · Living room B–H" target="_blank" rel="noopener">Frames 2550–2699 ↗</a></div>
+<div class="caption"><h3>Jenga · Living room B–H</h3><a href="replay/videos/eh_fail_2.mp4" aria-label="Open FenHands video for Jenga · Living room B–H" target="_blank" rel="noopener">Frames 2550–2699 ↗</a></div>
 <p class="sub">FenHands · Left in 117/150 frames · Right in 55/150</p></article></div>
-<figcaption>EgoHands · 8 clips. Letters identify the recording pair. Numbers refer to the full recording. Frame 513 is unlabeled. Only 20 frames across the three chess clips have annotations. The comparison uses those frames and includes both misses. The original study selected these examples using its own results.</figcaption>
+<figcaption>EgoHands · 8 clips. Letters identify the recording pair. Numbers refer to the full recording. Frame 513 is unlabeled. Only 20 frames across the three chess clips have annotations. FenHands matched 24 of 26 labeled wearer hands.</figcaption>
 </section>
-<section id="hart">
-<h2>How FenHands compares with HART-21</h2>
-<p>Humyn reports a range for some metrics. We use the strongest end of each range as a target. Our recordings and scoring differ, so a gap here does not establish which model would win on the same test.</p>
-<figure>
-<div class="label"><span>Tracking and hand shape</span><em>Different samples</em></div>
-<div class="key"><span class="them"></span>HART-21 published target<span class="kept"></span>FenHands local run</div>
-<div class="duel"><div><h4>EHLE · Wearer recall</h4><p>higher is better</p><div class="pair"><i class="them" style="width:63.360%"></i><b>88.00%</b></div><div class="pair"><i class="kept" style="width:50.624%"></i><b>70.31%</b></div></div><div><h4>EHLE · Wearer AP50</h4><p>higher is better</p><div class="pair"><i class="them" style="width:60.480%"></i><b>84.00%</b></div><div class="pair"><i class="kept" style="width:48.411%"></i><b>67.24%</b></div></div><div><h4>EHLE · Keypoint recall at 0.1</h4><p>higher is better</p><div class="pair"><i class="them" style="width:39.600%"></i><b>55.00%</b></div><div class="pair"><i class="kept" style="width:21.800%"></i><b>30.28%</b></div></div><div><h4>HOT3D · PA-MPJPE</h4><p>lower is better</p><div class="pair"><i class="them" style="width:54.000%"></i><b>7.50 mm</b></div><div class="pair"><i class="kept" style="width:45.392%"></i><b>6.30 mm</b></div></div><div><h4>EgoDex · PA-MPJPE</h4><p>lower is better</p><div class="pair"><i class="them" style="width:61.200%"></i><b>8.50 mm</b></div><div class="pair"><i class="kept" style="width:41.910%"></i><b>5.82 mm</b></div></div><div><h4>GigaHands · PA-MPJPE</h4><p>lower is better</p><div class="pair"><i class="them" style="width:45.360%"></i><b>6.30 mm</b></div><div class="pair"><i class="kept" style="width:49.938%"></i><b>6.94 mm</b></div></div></div>
-<figcaption>For EHLE, the local sample covers 69 clips and the HART-21 figures cover 957. <a href="https://humynlabs.ai/humyn-hart-21">Humyn’s report</a> provides the published values. We did not run HART-21.</figcaption>
-</figure>
-<details><summary>All 27 comparisons across five datasets</summary>
-<div class="wide"><table><thead><tr><th>Dataset</th><th>Measure</th><th>HART-21 target</th><th>FenHands</th><th>Local windows</th></tr></thead><tbody><tr><td>HOT3D</td><td>Hand recall ↑</td><td>89.00%</td><td>99.25%</td><td>13</td></tr><tr><td>HOT3D</td><td>MPJPE ↓</td><td>14.00 mm</td><td>16.05 mm</td><td>13</td></tr><tr><td>HOT3D</td><td>PA-MPJPE ↓</td><td>7.50 mm</td><td>6.30 mm</td><td>13</td></tr><tr><td>HOT3D</td><td>Box AP50 ↑</td><td>94.00%</td><td>98.91%</td><td>13</td></tr><tr><td>HOT3D</td><td>2D PCK ↑</td><td>83.00%</td><td>91.99%</td><td>13</td></tr><tr><td>HOT3D</td><td>PCK at 20 mm ↑</td><td>74.00%</td><td>70.51%</td><td>13</td></tr><tr><td>EgoDex</td><td>Hand recall ↑</td><td>96.00%</td><td>99.95%</td><td>20</td></tr><tr><td>EgoDex</td><td>MPJPE ↓</td><td>26.00 mm</td><td>21.52 mm</td><td>20</td></tr><tr><td>EgoDex</td><td>PA-MPJPE ↓</td><td>8.50 mm</td><td>5.82 mm</td><td>20</td></tr><tr><td>EgoDex</td><td>Box AP50 ↑</td><td>74.00%</td><td>86.03%</td><td>20</td></tr><tr><td>EgoDex</td><td>2D PCK ↑</td><td>56.00%</td><td>62.20%</td><td>20</td></tr><tr><td>EgoDex</td><td>PCK at 20 mm ↑</td><td>38.00%</td><td>55.31%</td><td>20</td></tr><tr><td>EHLE</td><td>Wearer recall ↑</td><td>88.00%</td><td>70.31%</td><td>69</td></tr><tr><td>EHLE</td><td>Wearer AP50 ↑</td><td>84.00%</td><td>67.24%</td><td>69</td></tr><tr><td>EHLE</td><td>Keypoint recall at 0.1 ↑</td><td>55.00%</td><td>30.28%</td><td>69</td></tr><tr><td>InterHand2.6M</td><td>Hand recall ↑</td><td>20.00%</td><td>96.51%</td><td>120</td></tr><tr><td>InterHand2.6M</td><td>MPJPE ↓</td><td>46.00 mm</td><td>34.79 mm</td><td>120</td></tr><tr><td>InterHand2.6M</td><td>PA-MPJPE ↓</td><td>9.70 mm</td><td>7.67 mm</td><td>120</td></tr><tr><td>InterHand2.6M</td><td>Box AP50 ↑</td><td>40.00%</td><td>74.56%</td><td>120</td></tr><tr><td>InterHand2.6M</td><td>2D PCK ↑</td><td>17.00%</td><td>79.73%</td><td>120</td></tr><tr><td>InterHand2.6M</td><td>PCK at 20 mm ↑</td><td>6.00%</td><td>30.12%</td><td>120</td></tr><tr><td>GigaHands</td><td>Hand recall ↑</td><td>79.00%</td><td>85.03%</td><td>15</td></tr><tr><td>GigaHands</td><td>MPJPE ↓</td><td>127.00 mm</td><td>63.81 mm</td><td>15</td></tr><tr><td>GigaHands</td><td>PA-MPJPE ↓</td><td>6.30 mm</td><td>6.94 mm</td><td>15</td></tr><tr><td>GigaHands</td><td>Box AP50 ↑</td><td>65.00%</td><td>64.72%</td><td>15</td></tr><tr><td>GigaHands</td><td>2D PCK ↑</td><td>43.00%</td><td>47.91%</td><td>15</td></tr><tr><td>GigaHands</td><td>PCK at 20 mm ↑</td><td>0.30%</td><td>17.33%</td><td>15</td></tr></tbody></table></div>
-<p><a href="replay/results/scores.csv">Download the measurements and intervals</a>. This checkpoint cleared 20 local targets. The previous single-model checkpoint cleared 23 on the same footage.</p></details>
-</section>
-<section id="tracking">
-<h2>Higher precision, lower recall</h2>
-<div class="two"><figure><div class="label">Precision<em>Higher is better</em></div><div class="chart" style="--t:25.0%"><div class="row"><div class="name">ViDiHand2</div><div class="plot"><i style="width:74.6919%"></i><b style="left:74.6919%">74.7%</b></div></div><div class="row ours"><div class="name">FenHands</div><div class="plot"><i style="width:83.9683%"></i><b style="left:83.9683%">84.0%</b></div></div><div class="row axis"><div></div><div class="plot"><span style="left:0.0%">0</span><span style="left:25.0%">25</span><span style="left:50.0%">50</span><span style="left:75.0%">75</span><span style="left:100.0%">100</span></div></div></div><figcaption>Of the predicted hands, how many matched a wearer hand?</figcaption></figure><figure><div class="label">Recall<em>Higher is better</em></div><div class="chart" style="--t:25.0%"><div class="row"><div class="name">ViDiHand2</div><div class="plot"><i style="width:77.7264%"></i><b style="left:77.7264%">77.7%</b></div></div><div class="row ours"><div class="name">FenHands</div><div class="plot"><i style="width:70.3113%"></i><b style="left:70.3113%">70.3%</b></div></div><div class="row axis"><div></div><div class="plot"><span style="left:0.0%">0</span><span style="left:25.0%">25</span><span style="left:50.0%">50</span><span style="left:75.0%">75</span><span style="left:100.0%">100</span></div></div></div><figcaption>Of the labeled wearer hands, how many did the tracker find?</figcaption></figure></div>
-<p>Both systems used the same 69 left-camera clips and the EHLE scorer. The gap matters at a crowded table. Fewer false detections can make the overlay look cleaner even while the tracker misses real hands.</p>
-<div class="label"><span>Gloves, objects and bystanders · EHLE</span><em>FenHands</em></div>
+<section id="objects">
+<h2>Gloves, objects and bystanders</h2>
 <div class="clips"><article class="clip">
-<div class="player single" tabindex="0" role="group" aria-label="Gloves controls" id="clip-32308a8d" data-playing="false" data-speed="1" data-first="0" data-outputs="2222222222200001333333311113111113111111111111111111111110100000000000000202202133332333333222222222222222222222222222222222233333332223223332223333333" data-fps="30" data-ratio="1.229050279329609" data-poster="80" style="--ratio:1.229050279329609;--vid-ratio:1.229050279329609;--band:4.32961%">
+<div class="player single" tabindex="0" role="group" aria-label="Gloves controls" id="clip-32308a8d" data-playing="false" data-speed="1" data-first="0" data-outputs="2222222222200001333333311113111113111111111111111111111110100000000000000202202133332333333222222222222222222222222222222222233333332223223332223333333" data-fps="30" data-ratio="1.2307692307692308" data-poster="80" style="--ratio:1.2307692307692308;--vid-ratio:1.2307692307692308;--band:2.38462%">
 <div class="screen">
 <video data-src="replay/videos/32308a8d.mp4" poster="replay/videos/32308a8d.jpg" preload="none" playsinline muted loop aria-label="FenHands · Gloves"></video>
 <div class="names"><span>FenHands</span></div>
@@ -563,7 +624,7 @@ section:first-child{margin-top:46px}
 <button class="rate" title="Change playback speed" aria-label="Change playback speed">1×</button><button type="button" title="Enlarge video" aria-label="Enlarge video" class="expand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6M14 4h6v6M20 14v6h-6M10 20H4v-6"/></svg></button>
 </div>
 </div>
-<div class="caption"><h3>Gloves</h3><a href="https://fenon-robotics.github.io/hand-pose-evals/assets/32308a8d.mp4" aria-label="Published source for Gloves" target="_blank" rel="noopener">Frames 0–150 ↗</a></div>
+<div class="caption"><h3>Gloves</h3><a href="replay/videos/32308a8d.mp4" aria-label="Open FenHands video for Gloves" target="_blank" rel="noopener">Frames 0–150 ↗</a></div>
 <p class="sub">FenHands · Left in 72/151 frames · Right in 95/151</p></article><article class="clip">
 <div class="player single" tabindex="0" role="group" aria-label="Crossing and overlap controls" id="clip-52c2f09b" data-playing="false" data-speed="1" data-first="0" data-outputs="33333333333333223222222222222222222223333333333222222322222222223333333333333333333323322222333333333" data-fps="20" data-ratio="1.0" data-poster="53" style="--ratio:1.0;--vid-ratio:1.0;--band:6.05469%">
 <div class="screen">
@@ -578,9 +639,9 @@ section:first-child{margin-top:46px}
 <button class="rate" title="Change playback speed" aria-label="Change playback speed">1×</button><button type="button" title="Enlarge video" aria-label="Enlarge video" class="expand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6M14 4h6v6M20 14v6h-6M10 20H4v-6"/></svg></button>
 </div>
 </div>
-<div class="caption"><h3>Crossing and overlap</h3><a href="https://fenon-robotics.github.io/hand-pose-evals/assets/52c2f09b.mp4" aria-label="Published source for Crossing and overlap" target="_blank" rel="noopener">Frames 0–100 ↗</a></div>
+<div class="caption"><h3>Crossing and overlap</h3><a href="replay/videos/52c2f09b.mp4" aria-label="Open FenHands video for Crossing and overlap" target="_blank" rel="noopener">Frames 0–100 ↗</a></div>
 <p class="sub">FenHands · Left in 57/101 frames · Right in 101/101</p></article><article class="clip">
-<div class="player single" tabindex="0" role="group" aria-label="Hand and object controls" id="clip-e6185556" data-playing="false" data-speed="1" data-first="0" data-outputs="3333333333333333333333333333333333333333333333333333333222222222222222222222222222222222222222222222222222233332222222233333333333333333333333333333333" data-fps="30" data-ratio="1.7670682730923695" data-poster="54" style="--ratio:1.7670682730923695;--vid-ratio:1.7670682730923695;--band:6.22490%">
+<div class="player single" tabindex="0" role="group" aria-label="Hand and object controls" id="clip-e6185556" data-playing="false" data-speed="1" data-first="0" data-outputs="3333333333333333333333333333333333333333333333333333333222222222222222222222222222222222222222222222222222233332222222233333333333333333333333333333333" data-fps="30" data-ratio="1.7647058823529411" data-poster="54" style="--ratio:1.7647058823529411;--vid-ratio:1.7647058823529411;--band:2.84926%">
 <div class="screen">
 <video data-src="replay/videos/e6185556.mp4" poster="replay/videos/e6185556.jpg" preload="none" playsinline muted loop aria-label="FenHands · Hand and object"></video>
 <div class="names"><span>FenHands</span></div>
@@ -593,7 +654,7 @@ section:first-child{margin-top:46px}
 <button class="rate" title="Change playback speed" aria-label="Change playback speed">1×</button><button type="button" title="Enlarge video" aria-label="Enlarge video" class="expand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6M14 4h6v6M20 14v6h-6M10 20H4v-6"/></svg></button>
 </div>
 </div>
-<div class="caption"><h3>Hand and object</h3><a href="https://fenon-robotics.github.io/hand-pose-evals/assets/e6185556.mp4" aria-label="Published source for Hand and object" target="_blank" rel="noopener">Frames 0–150 ↗</a></div>
+<div class="caption"><h3>Hand and object</h3><a href="replay/videos/e6185556.mp4" aria-label="Open FenHands video for Hand and object" target="_blank" rel="noopener">Frames 0–150 ↗</a></div>
 <p class="sub">FenHands · Left in 91/151 frames · Right in 151/151</p></article><article class="clip">
 <div class="player single" tabindex="0" role="group" aria-label="Object and overlap controls" id="clip-d1b43624" data-playing="false" data-speed="1" data-first="0" data-outputs="33333333333333332222222222223333333333333331131133111111111111111133333333333333333333333333333333333" data-fps="20" data-ratio="1.0" data-poster="49" style="--ratio:1.0;--vid-ratio:1.0;--band:6.05469%">
 <div class="screen">
@@ -608,7 +669,7 @@ section:first-child{margin-top:46px}
 <button class="rate" title="Change playback speed" aria-label="Change playback speed">1×</button><button type="button" title="Enlarge video" aria-label="Enlarge video" class="expand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6M14 4h6v6M20 14v6h-6M10 20H4v-6"/></svg></button>
 </div>
 </div>
-<div class="caption"><h3>Object and overlap</h3><a href="https://fenon-robotics.github.io/hand-pose-evals/assets/d1b43624.mp4" aria-label="Published source for Object and overlap" target="_blank" rel="noopener">Frames 0–100 ↗</a></div>
+<div class="caption"><h3>Object and overlap</h3><a href="replay/videos/d1b43624.mp4" aria-label="Open FenHands video for Object and overlap" target="_blank" rel="noopener">Frames 0–100 ↗</a></div>
 <p class="sub">FenHands · Left in 89/101 frames · Right in 81/101</p></article><article class="clip">
 <div class="player single" tabindex="0" role="group" aria-label="Crossing controls" id="clip-87c6eb70" data-playing="false" data-speed="1" data-first="0" data-outputs="33333333333333333111111333333333333333333331333333333333333333333333333333333333333313133333333333333" data-fps="20" data-ratio="1.0" data-poster="50" style="--ratio:1.0;--vid-ratio:1.0;--band:6.05469%">
 <div class="screen">
@@ -623,7 +684,7 @@ section:first-child{margin-top:46px}
 <button class="rate" title="Change playback speed" aria-label="Change playback speed">1×</button><button type="button" title="Enlarge video" aria-label="Enlarge video" class="expand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6M14 4h6v6M20 14v6h-6M10 20H4v-6"/></svg></button>
 </div>
 </div>
-<div class="caption"><h3>Crossing</h3><a href="https://fenon-robotics.github.io/hand-pose-evals/assets/87c6eb70.mp4" aria-label="Published source for Crossing" target="_blank" rel="noopener">Frames 0–100 ↗</a></div>
+<div class="caption"><h3>Crossing</h3><a href="replay/videos/87c6eb70.mp4" aria-label="Open FenHands video for Crossing" target="_blank" rel="noopener">Frames 0–100 ↗</a></div>
 <p class="sub">FenHands · Left in 101/101 frames · Right in 92/101</p></article><article class="clip">
 <div class="player single" tabindex="0" role="group" aria-label="Bystander controls" id="clip-d07cb52f" data-playing="false" data-speed="1" data-first="0" data-outputs="33333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333" data-fps="20" data-ratio="1.0" data-poster="50" style="--ratio:1.0;--vid-ratio:1.0;--band:6.05469%">
 <div class="screen">
@@ -638,7 +699,7 @@ section:first-child{margin-top:46px}
 <button class="rate" title="Change playback speed" aria-label="Change playback speed">1×</button><button type="button" title="Enlarge video" aria-label="Enlarge video" class="expand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6M14 4h6v6M20 14v6h-6M10 20H4v-6"/></svg></button>
 </div>
 </div>
-<div class="caption"><h3>Bystander</h3><a href="https://fenon-robotics.github.io/hand-pose-evals/assets/d07cb52f.mp4" aria-label="Published source for Bystander" target="_blank" rel="noopener">Frames 0–100 ↗</a></div>
+<div class="caption"><h3>Bystander</h3><a href="replay/videos/d07cb52f.mp4" aria-label="Open FenHands video for Bystander" target="_blank" rel="noopener">Frames 0–100 ↗</a></div>
 <p class="sub">FenHands · Left in 101/101 frames · Right in 101/101</p></article><article class="clip">
 <div class="player single" tabindex="0" role="group" aria-label="Overlap controls" id="clip-323a1b4d" data-playing="false" data-speed="1" data-first="0" data-outputs="33331333133311333133331131111111111111313131111333333333313333313331333111331311113113333331113333113" data-fps="20" data-ratio="1.0" data-poster="50" style="--ratio:1.0;--vid-ratio:1.0;--band:6.05469%">
 <div class="screen">
@@ -653,7 +714,7 @@ section:first-child{margin-top:46px}
 <button class="rate" title="Change playback speed" aria-label="Change playback speed">1×</button><button type="button" title="Enlarge video" aria-label="Enlarge video" class="expand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6M14 4h6v6M20 14v6h-6M10 20H4v-6"/></svg></button>
 </div>
 </div>
-<div class="caption"><h3>Overlap</h3><a href="https://fenon-robotics.github.io/hand-pose-evals/assets/323a1b4d.mp4" aria-label="Published source for Overlap" target="_blank" rel="noopener">Frames 0–100 ↗</a></div>
+<div class="caption"><h3>Overlap</h3><a href="replay/videos/323a1b4d.mp4" aria-label="Open FenHands video for Overlap" target="_blank" rel="noopener">Frames 0–100 ↗</a></div>
 <p class="sub">FenHands · Left in 101/101 frames · Right in 57/101</p></article><article class="clip">
 <div class="player single" tabindex="0" role="group" aria-label="Crowded crossing controls" id="clip-e7648ba4" data-playing="false" data-speed="1" data-first="0" data-outputs="33333331111333331113333333333333333333313331331133333333333333333333333333333333333333333333333333333" data-fps="20" data-ratio="1.0" data-poster="50" style="--ratio:1.0;--vid-ratio:1.0;--band:6.05469%">
 <div class="screen">
@@ -668,17 +729,14 @@ section:first-child{margin-top:46px}
 <button class="rate" title="Change playback speed" aria-label="Change playback speed">1×</button><button type="button" title="Enlarge video" aria-label="Enlarge video" class="expand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6M14 4h6v6M20 14v6h-6M10 20H4v-6"/></svg></button>
 </div>
 </div>
-<div class="caption"><h3>Crowded crossing</h3><a href="https://fenon-robotics.github.io/hand-pose-evals/assets/e7648ba4.mp4" aria-label="Published source for Crowded crossing" target="_blank" rel="noopener">Frames 0–100 ↗</a></div>
+<div class="caption"><h3>Crowded crossing</h3><a href="replay/videos/e7648ba4.mp4" aria-label="Open FenHands video for Crowded crossing" target="_blank" rel="noopener">Frames 0–100 ↗</a></div>
 <p class="sub">FenHands · Left in 101/101 frames · Right in 90/101</p></article></div>
-<figcaption>These clips show the underlying camera views from the <a href="ensemble.html#replays">earlier joint replays</a>. We ran the new model on the camera frames and added the overlay afterward.</figcaption>
+<figcaption>Eight EHLE clips. Follow the colored skeletons to see where the predicted fingers leave the visible hand.</figcaption>
 </section>
-<section id="shape">
-<h2>3D hand shape</h2>
-<figure><div class="label"><span>Aligned joint error · PA-MPJPE in mm</span><em>Lower is better</em></div>
-<div class="chart" style="--t:20.0%"><div class="row ours"><div class="name">EgoDex</div><div class="plot"><i style="width:58.2088%"></i><b style="left:58.2088%">5.8</b></div></div><div class="row ours"><div class="name">HOT3D</div><div class="plot"><i style="width:63.0445%"></i><b style="left:63.0445%">6.3</b></div></div><div class="row ours"><div class="name">GigaHands</div><div class="plot"><i style="width:69.3588%"></i><b style="left:69.3588%">6.9</b></div></div><div class="row ours"><div class="name">InterHand2.6M</div><div class="plot"><i style="width:76.6644%"></i><b style="left:76.6644%">7.7</b></div></div><div class="row axis"><div></div><div class="plot"><span style="left:0.0%">0</span><span style="left:20.0%">2</span><span style="left:40.0%">4</span><span style="left:60.0%">6</span><span style="left:80.0%">8</span><span style="left:100.0%">10</span></div></div></div>
-<figcaption>This measure removes position, rotation and scale before averaging joint distances on matched hands. It cannot tell us whether a hand was at the correct distance from the camera.</figcaption></figure>
+<section id="studio">
+<h2>Studio hand poses</h2>
 <div class="clips"><article class="clip">
-<div class="player single" tabindex="0" role="group" aria-label="Folder controls" id="clip-p047-folder" data-playing="false" data-speed="1" data-first="65" data-outputs="33333333333333333333" data-fps="30" data-ratio="1.7741935483870968" data-poster="75" style="--ratio:1.7741935483870968;--vid-ratio:1.7741935483870968;--band:6.25000%">
+<div class="player single" tabindex="0" role="group" aria-label="Folder controls" id="clip-p047-folder" data-playing="false" data-speed="1" data-first="65" data-outputs="33333333333333333333" data-fps="30" data-ratio="1.7777777777777777" data-poster="75" style="--ratio:1.7777777777777777;--vid-ratio:1.7777777777777777;--band:4.30556%">
 <div class="screen">
 <video data-src="replay/videos/p047-folder.mp4" poster="replay/videos/p047-folder.jpg" preload="none" playsinline muted loop aria-label="FenHands · Folder"></video>
 <div class="names"><span>FenHands</span></div>
@@ -691,9 +749,9 @@ section:first-child{margin-top:46px}
 <button class="rate" title="Change playback speed" aria-label="Change playback speed">1×</button><button type="button" title="Enlarge video" aria-label="Enlarge video" class="expand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6M14 4h6v6M20 14v6h-6M10 20H4v-6"/></svg></button>
 </div>
 </div>
-<div class="caption"><h3>Folder</h3><a href="https://fenon-robotics.github.io/hand-pose-evals/assets/p047-folder.mp4" aria-label="Published source for Folder" target="_blank" rel="noopener">Frames 65–84 ↗</a></div>
+<div class="caption"><h3>Folder</h3><a href="replay/videos/p047-folder.mp4" aria-label="Open FenHands video for Folder" target="_blank" rel="noopener">Frames 65–84 ↗</a></div>
 <p class="sub">FenHands · Left in 20/20 frames · Right in 20/20</p></article><article class="clip">
-<div class="player single" tabindex="0" role="group" aria-label="Baking controls" id="clip-p053-baking" data-playing="false" data-speed="1" data-first="44" data-outputs="33333333333333333333" data-fps="30" data-ratio="1.7741935483870968" data-poster="54" style="--ratio:1.7741935483870968;--vid-ratio:1.7741935483870968;--band:6.25000%">
+<div class="player single" tabindex="0" role="group" aria-label="Baking controls" id="clip-p053-baking" data-playing="false" data-speed="1" data-first="44" data-outputs="33333333333333333333" data-fps="30" data-ratio="1.7777777777777777" data-poster="54" style="--ratio:1.7777777777777777;--vid-ratio:1.7777777777777777;--band:4.30556%">
 <div class="screen">
 <video data-src="replay/videos/p053-baking.mp4" poster="replay/videos/p053-baking.jpg" preload="none" playsinline muted loop aria-label="FenHands · Baking"></video>
 <div class="names"><span>FenHands</span></div>
@@ -706,7 +764,7 @@ section:first-child{margin-top:46px}
 <button class="rate" title="Change playback speed" aria-label="Change playback speed">1×</button><button type="button" title="Enlarge video" aria-label="Enlarge video" class="expand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6M14 4h6v6M20 14v6h-6M10 20H4v-6"/></svg></button>
 </div>
 </div>
-<div class="caption"><h3>Baking</h3><a href="https://fenon-robotics.github.io/hand-pose-evals/assets/p053-baking.mp4" aria-label="Published source for Baking" target="_blank" rel="noopener">Frames 44–63 ↗</a></div>
+<div class="caption"><h3>Baking</h3><a href="replay/videos/p053-baking.mp4" aria-label="Open FenHands video for Baking" target="_blank" rel="noopener">Frames 44–63 ↗</a></div>
 <p class="sub">FenHands · Left in 20/20 frames · Right in 20/20</p></article></div>
 <figcaption>GigaHands · Two studio recordings of 20 frames each. The cameras face the participant. The overlay projects the predicted 3D joints back into each view.</figcaption>
 </section>
@@ -715,15 +773,11 @@ section:first-child{margin-top:46px}
 <figure><div class="label"><span>3D position error · Gen-HumanEgo in mm</span><em>Lower is better</em></div>
 <div class="chart" style="--t:33.333333333333336%"><div class="row ours"><div class="name">Kitchen</div><div class="plot"><i style="width:92.5843%"></i><b style="left:92.5843%">27.8</b></div></div><div class="row ours"><div class="name">Salon</div><div class="plot"><i style="width:61.6522%"></i><b style="left:61.6522%">18.5</b></div></div><div class="row axis"><div></div><div class="plot"><span style="left:0.0%">0</span><span style="left:33.333333333333336%">10</span><span style="left:66.66666666666667%">20</span><span style="left:100.0%">30</span></div></div></div>
 <figcaption>We measured joint positions in camera space on 240 frames per clip. These two examples do not represent the whole dataset. The videos show the 2D wearer output, which has a separate visibility decision.</figcaption></figure>
-<div class="toolbar">
-<div class="switcher" role="group" aria-label="Video comparison"><button data-mode="both" aria-pressed="true">Side by side</button><button data-mode="fen" aria-pressed="false">FenHands</button><button data-mode="vidi" aria-pressed="false">ViDiHand2</button></div>
-<div class="key"><span class="left"></span>Left hand<span class="right"></span>Right hand</div>
-</div>
 <div class="clips"><article class="clip">
-<div class="player paired float" tabindex="0" role="group" aria-label="Kitchen controls" id="clip-gen_1" data-playing="false" data-speed="1" data-first="2565" data-outputs="333333333333333333333313333232223333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333" data-fps="30" data-ratio="1.2" data-poster="2685" style="--ratio:2.4;--vid-ratio:2.4;--band:6.45833%">
+<div class="player single" tabindex="0" role="group" aria-label="Kitchen controls" id="clip-gen_1" data-playing="false" data-speed="1" data-first="2565" data-outputs="333333333333333333333313333232223333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333" data-fps="30" data-ratio="1.2" data-poster="2685" style="--ratio:1.2;--vid-ratio:1.2;--band:6.45833%">
 <div class="screen">
-<video data-src="replay/videos/gen_1.mp4" poster="replay/videos/gen_1.jpg" preload="none" playsinline muted loop aria-label="ViDiHand2 and FenHands · Kitchen"></video>
-<div class="names"><span>ViDiHand2</span><span>FenHands</span></div>
+<video data-src="replay/videos/gen_1.mp4" poster="replay/videos/gen_1.jpg" preload="none" playsinline muted loop aria-label="FenHands · Kitchen"></video>
+<div class="names"><span>FenHands</span></div>
 </div>
 <div class="error" hidden>Couldn’t load the video. Open this page in a browser that supports H.264 video.</div>
 <div class="seek"><input type="range" aria-label="Source frame for Kitchen" min="0" max="239" step="1" value="0"></div>
@@ -733,12 +787,12 @@ section:first-child{margin-top:46px}
 <button class="rate" title="Change playback speed" aria-label="Change playback speed">1×</button><button type="button" title="Enlarge video" aria-label="Enlarge video" class="expand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6M14 4h6v6M20 14v6h-6M10 20H4v-6"/></svg></button>
 </div>
 </div>
-<div class="caption"><h3>Kitchen</h3><a href="https://fenon-robotics.github.io/ViDiHand-fenon/videos/gen_1.mp4" aria-label="Published source for Kitchen" target="_blank" rel="noopener">Frames 2565–2804 ↗</a></div>
+<div class="caption"><h3>Kitchen</h3><a href="replay/videos/gen_1.mp4" aria-label="Open FenHands video for Kitchen" target="_blank" rel="noopener">Frames 2565–2804 ↗</a></div>
 <p class="sub">FenHands · Left in 236/240 frames · Right in 239/240</p></article><article class="clip">
-<div class="player paired float" tabindex="0" role="group" aria-label="Salon controls" id="clip-gen_2" data-playing="false" data-speed="1" data-first="3611" data-outputs="333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333" data-fps="30" data-ratio="1.2" data-poster="3731" style="--ratio:2.4;--vid-ratio:2.4;--band:6.45833%">
+<div class="player single" tabindex="0" role="group" aria-label="Salon controls" id="clip-gen_2" data-playing="false" data-speed="1" data-first="3611" data-outputs="333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333" data-fps="30" data-ratio="1.2" data-poster="3731" style="--ratio:1.2;--vid-ratio:1.2;--band:6.45833%">
 <div class="screen">
-<video data-src="replay/videos/gen_2.mp4" poster="replay/videos/gen_2.jpg" preload="none" playsinline muted loop aria-label="ViDiHand2 and FenHands · Salon"></video>
-<div class="names"><span>ViDiHand2</span><span>FenHands</span></div>
+<video data-src="replay/videos/gen_2.mp4" poster="replay/videos/gen_2.jpg" preload="none" playsinline muted loop aria-label="FenHands · Salon"></video>
+<div class="names"><span>FenHands</span></div>
 </div>
 <div class="error" hidden>Couldn’t load the video. Open this page in a browser that supports H.264 video.</div>
 <div class="seek"><input type="range" aria-label="Source frame for Salon" min="0" max="239" step="1" value="0"></div>
@@ -748,9 +802,9 @@ section:first-child{margin-top:46px}
 <button class="rate" title="Change playback speed" aria-label="Change playback speed">1×</button><button type="button" title="Enlarge video" aria-label="Enlarge video" class="expand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6M14 4h6v6M20 14v6h-6M10 20H4v-6"/></svg></button>
 </div>
 </div>
-<div class="caption"><h3>Salon</h3><a href="https://fenon-robotics.github.io/ViDiHand-fenon/videos/gen_2.mp4" aria-label="Published source for Salon" target="_blank" rel="noopener">Frames 3611–3850 ↗</a></div>
+<div class="caption"><h3>Salon</h3><a href="replay/videos/gen_2.mp4" aria-label="Open FenHands video for Salon" target="_blank" rel="noopener">Frames 3611–3850 ↗</a></div>
 <p class="sub">FenHands · Left in 240/240 frames · Right in 240/240</p></article></div>
-<figcaption>Kitchen and salon · Gen-HumanEgo. Both panels use the same camera frames at normal speed.</figcaption>
+<figcaption>Kitchen and salon · Gen-HumanEgo. Playback starts at normal speed.</figcaption>
 </section>
 <section id="speed">
 <h2>Speed</h2>
@@ -762,21 +816,21 @@ section:first-child{margin-top:46px}
 <h2>What this does not show</h2>
 <ul class="limits">
 <li>The 28 replays cover 3,436 frames. The charts also use broader evaluation samples where indicated. The selected videos alone cannot establish overall accuracy.</li>
-<li>We evaluated one selectively fine-tuned checkpoint. Its shared detector stays frozen. Low-rank updates to the pose backbone, persistent hand identity and joint refinement run together. The comparison video plays ViDiHand2 separately.</li>
+<li>We evaluated one selectively fine-tuned checkpoint. Its shared detector stays frozen. Low-rank updates to the pose backbone, persistent hand identity and joint refinement run together.</li>
 <li>EHLE measures 2D tracking. The 3D comparison uses 19 landmarks on matched hands. Eight HOT3D participants also appear in separate training recordings. EgoHands uses an assumed 54° horizontal field of view.</li>
 <li>We have no comparable local results for EgoStandard or Ego-Exo4D. HART-21 has no paired predictions in this study.</li>
 </ul>
 <details><summary>Source frames and checkpoint</summary>
-<p>Each link opens the corresponding published clip. Frame ranges are inclusive. Left and right count frames with a returned pose, including frames where both hands appeared.</p>
+<p>Each link opens the corresponding FenHands video. Frame ranges are inclusive. Left and right count frames with a returned pose, including frames where both hands appeared.</p>
 <code>c22747faa587f96003318f73ab0cd543de02b40c11df1dcc52bfab83f6d3dad9</code>
-<div class="wide"><table><thead><tr><th>Recording</th><th>Source frames</th><th>FPS</th><th>Left</th><th>Right</th><th>Neither</th></tr></thead><tbody><tr><td><a href="https://fenon-robotics.github.io/ViDiHand-fenon/videos/ehle_181720d1.mp4">Overlap 1 · 181720d1</a></td><td>0–100</td><td>20</td><td>66</td><td>41</td><td>11</td></tr><tr><td><a href="https://fenon-robotics.github.io/ViDiHand-fenon/videos/ehle_9689c787.mp4">Overlap 2 · 9689c787</a></td><td>0–100</td><td>20</td><td>100</td><td>101</td><td>0</td></tr><tr><td><a href="https://fenon-robotics.github.io/ViDiHand-fenon/videos/ehle_3f980849.mp4">Overlap 3 · 3f980849</a></td><td>0–100</td><td>20</td><td>101</td><td>101</td><td>0</td></tr><tr><td><a href="https://fenon-robotics.github.io/ViDiHand-fenon/videos/ehle_63eb502a.mp4">Overlap 4 · 63eb502a</a></td><td>0–100</td><td>20</td><td>35</td><td>101</td><td>0</td></tr><tr><td><a href="https://fenon-robotics.github.io/ViDiHand-fenon/videos/eh_win_1.mp4">Chess · Living room B–S · CHESS_LI</a></td><td>450–599</td><td>30</td><td>0</td><td>103</td><td>47</td></tr><tr><td><a href="https://fenon-robotics.github.io/ViDiHand-fenon/videos/eh_win_2.mp4">Puzzle · Courtyard B–S · PUZZLE_C</a></td><td>486–635</td><td>30</td><td>48</td><td>83</td><td>58</td></tr><tr><td><a href="https://fenon-robotics.github.io/ViDiHand-fenon/videos/eh_win_3.mp4">Chess · Living room H–T · CHESS_LI</a></td><td>967–1116</td><td>30</td><td>150</td><td>110</td><td>0</td></tr><tr><td><a href="https://fenon-robotics.github.io/ViDiHand-fenon/videos/eh_win_4.mp4">Chess · Office S–B · CHESS_OF</a></td><td>1333–1482</td><td>30</td><td>38</td><td>67</td><td>53</td></tr><tr><td><a href="https://fenon-robotics.github.io/ViDiHand-fenon/videos/eh_tie_1.mp4">Puzzle · Courtyard S–B · PUZZLE_C</a></td><td>2170–2319</td><td>30</td><td>38</td><td>109</td><td>28</td></tr><tr><td><a href="https://fenon-robotics.github.io/ViDiHand-fenon/videos/eh_tie_2.mp4">Jenga · Courtyard T–S · JENGA_CO</a></td><td>2489–2638</td><td>30</td><td>65</td><td>81</td><td>62</td></tr><tr><td><a href="https://fenon-robotics.github.io/ViDiHand-fenon/videos/eh_fail_1.mp4">Jenga · Living room H–B · JENGA_LI</a></td><td>1129–1278</td><td>30</td><td>97</td><td>150</td><td>0</td></tr><tr><td><a href="https://fenon-robotics.github.io/ViDiHand-fenon/videos/eh_fail_2.mp4">Jenga · Living room B–H · JENGA_LI</a></td><td>2550–2699</td><td>30</td><td>117</td><td>55</td><td>22</td></tr><tr><td><a href="https://fenon-robotics.github.io/ViDiHand-fenon/videos/gen_1.mp4">Kitchen · 709f7205</a></td><td>2565–2804</td><td>30</td><td>236</td><td>239</td><td>0</td></tr><tr><td><a href="https://fenon-robotics.github.io/ViDiHand-fenon/videos/gen_2.mp4">Salon · 53215ab7</a></td><td>3611–3850</td><td>30</td><td>240</td><td>240</td><td>0</td></tr><tr><td><a href="https://fenon-robotics.github.io/hand-pose-evals/assets/fb537d1d.mp4">Crossing with a bystander · fb537d1d</a></td><td>0–100</td><td>20</td><td>101</td><td>83</td><td>0</td></tr><tr><td><a href="https://fenon-robotics.github.io/hand-pose-evals/assets/a87559ab.mp4">Overlapping hands · a87559ab</a></td><td>0–100</td><td>20</td><td>96</td><td>97</td><td>0</td></tr><tr><td><a href="https://fenon-robotics.github.io/hand-pose-evals/assets/62318ab6.mp4">Crossing · 62318ab6</a></td><td>0–100</td><td>20</td><td>87</td><td>101</td><td>0</td></tr><tr><td><a href="https://fenon-robotics.github.io/hand-pose-evals/assets/d1e3e2eb.mp4">Crossing · d1e3e2eb</a></td><td>0–100</td><td>20</td><td>93</td><td>101</td><td>0</td></tr><tr><td><a href="https://fenon-robotics.github.io/hand-pose-evals/assets/32308a8d.mp4">Gloves · 32308a8d</a></td><td>0–150</td><td>30</td><td>72</td><td>95</td><td>21</td></tr><tr><td><a href="https://fenon-robotics.github.io/hand-pose-evals/assets/52c2f09b.mp4">Crossing and overlap · 52c2f09b</a></td><td>0–100</td><td>20</td><td>57</td><td>101</td><td>0</td></tr><tr><td><a href="https://fenon-robotics.github.io/hand-pose-evals/assets/e6185556.mp4">Hand and object · e6185556</a></td><td>0–150</td><td>30</td><td>91</td><td>151</td><td>0</td></tr><tr><td><a href="https://fenon-robotics.github.io/hand-pose-evals/assets/d1b43624.mp4">Object and overlap · d1b43624</a></td><td>0–100</td><td>20</td><td>89</td><td>81</td><td>0</td></tr><tr><td><a href="https://fenon-robotics.github.io/hand-pose-evals/assets/87c6eb70.mp4">Crossing · 87c6eb70</a></td><td>0–100</td><td>20</td><td>101</td><td>92</td><td>0</td></tr><tr><td><a href="https://fenon-robotics.github.io/hand-pose-evals/assets/d07cb52f.mp4">Bystander · d07cb52f</a></td><td>0–100</td><td>20</td><td>101</td><td>101</td><td>0</td></tr><tr><td><a href="https://fenon-robotics.github.io/hand-pose-evals/assets/323a1b4d.mp4">Overlap · 323a1b4d</a></td><td>0–100</td><td>20</td><td>101</td><td>57</td><td>0</td></tr><tr><td><a href="https://fenon-robotics.github.io/hand-pose-evals/assets/e7648ba4.mp4">Crowded crossing · e7648ba4</a></td><td>0–100</td><td>20</td><td>101</td><td>90</td><td>0</td></tr><tr><td><a href="https://fenon-robotics.github.io/hand-pose-evals/assets/p047-folder.mp4">Folder · p047-fol</a></td><td>65–84</td><td>30</td><td>20</td><td>20</td><td>0</td></tr><tr><td><a href="https://fenon-robotics.github.io/hand-pose-evals/assets/p053-baking.mp4">Baking · p053-bak</a></td><td>44–63</td><td>30</td><td>20</td><td>20</td><td>0</td></tr></tbody></table></div></details>
+<div class="wide"><table><thead><tr><th>Recording</th><th>Source frames</th><th>FPS</th><th>Left</th><th>Right</th><th>Neither</th></tr></thead><tbody><tr><td><a href="replay/videos/ehle_181720d1.mp4">Overlap 1 · 181720d1</a></td><td>0–100</td><td>20</td><td>66</td><td>41</td><td>11</td></tr><tr><td><a href="replay/videos/ehle_9689c787.mp4">Overlap 2 · 9689c787</a></td><td>0–100</td><td>20</td><td>100</td><td>101</td><td>0</td></tr><tr><td><a href="replay/videos/ehle_3f980849.mp4">Overlap 3 · 3f980849</a></td><td>0–100</td><td>20</td><td>101</td><td>101</td><td>0</td></tr><tr><td><a href="replay/videos/ehle_63eb502a.mp4">Overlap 4 · 63eb502a</a></td><td>0–100</td><td>20</td><td>35</td><td>101</td><td>0</td></tr><tr><td><a href="replay/videos/eh_win_1.mp4">Chess · Living room B–S · CHESS_LI</a></td><td>450–599</td><td>30</td><td>0</td><td>103</td><td>47</td></tr><tr><td><a href="replay/videos/eh_win_2.mp4">Puzzle · Courtyard B–S · PUZZLE_C</a></td><td>486–635</td><td>30</td><td>48</td><td>83</td><td>58</td></tr><tr><td><a href="replay/videos/eh_win_3.mp4">Chess · Living room H–T · CHESS_LI</a></td><td>967–1116</td><td>30</td><td>150</td><td>110</td><td>0</td></tr><tr><td><a href="replay/videos/eh_win_4.mp4">Chess · Office S–B · CHESS_OF</a></td><td>1333–1482</td><td>30</td><td>38</td><td>67</td><td>53</td></tr><tr><td><a href="replay/videos/eh_tie_1.mp4">Puzzle · Courtyard S–B · PUZZLE_C</a></td><td>2170–2319</td><td>30</td><td>38</td><td>109</td><td>28</td></tr><tr><td><a href="replay/videos/eh_tie_2.mp4">Jenga · Courtyard T–S · JENGA_CO</a></td><td>2489–2638</td><td>30</td><td>65</td><td>81</td><td>62</td></tr><tr><td><a href="replay/videos/eh_fail_1.mp4">Jenga · Living room H–B · JENGA_LI</a></td><td>1129–1278</td><td>30</td><td>97</td><td>150</td><td>0</td></tr><tr><td><a href="replay/videos/eh_fail_2.mp4">Jenga · Living room B–H · JENGA_LI</a></td><td>2550–2699</td><td>30</td><td>117</td><td>55</td><td>22</td></tr><tr><td><a href="replay/videos/gen_1.mp4">Kitchen · 709f7205</a></td><td>2565–2804</td><td>30</td><td>236</td><td>239</td><td>0</td></tr><tr><td><a href="replay/videos/gen_2.mp4">Salon · 53215ab7</a></td><td>3611–3850</td><td>30</td><td>240</td><td>240</td><td>0</td></tr><tr><td><a href="replay/videos/fb537d1d.mp4">Crossing with a bystander · fb537d1d</a></td><td>0–100</td><td>20</td><td>101</td><td>83</td><td>0</td></tr><tr><td><a href="replay/videos/a87559ab.mp4">Overlapping hands · a87559ab</a></td><td>0–100</td><td>20</td><td>96</td><td>97</td><td>0</td></tr><tr><td><a href="replay/videos/62318ab6.mp4">Crossing · 62318ab6</a></td><td>0–100</td><td>20</td><td>87</td><td>101</td><td>0</td></tr><tr><td><a href="replay/videos/d1e3e2eb.mp4">Crossing · d1e3e2eb</a></td><td>0–100</td><td>20</td><td>93</td><td>101</td><td>0</td></tr><tr><td><a href="replay/videos/32308a8d.mp4">Gloves · 32308a8d</a></td><td>0–150</td><td>30</td><td>72</td><td>95</td><td>21</td></tr><tr><td><a href="replay/videos/52c2f09b.mp4">Crossing and overlap · 52c2f09b</a></td><td>0–100</td><td>20</td><td>57</td><td>101</td><td>0</td></tr><tr><td><a href="replay/videos/e6185556.mp4">Hand and object · e6185556</a></td><td>0–150</td><td>30</td><td>91</td><td>151</td><td>0</td></tr><tr><td><a href="replay/videos/d1b43624.mp4">Object and overlap · d1b43624</a></td><td>0–100</td><td>20</td><td>89</td><td>81</td><td>0</td></tr><tr><td><a href="replay/videos/87c6eb70.mp4">Crossing · 87c6eb70</a></td><td>0–100</td><td>20</td><td>101</td><td>92</td><td>0</td></tr><tr><td><a href="replay/videos/d07cb52f.mp4">Bystander · d07cb52f</a></td><td>0–100</td><td>20</td><td>101</td><td>101</td><td>0</td></tr><tr><td><a href="replay/videos/323a1b4d.mp4">Overlap · 323a1b4d</a></td><td>0–100</td><td>20</td><td>101</td><td>57</td><td>0</td></tr><tr><td><a href="replay/videos/e7648ba4.mp4">Crowded crossing · e7648ba4</a></td><td>0–100</td><td>20</td><td>101</td><td>90</td><td>0</td></tr><tr><td><a href="replay/videos/p047-folder.mp4">Folder · p047-fol</a></td><td>65–84</td><td>30</td><td>20</td><td>20</td><td>0</td></tr><tr><td><a href="replay/videos/p053-baking.mp4">Baking · p053-bak</a></td><td>44–63</td><td>30</td><td>20</td><td>20</td><td>0</td></tr></tbody></table></div></details>
 <h2>Credits and code</h2>
 <div class="credits">
 <p>EHLE by <a href="https://github.com/Ropedia/EHLE">Ropedia</a> under <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>. <a href="https://doi.org/10.1109/ICCV.2015.226">EgoHands</a> by Bambach, Lee, Crandall and Yu. <a href="https://huggingface.co/datasets/genrobot2025/Gen-HumanEgo">Gen-HumanEgo</a> by GenRobot via <a href="https://huggingface.co/datasets/WANG-XIXI/EgoHandBench">EgoHandBench</a>. The edited Gen-HumanEgo clips and stills are shared under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Studio recordings from <a href="https://huggingface.co/datasets/freddie007/GigaHands">GigaHands</a> by Fu et al. under <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>.</p>
-<p>Fenon supplied the original <a href="https://github.com/NTUYWANG103/ViDiHand">ViDiHand2</a> comparison views. We added FenHands predictions, synchronized the views and obscured faces for display. The <a href="https://github.com/noahcao/FAH/blob/main/WEIGHTS_LICENSE">FAH weights</a> are for noncommercial research. This page is for research review.</p>
+<p>Fenon added the FenHands overlays and obscured faces for display. The <a href="https://github.com/noahcao/FAH/blob/main/WEIGHTS_LICENSE">FAH weights</a> are for noncommercial research. This page is for research review.</p>
 </div>
 
-<p><a href="https://github.com/Fenon-Robotics/hand-pose-evals">Repository</a> · <a href="replay/replays.csv">Clip manifest</a> · <a href="replay/frames.csv">Frame outputs</a> · <a href="replay/results/ehle.csv">EHLE results</a> · <a id="ensemble" href="ensemble.html">Earlier ensemble study</a></p>
+<p><a href="https://github.com/Fenon-Robotics/hand-pose-evals">Repository</a> · <a href="replay/replays.csv">Clip manifest</a> · <a href="replay/frames.csv">Frame outputs</a> · <a href="replay/results/ehle.csv">EHLE results</a></p>
 </section>
 <footer><span class="mono">Fenon &nbsp; / &nbsp; FenHands</span><a href="#top">Back to top ↑</a></footer>
 </main>
@@ -785,17 +839,6 @@ const all=(s,root=document)=>Array.from(root.querySelectorAll(s));
 const players=new Map();
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let expanded=null;
-
-function setView(section,view){
-  section.dataset.view=view;
-  all('[data-mode]',section).forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.mode===view)));
-  all('.player',section).forEach(p=>p.style.setProperty('--ratio',Number(p.dataset.ratio)*(view==='both'?2:1)));
-}
-all('.toolbar').forEach(t=>{
-  const section=t.closest('section');
-  for(const b of all('button',t)) b.addEventListener('click',()=>setView(section,b.dataset.mode));
-  setView(section,'both');
-});
 
 function zoom(p){
   if(expanded&&expanded!==p)zoom(expanded);

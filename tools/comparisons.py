@@ -11,7 +11,7 @@ from html import escape
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-DOCS = HERE.parent / "docs"
+DOCS = HERE.parent / "archive"
 HART = "Humyn HART-21"
 FEN = "FenHands"
 BASELINES = [

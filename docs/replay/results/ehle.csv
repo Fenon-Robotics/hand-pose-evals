@@ -1,8 +1,8 @@
-metric,label,unit,previous,fenhands,vidihand2_same_subset,ropedia_mono_full,ropedia_stereo_full,local_minus_mono,direction,local_clips,reference_clips
-wearer_ap50,Wearer AP50,fraction,0.689824986099236,0.672379768346988,0.7222053350065666,,,,higher,69,3600
-wearer_recall,Wearer recall,fraction,0.7233018867924528,0.7031132075471698,0.7772641509433962,0.904,0.925,-0.20088679245283025,higher,69,3600
-precision,Precision,fraction,0.8084449929478138,0.8396828466447496,0.7469187911531319,0.962,0.979,-0.1223171533552504,higher,69,3600
-fp_per_image_empty,False positives / empty frame,count,0.14901960784313725,0.08235294117647059,0.40784313725490196,0.02,0.01,0.06235294117647058,lower,69,3600
-unmatched_output_rate,Unmatched outputs,fraction,0.4001823154056518,0.2935278030993619,0.4990884229717411,0.083,0.052,0.21052780309936187,lower,69,3600
-side_error,Side error,fraction,0.01447763140733016,0.013819938279887256,0.015050370190557105,0.004,0.003,0.009819938279887256,lower,69,3600
-side_flips_per_100,Side flips / 100,count,1.217880085653105,1.1293210301611347,1.066997518610422,0.18,0.07,0.9493210301611348,lower,69,3600
+metric,label,unit,fenhands,direction,local_clips
+wearer_ap50,Wearer AP50,fraction,0.672379768346988,higher,69
+wearer_recall,Wearer recall,fraction,0.7031132075471698,higher,69
+precision,Precision,fraction,0.8396828466447496,higher,69
+fp_per_image_empty,False positives / empty frame,count,0.08235294117647059,lower,69
+unmatched_output_rate,Unmatched outputs,fraction,0.2935278030993619,lower,69
+side_error,Side error,fraction,0.013819938279887256,lower,69
+side_flips_per_100,Side flips / 100,count,1.1293210301611347,lower,69

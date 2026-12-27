@@ -1,6 +1,6 @@
 # Supplemental FenHands evaluation
 
-[Live comparison](https://fenon-robotics.github.io/hand-pose-evals/#shape) · [Slice results](docs/supplemental.csv) · [Individual windows](docs/slice-windows.csv) · [Published reference](https://humynlabs.ai/humyn-hart-21)
+[Live comparison](https://fenon-robotics.github.io/hand-pose-evals/#shape) · [Slice results](archive/supplemental.csv) · [Individual windows](archive/slice-windows.csv) · [Published reference](https://humynlabs.ai/humyn-hart-21)
 
 The four supplemental measurements use the frozen [FenHands inference policy](fenhands.py). We selected 133 windows before inference, with 4,133 distinct video frames across views. They are separate from the original 78-window run and the two additional EgoDex probes. Each row estimates performance on a local sample. Humyn's exact clip lists and paired predictions were unavailable.
 

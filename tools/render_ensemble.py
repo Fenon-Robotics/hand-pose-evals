@@ -254,7 +254,7 @@ def render(root, dest, name):
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("root", type=Path)
-    cli.add_argument("--docs", type=Path, default=Path("docs"))
+    cli.add_argument("--docs", type=Path, default=Path("archive"))
     cli.add_argument("--only", nargs="+", choices=IDS)
     a = cli.parse_args()
     dest = a.docs / "assets" / "ensemble"

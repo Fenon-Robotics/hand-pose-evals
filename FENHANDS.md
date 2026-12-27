@@ -1,6 +1,6 @@
 # FenHands tracking and calibration
 
-[Evaluation](https://fenon-robotics.github.io/hand-pose-evals/) · [Metric comparison](docs/fenhands.csv) · [Entry point](fenhands.sh) · [Tracking policy](fenhands.py)
+[Evaluation](https://fenon-robotics.github.io/hand-pose-evals/) · [Metric comparison](archive/fenhands.csv) · [Entry point](fenhands.sh) · [Tracking policy](fenhands.py)
 
 FenHands tracks 21 joints for each hand in a calibrated video. The offline policy selects its processing path from camera calibration. Comparison with [HART-21](https://humynlabs.ai/humyn-hart-21) uses different evaluation samples.
 

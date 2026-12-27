@@ -1,6 +1,6 @@
 # FenHands on the ViDiHand2 study clips
 
-[Watch the ensemble](https://fenon-robotics.github.io/hand-pose-evals/ensemble.html#ensemble) · [Clip manifest](docs/ensemble.csv) · [Original study](https://fenon-robotics.github.io/ViDiHand-fenon/)
+[Watch the ensemble](archive/ensemble.html#ensemble) · [Clip manifest](archive/ensemble.csv) · [Original study](https://fenon-robotics.github.io/ViDiHand-fenon/)
 
 The gallery covers all 14 MP4s on the [reference page at the time of the run](https://github.com/Fenon-Robotics/ViDiHand-fenon/tree/704fab05cfce61e197c2bda80b8d027cc96813ee/videos). Each model received clean camera frames. The published MP4s contain another system’s predictions, so we use them only to check alignment and supply the left comparison panel.
 
@@ -41,7 +41,7 @@ for id in 709f72051f954a398fa86cc0d0e3aada_camera3 53215ab72e6f43ecb332cb798a3df
   curl -fsSL "$gen/mp4/rgb_480p/$id.mp4" -o "$root/reference/$id.mp4"
   curl -fsSL "$gen/cameras_json/$id.json" -o "$root/reference/$id.json"
 done
-for clip in $(tail -n +2 docs/ensemble.csv | cut -d, -f1); do
+for clip in $(tail -n +2 archive/ensemble.csv | cut -d, -f1); do
   curl -fsSL "$page/videos/$clip.mp4" -o "$root/videos/$clip.mp4"
 done
 python tools/prepare_ensemble.py "$root" --ehle "$root/ehle" --gen --ego-zip /path/to/egohands_videos.zip

@@ -17,10 +17,25 @@ def read(file):
         return list(csv.DictReader(f))
 
 
-toolbar = """<div class="toolbar">
-<div class="switcher" role="group" aria-label="Video comparison"><button data-mode="both" aria-pressed="true">Side by side</button><button data-mode="fen" aria-pressed="false">FenHands</button><button data-mode="vidi" aria-pressed="false">ViDiHand2</button></div>
-<div class="key"><span class="left"></span>Left hand<span class="right"></span>Right hand</div>
-</div>"""
+if __package__:
+    from .compare import (
+        heatmap,
+        score_tables,
+        shape_slices,
+        system_table,
+        systems,
+        write,
+    )
+else:
+    from compare import (
+        heatmap,
+        score_tables,
+        shape_slices,
+        system_table,
+        systems,
+        write,
+    )
+
 icons = {
     "play": '<path class="playicon" fill="currentColor" d="M6 4L19 12 6 20Z"/><path class="pauseicon" stroke-width="4" d="M8 5V19M16 5V19"/>',
     "back": '<path d="M5 5v14M19 5L9 12l10 7Z"/>',
@@ -34,7 +49,6 @@ def btn(kind, title):
 
 
 def clip(r):
-    paired = r["paired"]
     name, title, a, b, first, last = (
         r["id"],
         E(r["title"]),
@@ -44,16 +58,14 @@ def clip(r):
         r["last"],
     )
     ratio = r["width"] / r["height"]
-    width = ratio * (1 + int(paired))
-    cl = "paired" if paired else "single"
-    if r["dataset"] == "Gen-HumanEgo":
-        cl += " float"
-    label = "ViDiHand2 and FenHands" if paired else "FenHands"
+    width = ratio
+    cl = "single"
+    label = "FenHands"
     return f'''<article class="clip">
 <div class="player {cl}" tabindex="0" role="group" aria-label="{title} controls" id="clip-{name}" data-playing="false" data-speed="{r["speed"]}" data-first="{first}" data-outputs="{r["presence"]}" data-fps="{r["fps"]}" data-ratio="{ratio}" data-poster="{r["poster_frame"]}" style="--ratio:{width};--vid-ratio:{width};--band:{3100 / r["height"]:.5f}%">
 <div class="screen">
 <video data-src="replay/videos/{name}.mp4" poster="replay/videos/{name}.jpg" preload="none" playsinline muted loop aria-label="{label} · {title}"></video>
-<div class="names">{"<span>ViDiHand2</span>" if paired else ""}<span>FenHands</span></div>
+<div class="names"><span>FenHands</span></div>
 </div>
 <div class="error" hidden>Couldn’t load the video. Open this page in a browser that supports H.264 video.</div>
 <div class="seek"><input type="range" aria-label="Source frame for {title}" min="0" max="{last - first}" step="1" value="0"></div>
@@ -63,7 +75,7 @@ def clip(r):
 <button class="rate" title="Change playback speed" aria-label="Change playback speed">{r["speed"]}×</button>{btn("expand", "Enlarge video")}
 </div>
 </div>
-<div class="caption"><h3>{title}</h3><a href="{r["reference"]}" aria-label="Published source for {title}" target="_blank" rel="noopener">Frames {first}–{last} ↗</a></div>
+<div class="caption"><h3>{title}</h3><a href="replay/videos/{name}.mp4" aria-label="Open FenHands video for {title}" target="_blank" rel="noopener">Frames {first}–{last} ↗</a></div>
 <p class="sub">FenHands · Left in {a}/{r["frames"]} frames · Right in {b}/{r["frames"]}</p></article>'''
 
 
@@ -104,21 +116,6 @@ def motion(data):
     return svg + "</svg></div>"
 
 
-def formatted(r, k):
-    v = float(r[k])
-    return f"{v:.2f} mm" if r["unit"] == "mm" else f"{100 * v:.2f}%"
-
-
-def duel(r):
-    ceiling = 1 if r["unit"] != "mm" else 10
-    pieces = []
-    for k, c in [("target", "them"), ("fenhands", "kept")]:
-        pieces.append(
-            f'<div class="pair"><i class="{c}" style="width:{float(r[k]) / ceiling * 72:.3f}%"></i><b>{formatted(r, k)}</b></div>'
-        )
-    return f"<div><h4>{r['dataset']} · {r['label']}</h4><p>{r['direction']} is better</p>{''.join(pieces)}</div>"
-
-
 def render():
     rows = read("replays.csv")
     frames = defaultdict(list)
@@ -130,7 +127,6 @@ def render():
         n = r["id"]
         for k in "frames first last source_width width height left right both none fps".split():
             r[k] = int(r[k])
-        r["paired"] = r["paired"] == "True"
         assert [int(f["source_frame"]) for f in frames[n]] == list(
             range(r["first"], r["last"] + 1)
         )
@@ -144,13 +140,15 @@ def render():
         )
         assert (R / "videos" / (n + ".jpg")).is_file()
     assert sum(r["frames"] for r in rows) == 3436
-    assert [r["id"] for r in rows[:14]] == [r["clip"] for r in read("../ensemble.csv")]
+    assert all(
+        int(r["source_width"]) == r["width"] and int(r["source_height"]) == r["height"]
+        for r in rows
+    )
     blocks = {
         "CSS": "\n".join(
             (T / f).read_text() for f in ["local.css", "base.css", "style.css"]
         ),
         "JS": (T / "player.js").read_text(),
-        "TOOLBAR": toolbar,
         "HASH": rows[0]["checkpoint_sha256"],
         "CREDITS": (T / "credits.html").read_text(),
     }
@@ -164,7 +162,7 @@ def render():
     ]:
         blocks[name] = "".join(map(clip, rows[i:j]))
     blocks["ROWS"] = "".join(
-        f'<tr><td><a href="{r["reference"]}">{E(r["title"])} · {E(r["source"][:8])}</a></td><td>{r["first"]}–{r["last"]}</td><td>{r["fps"]}</td><td>{r["left"]}</td><td>{r["right"]}</td><td>{r["none"]}</td></tr>'
+        f'<tr><td><a href="replay/videos/{r["id"]}.mp4">{E(r["title"])} · {E(r["source"][:8])}</a></td><td>{r["first"]}–{r["last"]}</td><td>{r["fps"]}</td><td>{r["left"]}</td><td>{r["right"]}</td><td>{r["none"]}</td></tr>'
         for r in rows
     )
     blocks["SPEED"] = motion(read("results/speed.csv"))
@@ -173,46 +171,31 @@ def render():
         len(measures) == 27
         and sum(m["clears_target"] == "True" for m in measures) == 20
     )
-    scores = {(r["dataset"], r["metric"]): r for r in measures}
-    blocks["SCORES"] = "".join(
-        f"<tr><td>{r['dataset']}</td><td>{r['label']} {'↑' if r['direction'] == 'higher' else '↓'}</td><td>{formatted(r, 'target')}</td><td>{formatted(r, 'fenhands')}</td><td>{r['local_windows']}</td></tr>"
-        for r in measures
+    slices = shape_slices()
+    tracking = systems()
+    tested = [r for r in slices if r["windows"]]
+    shape_lower = sum(r["FenHands_mm"] < float(r["HART-21_mm"]) for r in tested)
+    side_lower = sum(
+        float(a) < float(b)
+        for a, b in zip(
+            list(tracking[-1].values())[1:], list(tracking[-2].values())[1:]
+        )
     )
-    blocks["DUELS"] = "".join(
-        duel(scores[ds, k])
-        for ds, k in [
-            ("EHLE", "wearer_recall"),
-            ("EHLE", "wearer_ap50"),
-            ("EHLE", "kp_recall@0.1"),
-            ("HOT3D", "pa_mpjpe_mm"),
-            ("EgoDex", "pa_mpjpe_mm"),
-            ("GigaHands", "pa_mpjpe_mm"),
-        ]
-    )
-    shape = [
-        (r["dataset"], float(r["fenhands"]))
-        for r in measures
-        if r["metric"] == "pa_mpjpe_mm"
-    ]
-    blocks["SHAPE"] = bar_chart(sorted(shape, key=lambda z: z[1]), 10, "", 5)
-    eh = {r["metric"]: r for r in read("results/ehle.csv")}
-    chess = [r for r in read("results/chess.csv") if r["wearer_label"] == "1"]
-    assert len(chess) == 26 and [
-        r["source_frame"] for r in chess if not r["match"].startswith("wearer")
-    ] == ["1051", "1052"]
+    blocks["SCORES"] = score_tables(measures)
+    blocks["HEATMAP"] = heatmap(slices)
+    blocks["SYSTEMS"] = system_table(tracking)
     stats = [
         (
-            f"{100 * float(eh['precision']['fenhands']):.1f}%",
-            "precision for wearer hands on the 69 EHLE clips, compared with 74.7% for ViDiHand2",
+            f"{sum(r['clears_target'] == 'True' for r in measures)}/{len(measures)}",
+            "published HART-21 targets cleared by FenHands on local samples",
         ),
         (
-            f"{100 * float(eh['wearer_recall']['fenhands']):.1f}%",
-            "of labeled wearer hands found on the same clips, compared with 77.7% for ViDiHand2",
+            f"{shape_lower}/{len(tested)}",
+            "measured 3D slices with lower hand-shape error for FenHands",
         ),
-        ("24/26", "wearer hands matched across 20 labeled chess frames in three games"),
         (
-            f"{float(scores['GigaHands', 'pa_mpjpe_mm']['fenhands']):.2f}",
-            "mm of aligned hand-shape error on 15 local GigaHands windows",
+            f"{len(tracking[-1]) - 1 - side_lower}/5",
+            "tracking measures with lower error or fewer flips for HART-21",
         ),
     ]
     blocks["STATS"] = "".join(
@@ -236,29 +219,6 @@ def render():
             f'<div class="row stack ours"><div class="name">{r["title"]}<small>{total} hands</small></div><div class="track">{tr}</div><div class="big">{100 * counts[0] / total:.0f}%<small>Found</small></div></div>'
         )
     blocks["OVERLAP_CHART"] = "".join(bars)
-    figs = []
-    for key, title, note in [
-        (
-            "precision",
-            "Precision",
-            "Of the predicted hands, how many matched a wearer hand?",
-        ),
-        (
-            "wearer_recall",
-            "Recall",
-            "Of the labeled wearer hands, how many did the tracker find?",
-        ),
-    ]:
-        b = bar_chart(
-            [
-                ("ViDiHand2", 100 * float(eh[key]["vidihand2_same_subset"])),
-                ("FenHands", 100 * float(eh[key]["fenhands"])),
-            ]
-        ).replace("row ours", "row", 1)
-        figs.append(
-            f'<figure><div class="label">{title}<em>Higher is better</em></div>{b}<figcaption>{note}</figcaption></figure>'
-        )
-    blocks["TRACKING"] = "".join(figs)
     tasks = read("results/tasks.csv")
     assert [t["clip"] for t in tasks] == ["human_gen_1", "human_gen_2"]
     blocks["TASKS"] = bar_chart(
@@ -282,4 +242,7 @@ def render():
 
 
 if __name__ == "__main__":
-    (D / "index.html").write_text(render())
+    html = render()
+    write("shape-slices.csv", shape_slices())
+    write("systems.csv", systems())
+    (D / "index.html").write_text(html)
