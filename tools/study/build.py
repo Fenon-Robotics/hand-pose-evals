@@ -19,6 +19,7 @@ def read(file):
 
 if __package__:
     from .compare import (
+        handedness,
         heatmap,
         score_tables,
         shape_slices,
@@ -28,6 +29,7 @@ if __package__:
     )
 else:
     from compare import (
+        handedness,
         heatmap,
         score_tables,
         shape_slices,
@@ -61,7 +63,7 @@ def clip(r):
     width = ratio
     cl = "single"
     label = "FenHands"
-    return f'''<article class="clip">
+    return f"""<article class="clip">
 <div class="player {cl}" tabindex="0" role="group" aria-label="{title} controls" id="clip-{name}" data-playing="false" data-speed="{r["speed"]}" data-first="{first}" data-outputs="{r["presence"]}" data-fps="{r["fps"]}" data-ratio="{ratio}" data-poster="{r["poster_frame"]}" style="--ratio:{width};--vid-ratio:{width};--band:{3100 / r["height"]:.5f}%">
 <div class="screen">
 <video data-src="replay/videos/{name}.mp4" poster="replay/videos/{name}.jpg" preload="none" playsinline muted loop aria-label="{label} · {title}"></video>
@@ -76,7 +78,7 @@ def clip(r):
 </div>
 </div>
 <div class="caption"><h3>{title}</h3><a href="replay/videos/{name}.mp4" aria-label="Open FenHands video for {title}" target="_blank" rel="noopener">Frames {first}–{last} ↗</a></div>
-<p class="sub">FenHands · Left in {a}/{r["frames"]} frames · Right in {b}/{r["frames"]}</p></article>'''
+<p class="sub">FenHands · Left in {a}/{r["frames"]} frames · Right in {b}/{r["frames"]}</p></article>"""
 
 
 def bar_chart(data, ceiling=100, suffix="%", ticks=4):
@@ -122,10 +124,13 @@ def render():
     for f in read("frames.csv"):
         frames[f["clip"]].append(f)
     assert len(rows) == len(frames) == len({r["rgb_sha256"] for r in rows}) == 28
-    assert len({r["checkpoint_sha256"] for r in rows}) == 1
+    checkpoint = (T / "checkpoint.sha256").read_text().split()[0]
+    assert {r["checkpoint_sha256"] for r in rows} == {checkpoint}
     for r in rows:
         n = r["id"]
-        for k in "frames first last source_width width height left right both none fps".split():
+        for (
+            k
+        ) in "frames first last source_width width height left right both none fps".split():
             r[k] = int(r[k])
         assert [int(f["source_frame"]) for f in frames[n]] == list(
             range(r["first"], r["last"] + 1)
@@ -134,6 +139,14 @@ def render():
             str(int(f["left_output"]) + 2 * int(f["right_output"])) for f in frames[n]
         )
         assert len(r["presence"]) == r["frames"]
+        assert [int(f["video_frame"]) for f in frames[n]] == list(range(r["frames"]))
+        for field, digits in (
+            ("left", "13"),
+            ("right", "23"),
+            ("both", "3"),
+            ("none", "0"),
+        ):
+            assert r[field] == sum(c in digits for c in r["presence"]), (n, field)
         assert (
             hashlib.sha256((R / "videos" / (n + ".mp4")).read_bytes()).hexdigest()
             == r["video_sha256"]
@@ -167,10 +180,9 @@ def render():
     )
     blocks["SPEED"] = motion(read("results/speed.csv"))
     measures = read("results/scores.csv")
-    assert (
-        len(measures) == 27
-        and sum(m["clears_target"] == "True" for m in measures) == 20
-    )
+    assert len(measures) == 27 and {m["checkpoint_sha256"] for m in measures} == {
+        checkpoint
+    }
     slices = shape_slices()
     tracking = systems()
     tested = [r for r in slices if r["windows"]]
@@ -181,9 +193,17 @@ def render():
             list(tracking[-1].values())[1:], list(tracking[-2].values())[1:]
         )
     )
+    blocks["COUNT"] = str(sum(m["clears_target"] == "True" for m in measures))
+    blocks["CROSS_FLIPS"], blocks["OVERLAP_FLIPS"] = list(tracking[-1].values())[-2:]
+    lookup = {(r["dataset"], r["slice"]): r["FenHands_mm"] for r in tested}
+    blocks["ASSEMBLY_MM"] = format(lookup["EgoDex", "Assembly and repair"], ".2f")
+    blocks["STUDIO_MM"] = format(lookup["GigaHands", "Studio, random"], ".2f")
     blocks["SCORES"] = score_tables(measures)
     blocks["HEATMAP"] = heatmap(slices)
     blocks["SYSTEMS"] = system_table(tracking)
+    blocks["CORRECT"] = system_table(handedness(), "handedness")
+    conditions = {r["condition"]: r for r in read("results/conditions.csv")}
+    blocks["GLOVE_RECALL"] = format(float(conditions["gloves"]["wearer_recall"]), ".1%")
     stats = [
         (
             f"{sum(r['clears_target'] == 'True' for r in measures)}/{len(measures)}",
@@ -223,12 +243,17 @@ def render():
     assert [t["clip"] for t in tasks] == ["human_gen_1", "human_gen_2"]
     blocks["TASKS"] = bar_chart(
         [(r["title"], float(m["mpjpe_mm"])) for r, m in zip(rows[12:14], tasks)],
-        30,
+        40,
         "",
-        3,
+        4,
     )
     runtime = read("results/runtime.csv")
     assert [r["clip"] for r in runtime] == [r["id"] for r in rows]
+    assert {r["checkpoint_sha256"] for r in runtime} == {checkpoint}
+    for timing, video in zip(runtime, rows):
+        assert timing["dataset"] == video["dataset"]
+        assert int(timing["frames"]) == video["frames"]
+        assert float(timing["seconds"]) > 0
     rates = []
     for ds in dict.fromkeys(r["dataset"] for r in rows):
         g = [r for r in runtime if r["dataset"] == ds]
@@ -236,8 +261,16 @@ def render():
             (ds, sum(int(r["frames"]) for r in g) / sum(float(r["seconds"]) for r in g))
         )
     blocks["RUNTIME"] = bar_chart(rates, 12, "")
-    return re.sub(
+    html = re.sub(
         r"@@([A-Z_]+)@@", lambda m: blocks[m[1]], (T / "article.html").read_text()
+    )
+
+    # A new checkpoint replaces files at the same Pages paths. Keep older cached
+    # videos, posters and CSVs from appearing with a newer scorecard.
+    return re.sub(
+        r'"(replay/(?:videos/|results/)?[\w.-]+\.(?:jpg|mp4|csv))"',
+        rf'"\1?run={checkpoint[:12]}"',
+        html,
     )
 
 
@@ -245,4 +278,5 @@ if __name__ == "__main__":
     html = render()
     write("shape-slices.csv", shape_slices())
     write("systems.csv", systems())
+    write("handedness.csv", handedness())
     (D / "index.html").write_text(html)

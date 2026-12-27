@@ -88,6 +88,7 @@ def shape_slices():
             dict(
                 **h,
                 FenHands_mm=value if value is not None else "",
+                difference_mm=value - float(h["HART-21_mm"]) if value is not None else "",
                 windows=len(windows),
                 matched_hands=count,
                 reference_hands=sum(int(w["references"]) for w in windows),
@@ -124,7 +125,30 @@ def systems():
     return [dict(zip(names, r, strict=True)) for r in rows]
 
 
-def system_table(rows):
+def handedness():
+    # HART-21 reports the share of correct side assignments by EHLE condition.
+    published = [
+        ("no hands", "No hands", 100.0),
+        ("low quality", "Low quality", 99.9),
+        ("gloves", "Gloves", 99.9),
+        ("frame boundary", "Frame edge", 99.9),
+        ("hand object", "Object occlusion", 99.7),
+        ("bystander", "Bystanders", 99.6),
+        ("crossing", "Crossing", 98.8),
+        ("hand overlap", "Overlap", 98.4),
+    ]
+    local = {r["condition"]: r for r in read(RESULTS / "conditions.csv")}
+    hart = {"System": "Humyn HART-21"}
+    fen = {"System": "FenHands"}
+    for key, label, target in published:
+        r = local[key]
+        column = f"{label} ({r['clips']} local clips)"
+        hart[column] = f"{target:.1f}%"
+        fen[column] = f"{100 * (1 - float(r['side_error'])):.2f}%"
+    return [hart, fen]
+
+
+def system_table(rows, table_id="systems"):
     head = "".join(f'<th scope="col">{escape(k)}</th>' for k in rows[0])
     body = ""
     for r in rows:
@@ -134,7 +158,7 @@ def system_table(rows):
             + "".join(f"<td>{v}</td>" for v in vals)
             + "</tr>"
         )
-    return f'<div class="paper wide"><table id="systems"><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div>'
+    return f'<div class="paper wide"><table id="{table_id}"><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div>'
 
 
 def heatmap(rows):
@@ -152,8 +176,11 @@ def heatmap(rows):
         h = cell(r["HART-21_mm"], ci)
         n = int(r["windows"])
         if n:
+            gap = r["difference_mm"]
+            direction = "lower" if gap < 0 else "higher" if gap > 0 else "equal"
             f = cell(
                 r["FenHands_mm"],
+                f'<span class="difference">{abs(gap):.2f} mm {direction}</span>'
                 f"{n} window{'s' if n != 1 else ''} · {int(r['matched_hands']):,} matches",
             )
         else:
@@ -177,6 +204,7 @@ def score_tables(measures):
         )
         hart = "".join(f"<td>{num(r, 'target')}</td>" for r in data)
         fen = ""
+        cleared = 0
         for r in data:
             higher = r["direction"] == "higher"
             gap = (float(r["fenhands"]) - float(r["target"])) * (
@@ -184,9 +212,10 @@ def score_tables(measures):
             )
             good = gap > 0 if higher else gap < 0
             assert good == (r["clears_target"] == "True")
+            cleared += int(good)
             unit = "mm" if r["unit"] == "mm" else "pp"
             fen += f"<td>{num(r, 'fenhands')}<small>{gap:+.2f} {unit}</small></td>"
-        panels.append(f'''<div class="score-block"><div class="label"><span>{ds}</span><em>{data[0]["hart_clips"]} clips / {data[0]["local_windows"]} local windows</em></div>
+        panels.append(f'''<div class="score-block"><div class="label"><span>{ds} · {cleared}/{len(data)} targets cleared</span><em>{data[0]["hart_clips"]} HART-21 clips / {data[0]["local_windows"]} local windows</em></div>
 <div class="wide paper"><table class="scores" aria-label="{ds} benchmark"><thead><tr>{heads}</tr></thead><tbody>
 <tr><th scope="row">Humyn HART-21</th>{hart}</tr><tr><th scope="row">FenHands</th>{fen}</tr></tbody></table></div></div>''')
     return "".join(panels)

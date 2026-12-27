@@ -1,17 +1,50 @@
-# FenHands
+# FenHands vs Humyn HART-21
 
-[Read the FenHands research note](https://fenon-robotics.github.io/hand-pose-evals/) · [Single-model results](docs/replay/results/scores.csv) · [Video manifest](docs/replay/replays.csv) · [Frame outputs](docs/replay/frames.csv)
+[Open the evaluation](https://fenon-robotics.github.io/hand-pose-evals/) · [All 27 metrics](docs/replay/results/scores.csv) · [28 replays](docs/replay/replays.csv) · [Frame outputs](docs/replay/frames.csv) · [Single-model inference](fenhands_single/inference.py)
 
-The homepage compares a single FenHands checkpoint with published Humyn HART-21 results. It includes 28 FenHands-only replays and all 20 hand-shape slices. The 69-clip EHLE evaluation and the 27 published HART-21 targets use the samples and scoring described on the page. The videos alone do not measure model accuracy.
+**FenHands cleared 23/27 published HART-21 targets on local samples.** The two studies used different clips and scoring procedures. A paired comparison would require identical inputs and scoring. For a published range, the target is the strongest endpoint. We count strict improvements before rounding.
 
-Build the homepage from the checked-in results and media with Python 3.10 or later.
+| Dataset | Targets cleared | Local sample | Remaining gaps |
+| --- | ---: | ---: | --- |
+| HOT3D | 6/6 | 13 windows | — |
+| EgoDex | 6/6 | 20 windows | — |
+| InterHand2.6M | 6/6 | 120 windows | — |
+| GigaHands | 5/6 | 15 windows | PA-MPJPE of 6.98 mm against 6.30 mm |
+| EHLE | 0/3 | 69 clips | Wearer recall 72.33% vs 88%, AP50 68.98% vs 84%, keypoint recall 30.91% vs 55% |
+
+The [20 hand-shape slices](docs/replay/results/shape-slices.csv) and [five tracking measures](docs/replay/results/systems.csv) are separate comparisons. FenHands had lower aligned error on 10 of the 11 measured slices. HART-21 reported lower error or fewer flips on all five tracking measures. EgoStandard and Ego-Exo4D remain untested here. [Humyn’s published study](https://humynlabs.ai/humyn-hart-21) provides the reference values.
+
+## One checkpoint
+
+The [checkpoint digest](tools/study/checkpoint.sha256) identifies the model used for every score and all 3,436 replay frames. The trained checkpoint stays private. The public code checks its SHA-256 before loading it. No model selection occurs per video or metric.
+
+The [inference package](fenhands_single) uses one FAH-H backbone. A full-frame head identifies the wearer’s left and right hands. The model compares these locations with projected 3D proposals and uses neighboring frames to refine tracks and poses. It uses future frames, so the reported speed describes offline processing.
+
+For authorized users with the checkpoint and the configured GPU runtime, set the camera intrinsics in decoded pixels and use a short rectified clip at constant frame rate. The command below uses the host-specific [FAH runtime](fah_run.sh), which requires the [FAH setup](fah_setup.sh), CUDA and a separately licensed MANO right-hand template.
+
+```sh
+./fah_run.sh -m fenhands_single.inference input.mp4 output.npz \
+  --checkpoint "$FENHANDS_CHECKPOINT" --camera "$FX" "$FY" "$CX" "$CY"
+```
+
+Use `wearer_valid` to read `wearer_xy` in pixels and `valid` to read `xyz` in camera metres. The slots are left then right. Each contains 21 joints starting at the wrist. The GigaHands overlays project the 3D output through the recorded camera intrinsics. The other videos show the 2D wearer output.
+
+This release is for noncommercial research. It uses [FAH-H](https://github.com/noahcao/FAH), based on SAM 3D Body, and FAH’s detector based on Ultralytics YOLOv8. See the [upstream weights terms](fenhands_single/WEIGHTS_LICENSE). The upstream weights and datasets require separate access.
+
+## Build and check the evaluation page
+
+Python 3.10 or later can build the page from the checked-in measurements and videos without model weights or a GPU.
 
 ```sh
 python3 tools/study/build.py
+python3 -m unittest tools.test_study tools.test_comparisons tools.test_ensemble
 python3 -m http.server 8000 --directory docs
 ```
 
-The new checkpoint and upstream weights are outside this web release. The inference commands and benchmark reports below describe the earlier ensemble.
+<details>
+<summary>Historical ensemble experiments and reproduction notes</summary>
+
+The following archive uses different models, commands and samples. It is excluded from the 23/27 evaluation.
 
 ## Earlier ensemble
 
@@ -164,5 +197,7 @@ After observing a two-hand failure on InterHand2.6M, I ran an alternative that u
 ```bash
 CUDA_VISIBLE_DEVICES="" __EGL_VENDOR_LIBRARY_FILENAMES=/usr/share/glvnd/egl_vendor.d/50_mesa.json LIBGL_ALWAYS_SOFTWARE=1 python narrow.py data/external/InterHand2.6M runs/narrow
 ```
+
+</details>
 
 </details>

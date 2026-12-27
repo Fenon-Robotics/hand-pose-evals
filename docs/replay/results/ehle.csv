@@ -1,8 +1,8 @@
 metric,label,unit,fenhands,direction,local_clips
-wearer_ap50,Wearer AP50,fraction,0.672379768346988,higher,69
-wearer_recall,Wearer recall,fraction,0.7031132075471698,higher,69
-precision,Precision,fraction,0.8396828466447496,higher,69
-fp_per_image_empty,False positives / empty frame,count,0.08235294117647059,lower,69
-unmatched_output_rate,Unmatched outputs,fraction,0.2935278030993619,lower,69
-side_error,Side error,fraction,0.013819938279887256,lower,69
-side_flips_per_100,Side flips / 100,count,1.1293210301611347,lower,69
+wearer_ap50,Wearer AP50,fraction,0.689824986099236,higher,69
+wearer_recall,Wearer recall,fraction,0.7233018867924528,higher,69
+precision,Precision,fraction,0.8084449929478138,higher,69
+fp_per_image_empty,False positives / empty frame,count,0.14901960784313725,lower,69
+unmatched_output_rate,Unmatched outputs,fraction,0.4001823154056518,lower,69
+side_error,Side error,fraction,0.01447763140733016,lower,69
+side_flips_per_100,Side flips / 100,count,1.217880085653105,lower,69

@@ -11,37 +11,43 @@
 <div class="hero"><div class="wrap">
 <div class="mono">Research note · Hand pose estimation</div>
 <h1>Humyn HART-21 <span>vs</span> FenHands</h1>
-<p class="lead">FenHands recorded lower hand-shape error on most of the activities we could test. Humyn HART-21 reported fewer left–right errors and side flips when hands crossed or overlapped.</p>
+<p class="lead">FenHands cleared @@COUNT@@ of 27 published HART-21 targets on local samples. The four remaining gaps were wearer recall, detection AP50 and keypoint recall on EHLE, plus hand-shape error on GigaHands.</p>
 <p class="scope">We compared <a href="https://humynlabs.ai/humyn-hart-21">Humyn’s published results</a> with one FenHands checkpoint on different clips. These differences show how far FenHands is from each published target. A head-to-head test would require identical footage and scoring.</p>
 </div></div>
 <div class="wrap"><div class="stats">@@STATS@@</div>
-<nav aria-label="Study sections"><a href="#tracking">Left and right</a><a href="#shape">Hand shape</a><a href="#hart">All 27 metrics</a><a href="#overlap">Video replays</a><a href="#notes">Method</a></nav></div>
+<nav aria-label="Study sections"><a href="#shape">Hand shape</a><a href="#tracking">Left and right</a><a href="#hart">All 27 metrics</a><a href="#overlap">Video replays</a><a href="#notes">Method</a></nav></div>
 <main class="wrap">
-<section id="tracking">
-<h2>Keeping left and right straight</h2>
-<p>When hands cross, FenHands switches sides 1.59 times per 100 tracked transitions. Humyn reports 0.26. Overlapping hands produce the largest gap in flips, with 3.59 for FenHands and 0.32 for HART-21.</p>
-<figure>
-<div class="label"><span>EHLE · Hand identity</span><em>Lower is better</em></div>
-@@SYSTEMS@@
-<figcaption>Humyn reports the first four systems on its EHLE sample of 957 clips. Our FenHands sample has 69 clips, including 41 with bystanders, 3 with gloves, 12 with crossings and 12 with overlap. Categories can overlap. Side error counts incorrect left or right assignments among matched hands. <a href="replay/results/systems.csv">Download table</a></figcaption>
-</figure>
-</section>
 <section id="shape">
 <h2>Hand-shape error across all 20 slices</h2>
-<p>On EgoDex, FenHands recorded 6.34 mm for assembly and repair against HART-21’s 8.79 mm. GigaHands went the other way, with 6.94 mm for FenHands and 6.34 mm for HART-21.</p>
+<p>On EgoDex, FenHands recorded @@ASSEMBLY_MM@@ mm for assembly and repair against HART-21’s 8.79 mm. GigaHands went the other way, with @@STUDIO_MM@@ mm for FenHands and 6.34 mm for HART-21.</p>
 <figure>
 <div class="label"><span>PA-MPJPE · Millimeters</span><em>Lower is better</em></div>
 <div class="heatbox"><table id="heat"><thead><tr><th scope="col">3D slice</th><th scope="col">Humyn HART-21</th><th scope="col">FenHands</th></tr></thead><tbody>@@HEATMAP@@</tbody></table>
 <div class="scale"><span>4 mm</span><i></i><span>15 mm</span></div></div>
-<figcaption>Darker cells indicate larger errors. Brackets show Humyn’s reported 95% intervals. FenHands cells list the local video windows and matched hands. We did not have access to EgoStandard or Ego-Exo4D. <a href="replay/results/shape-slices.csv">Download all slices</a></figcaption>
+<figcaption>Darker cells indicate larger errors. Brackets show Humyn’s reported 95% intervals. Each FenHands cell shows the difference from HART-21, the number of local windows and the matched hands. We did not have access to EgoStandard or Ego-Exo4D. <a href="replay/results/shape-slices.csv">Download all slices</a></figcaption>
 </figure>
 <p>PA-MPJPE measures the average distance between corresponding joints after aligning position, rotation and scale. We weight each local window by matched hands. An aligned score cannot measure absolute depth.</p>
 <details><summary>How we grouped the footage</summary><p>We used the recorded activity for EgoDex. Cloth folding and piano each use a 41-frame supplemental window. The HOT3D hard set contains seven Aria windows, including one control. The separate Aria sample uses 12 windows with fitted hand references. The aggregate HOT3D benchmark below uses 13 native-label windows across Aria and Quest 3. The 10-minute InterHand2.6M sample is the first 20 of 120 windows in the hour sample, taken across multiple views at one frame per second. GigaHands combines 15 studio windows from our sample. <a href="replay/results/shape-windows.csv">Window measurements</a></p></details>
 </section>
+<section id="tracking">
+<h2>Keeping left and right straight</h2>
+<p>When hands cross, FenHands switches sides @@CROSS_FLIPS@@ times per 100 tracked transitions. Humyn reports 0.26. Overlapping hands produce the largest gap in flips, with @@OVERLAP_FLIPS@@ for FenHands and 0.32 for HART-21.</p>
+<figure>
+<div class="label"><span>EHLE · Hand identity</span><em>Lower is better</em></div>
+@@SYSTEMS@@
+<figcaption>Humyn evaluated HART-21 on 957 EHLE clips, about 120 per condition. The other published systems used the full condition sets. Our FenHands sample has 69 clips, including 41 with bystanders, 3 with gloves, 12 with crossings and 12 with overlap. Categories can overlap. Side error counts incorrect left or right assignments among matched hands. <a href="replay/results/systems.csv">Download table</a></figcaption>
+</figure>
+<figure>
+<div class="label"><span>EHLE · Correct left or right assignments</span><em>Higher is better</em></div>
+@@CORRECT@@
+<figcaption>These percentages cover matched hands. The two local clips with empty stretches also contain visible hands. The score for those clips covers nine matches and says nothing about false detections on empty frames. <a href="replay/results/handedness.csv">Download table</a></figcaption>
+</figure>
+<p>Gloves illustrate the difference between finding a hand and identifying its side. FenHands found @@GLOVE_RECALL@@ of labeled wearer hands in three glove clips. HART-21 reports 85.8% on its glove sample. <a href="replay/results/conditions.csv">Local results by condition</a></p>
+</section>
 <section id="hart">
 <h2>All 27 benchmark measures</h2>
-<p>For each reported range we use its strongest endpoint as the HART-21 target. These rounded dataset targets can differ from the exact slice values above. FenHands cleared 20 of the 27 targets below. The hand-shape slices and tracking table above are separate comparisons.</p>
-<div class="guide">↑ Higher is better &nbsp; · &nbsp; ↓ Lower is better<br>Signed gaps show FenHands minus HART-21, in millimeters or percentage points (pp).</div>
+<p>For each reported range we use its strongest endpoint as the HART-21 target. These rounded dataset targets can differ from the exact slice values above. The hand-shape slices and tracking table above are separate comparisons.</p>
+<div class="guide">↑ Higher is better &nbsp; · &nbsp; ↓ Lower is better<br>Signed gaps show FenHands minus HART-21, in millimeters or percentage points (pp).<span class="scroll-note">Scroll sideways to see every metric →</span></div>
 @@SCORES@@
 <figcaption>AP50 measures detection precision across recall levels with at least 50% box overlap. PCK is the fraction of keypoints within the distance threshold. MPJPE is the mean joint position error. For InterHand2.6M we use Humyn’s primary detector. Humyn also reports 94% recall with an alternative detector. Humyn flags reference issues for GigaHands position error. <a href="replay/results/scores.csv">Download ranges, results and local intervals</a></figcaption>
 </section>
@@ -73,10 +79,10 @@
 </section>
 <section id="table">
 <h2>How FenHands decides whose hand to follow</h2>
-<p>FenHands looks across the full frame for possible hands. It keeps separate memories for the wearer’s left and right hands and uses earlier and later frames to decide which detections belong to each. This can help when a hand leaves the picture. It can also suppress a hand that is still there.</p>
+<p>FenHands looks across the full frame for possible hands. It predicts separate locations for the wearer’s left and right hands. It compares those locations with projected 3D poses and checks nearby frames for support. A returned pose can still miss the labeled hand.</p>
 <h3 class="subhead">What happened at the chessboard</h3>
-<p>In the first game, only the opponent’s hands are labeled at frame 525. FenHands returns no pose. By frame 556 the wearer’s right hand is labeled again, and FenHands finds it. In the second game, the model misses the wearer’s right hand in two consecutive labeled frames.</p>
-<div class="jumps"><button data-jump="513">Frame 513</button><button data-jump="525">Frame 525</button><button data-jump="556">Frame 556</button><button data-clip="eh_win_3" data-jump="1051">Miss at 1051</button><button data-clip="eh_win_3" data-jump="1052">Miss at 1052</button></div>
+<p>In the first game, only the opponent’s hands are labeled at frame 525. FenHands returns no pose. By frame 556 the wearer’s right hand is labeled again, and FenHands finds it. In the second game, it returns no right hand at frame 1052. At frame 1062 it returns a left hand, but the prediction misses the labeled hand.</p>
+<div class="jumps"><button data-jump="513">Frame 513</button><button data-jump="525">Frame 525</button><button data-jump="556">Frame 556</button><button data-clip="eh_win_3" data-jump="1051">Frame 1051</button><button data-clip="eh_win_3" data-jump="1052">Miss at 1052</button><button data-clip="eh_win_3" data-jump="1062">Miss at 1062</button></div>
 <div class="clips">@@TABLE@@</div>
 <figcaption>EgoHands · 8 clips. Letters identify the recording pair. Numbers refer to the full recording. Frame 513 is unlabeled. Only 20 frames across the three chess clips have annotations. FenHands matched 24 of 26 labeled wearer hands.</figcaption>
 </section>
@@ -108,7 +114,7 @@
 <h2>What this does not show</h2>
 <ul class="limits">
 <li>The 28 replays cover 3,436 frames. The charts also use broader evaluation samples where indicated. The selected videos alone cannot establish overall accuracy.</li>
-<li>We evaluated one selectively fine-tuned checkpoint. Its shared detector stays frozen. Low-rank updates to the pose backbone, persistent hand identity and joint refinement run together.</li>
+<li>One FenHands checkpoint produced the scores and all 28 overlays. It uses a frozen FAH-H backbone, a full-frame wearer-hand detector and temporal pose refinement. It processes video offline and uses future frames.</li>
 <li>EHLE measures 2D tracking. The 3D comparison uses 19 landmarks on matched hands. Eight HOT3D participants also appear in separate training recordings. EgoHands uses an assumed 54° horizontal field of view.</li>
 <li>We have no comparable local results for EgoStandard or Ego-Exo4D. HART-21 has no paired predictions in this study.</li>
 </ul>

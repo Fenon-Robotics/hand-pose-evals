@@ -204,3 +204,8 @@ section:first-child{margin-top:48px}
 .paper thead th{font-size:10px}
 .paper thead th,.paper tbody td{min-width:86px}
 }
+.scroll-note{display:none}
+@media(max-width:650px){.scroll-note{display:block;margin-top:6px}}
+#heat .difference{display:inline-block;font-weight:500;margin-right:12px}
+#heat .difference::after{content:" ·"}
+@media(max-width:960px){#heat .difference{display:block;margin:2px 0}#heat .difference::after{content:none}}
