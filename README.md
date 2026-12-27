@@ -1,12 +1,27 @@
 # FenHands
 
-[FenHands vs HART-21](https://fenon-robotics.github.io/hand-pose-evals/) · [EHLE systems](docs/ehle-systems.csv) · [Hand shape by slice](docs/shape-slices.csv) · [All 56 targets](docs/fenhands.csv) · [Tracking and calibration](FENHANDS.md)
+[Read the FenHands research note](https://fenon-robotics.github.io/hand-pose-evals/) · [Single-model results](docs/replay/results/scores.csv) · [Video manifest](docs/replay/replays.csv) · [Frame outputs](docs/replay/frames.csv)
+
+The homepage compares one selectively fine-tuned FenHands checkpoint with the original ViDiHand2 video panels. It includes 14 paired clips and 14 additional camera replays. The 69-clip EHLE evaluation and the 27 published HART-21 targets use the samples and scoring described on the page. The videos alone do not measure model accuracy.
+
+Build the homepage from the checked-in results and media with Python 3.10 or later.
+
+```sh
+python3 tools/study/build.py
+python3 -m http.server 8000 --directory docs
+```
+
+The new checkpoint and upstream weights are outside this web release. The inference commands and benchmark reports below describe the earlier ensemble.
+
+## Earlier ensemble
+
+[Ensemble vs HART-21](https://fenon-robotics.github.io/hand-pose-evals/ensemble.html) · [EHLE systems](docs/ehle-systems.csv) · [Hand shape by slice](docs/shape-slices.csv) · [All 56 targets](docs/fenhands.csv) · [Tracking and calibration](FENHANDS.md)
 
 FenHands takes one calibrated RGB video and predicts 21 joints for each hand. It uses ViDiHand2, NVIDIA EgoHand-v1 and FAH-H together, then tracks left and right hands across the clip. A single inference command selects the processing path from camera calibration. The model uses future frames and processes the video offline.
 
 We evaluated FenHands on 78 windows and 5,603 frames across five datasets. Humyn’s published HART-21 results use different clips and scoring. We have no paired ranking or local measurements for EgoStandard and Ego-Exo4D.
 
-[Watch the FenHands ensemble](https://fenon-robotics.github.io/hand-pose-evals/#ensemble) on all 14 clips from the ViDiHand2 study, or [reproduce the overlays](ENSEMBLE.md).
+[Watch the FenHands ensemble](https://fenon-robotics.github.io/hand-pose-evals/ensemble.html#ensemble) on all 14 clips from the ViDiHand2 study, or [reproduce the overlays](ENSEMBLE.md).
 
 ## Compare the results
 
@@ -32,7 +47,7 @@ Use the [configured GPU environment](FENHANDS.md#run-on-this-host) with the requ
 
 Supply a short, rectified clip with constant calibration. The camera file contains the 3×3 intrinsic matrix `K` in decoded pixels, `size` in width–height order, increasing `frame_ids` and `fps`. Choose a new output filename. Check `valid` before using `xyz` in camera metres or `xy` in pixels. The first slot is the anatomical left hand, the second is the right. Joint zero is the wrist.
 
-## Preview the evaluation page
+## Preview the ensemble evaluation
 
 The article builds from the checked-in metrics, timings and predicted joint replays. Python 3.10 or later is sufficient for the static build.
 
@@ -41,7 +56,7 @@ python3 tools/build_evals.py
 python3 -m http.server 8000 --directory docs
 ```
 
-Open [the local preview](http://localhost:8000). GitHub Pages serves `docs` from the main branch. After [reproducing the measurements](FENHANDS.md#reproduce-the-measurements) in the GPU environment, pass the completed run directory to rebuild the measurements and replays. The two full-process timings are recorded separately in [tools/timings.json](tools/timings.json).
+Open [the ensemble preview](http://localhost:8000/ensemble.html). GitHub Pages serves `docs` from the main branch. After [reproducing the measurements](FENHANDS.md#reproduce-the-measurements) in the GPU environment, pass the completed run directory to rebuild the measurements and replays. The two full-process timings are recorded separately in [tools/timings.json](tools/timings.json).
 
 ```bash
 source activate.sh

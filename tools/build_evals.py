@@ -403,7 +403,7 @@ def make_site(s):
     for src in re.findall(r'(?:src|poster)="(assets/[^"]+)"', html):
         if not (DOCS / src).is_file():
             raise FileNotFoundError(src)
-    (DOCS / "index.html").write_text(html)
+    (DOCS / "ensemble.html").write_text(html)
 
 
 if __name__ == "__main__":

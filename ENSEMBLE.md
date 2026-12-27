@@ -1,6 +1,6 @@
 # FenHands on the ViDiHand2 study clips
 
-[Watch the ensemble](https://fenon-robotics.github.io/hand-pose-evals/#ensemble) · [Clip manifest](docs/ensemble.csv) · [Original study](https://fenon-robotics.github.io/ViDiHand-fenon/)
+[Watch the ensemble](https://fenon-robotics.github.io/hand-pose-evals/ensemble.html#ensemble) · [Clip manifest](docs/ensemble.csv) · [Original study](https://fenon-robotics.github.io/ViDiHand-fenon/)
 
 The gallery covers all 14 MP4s on the [reference page at the time of the run](https://github.com/Fenon-Robotics/ViDiHand-fenon/tree/704fab05cfce61e197c2bda80b8d027cc96813ee/videos). Each model received clean camera frames. The published MP4s contain another system’s predictions, so we use them only to check alignment and supply the left comparison panel.
 

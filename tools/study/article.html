@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Whose hand is it? · FenHands · Fenon</title>
+<meta name="description" content="Compare FenHands and ViDiHand2 on the same first-person video. See where the tracker loses hands, how motion changes recall and how local results compare with published HART-21 figures.">
+<style>@@CSS@@</style>
+</head>
+<body id="top">
+<header><div class="wrap"><a href="https://fenon.ai"><img class="logo" src="assets/fenon.svg" alt="Fenon"></a><a href="https://www.fenon.ai/blogs">Blogs</a></div></header>
+<div class="hero"><div class="wrap">
+<div class="mono">Research note · FenHands</div>
+<h1>Whose hand is it?</h1>
+<p class="lead">A player pulls back from the chessboard. Should the tracker still draw a hand? We compared FenHands with ViDiHand2 on the same footage. On 69 EHLE clips, FenHands made fewer false detections but missed more of the wearer’s hands.</p>
+</div></div>
+<div class="wrap"><div class="stats">@@STATS@@</div></div>
+<main class="wrap">
+<section id="overlap">
+<h2>When hands overlap</h2>
+<figure>
+<div class="label"><span>Wearer hands found · Four EHLE clips</span><em>FenHands</em></div>
+<div class="key overlap-key"><label><span class="kept"></span>Matched</label><label><span class="taken"></span>Missed with a prediction</label><label><span class="lost"></span>No prediction</label></div>
+<div class="chart">@@OVERLAP_CHART@@</div>
+<figcaption>Each labeled wearer hand counts once per reviewed frame. A match needs at least 50% box overlap by intersection over union. A miss with a prediction can mean the model found another hand or put the box in the wrong place.</figcaption>
+</figure>
+@@TOOLBAR@@
+<div class="clips">@@OVERLAP@@</div>
+<figcaption>The left panel shows ViDiHand2 from the <a href="https://fenon-robotics.github.io/ViDiHand-fenon/">original study</a>. The right panel shows FenHands on the same source frames. Green boxes in the left panel mark the wearer and red boxes mark other people. Playback starts at half speed. The counts under each video show when FenHands returned a pose, including incorrect poses.</figcaption>
+</section>
+<section id="motion">
+<h2>When hands move fast</h2>
+<figure>
+<div class="label"><span>Wearer hands found by speed · EHLE</span><em>Box diagonals per second</em></div>
+@@SPEED@@
+<figcaption>We measured how far each labeled hand box moved between consecutive reviewed frames, relative to its size. Both head motion and hand motion contribute. We counted the detection on the later frame.</figcaption>
+</figure>
+<div class="label"><span>Crossings and overlap · EHLE</span><em>FenHands</em></div>
+<div class="clips">@@CROSS@@</div>
+<figcaption>These four clips show FenHands alone. Blue marks the predicted left hand and orange marks the right. The same colors apply throughout.</figcaption>
+</section>
+<section id="table">
+<h2>How FenHands decides whose hand to follow</h2>
+<p>FenHands looks across the full frame for possible hands. It keeps separate memories for the wearer’s left and right hands and uses earlier and later frames to decide which detections belong to each. This can help when a hand leaves the picture. It can also suppress a hand that is still there.</p>
+<h3 class="subhead">What happened at the chessboard</h3>
+<p>In the first game, only the opponent’s hands are labeled at frame 525. FenHands returns no pose. By frame 556 the wearer’s right hand is labeled again, and FenHands finds it. In the second game, the model misses the wearer’s right hand in two consecutive labeled frames.</p>
+<div class="jumps"><button data-jump="513">Frame 513</button><button data-jump="525">Frame 525</button><button data-jump="556">Frame 556</button><button data-clip="eh_win_3" data-jump="1051">Miss at 1051</button><button data-clip="eh_win_3" data-jump="1052">Miss at 1052</button></div>
+@@TOOLBAR@@
+<div class="clips one">@@TABLE@@</div>
+<figcaption>EgoHands · 8 clips. Letters identify the recording pair. Numbers refer to the full recording. Frame 513 is unlabeled. Only 20 frames across the three chess clips have annotations. The comparison uses those frames and includes both misses. The original study selected these examples using its own results.</figcaption>
+</section>
+<section id="hart">
+<h2>How FenHands compares with HART-21</h2>
+<p>Humyn reports a range for some metrics. We use the strongest end of each range as a target. Our recordings and scoring differ, so a gap here does not establish which model would win on the same test.</p>
+<figure>
+<div class="label"><span>Tracking and hand shape</span><em>Different samples</em></div>
+<div class="key"><span class="them"></span>HART-21 published target<span class="kept"></span>FenHands local run</div>
+<div class="duel">@@DUELS@@</div>
+<figcaption>For EHLE, the local sample covers 69 clips and the HART-21 figures cover 957. <a href="https://humynlabs.ai/humyn-hart-21">Humyn’s report</a> provides the published values. We did not run HART-21.</figcaption>
+</figure>
+<details><summary>All 27 comparisons across five datasets</summary>
+<div class="wide"><table><thead><tr><th>Dataset</th><th>Measure</th><th>HART-21 target</th><th>FenHands</th><th>Local windows</th></tr></thead><tbody>@@SCORES@@</tbody></table></div>
+<p><a href="replay/results/scores.csv">Download the measurements and intervals</a>. This checkpoint cleared 20 local targets. The previous single-model checkpoint cleared 23 on the same footage.</p></details>
+</section>
+<section id="tracking">
+<h2>Higher precision, lower recall</h2>
+<div class="two">@@TRACKING@@</div>
+<p>Both systems used the same 69 left-camera clips and the EHLE scorer. The gap matters at a crowded table. Fewer false detections can make the overlay look cleaner even while the tracker misses real hands.</p>
+<div class="label"><span>Gloves, objects and bystanders · EHLE</span><em>FenHands</em></div>
+<div class="clips">@@TRACK@@</div>
+<figcaption>These clips show the underlying camera views from the <a href="ensemble.html#replays">earlier joint replays</a>. We ran the new model on the camera frames and added the overlay afterward.</figcaption>
+</section>
+<section id="shape">
+<h2>3D hand shape</h2>
+<figure><div class="label"><span>Aligned joint error · PA-MPJPE in mm</span><em>Lower is better</em></div>
+@@SHAPE@@
+<figcaption>This measure removes position, rotation and scale before averaging joint distances on matched hands. It cannot tell us whether a hand was at the correct distance from the camera.</figcaption></figure>
+<div class="clips">@@STUDIO@@</div>
+<figcaption>GigaHands · Two studio recordings of 20 frames each. The cameras face the participant. The overlay projects the predicted 3D joints back into each view.</figcaption>
+</section>
+<section id="tasks">
+<h2>Two hands at work</h2>
+<figure><div class="label"><span>3D position error · Gen-HumanEgo in mm</span><em>Lower is better</em></div>
+@@TASKS@@
+<figcaption>We measured joint positions in camera space on 240 frames per clip. These two examples do not represent the whole dataset. The videos show the 2D wearer output, which has a separate visibility decision.</figcaption></figure>
+@@TOOLBAR@@
+<div class="clips">@@MOTION@@</div>
+<figcaption>Kitchen and salon · Gen-HumanEgo. Both panels use the same camera frames at normal speed.</figcaption>
+</section>
+<section id="speed">
+<h2>Speed</h2>
+<figure><div class="label"><span>Frames per second · One Quadro RTX 6000</span><em>Higher is faster</em></div>
+@@RUNTIME@@
+<figcaption>Total frames divided by measured prediction time for each group of replays. This excludes loading weights, decoding video and rendering. Image sizes and the number of visible hands vary. FenHands uses future frames, so these figures describe offline processing.</figcaption></figure>
+</section>
+<section id="notes">
+<h2>What this does not show</h2>
+<ul class="limits">
+<li>The 28 replays cover 3,436 frames. The charts also use broader evaluation samples where indicated. The selected videos alone cannot establish overall accuracy.</li>
+<li>We evaluated one selectively fine-tuned checkpoint. Its shared detector stays frozen. Low-rank updates to the pose backbone, persistent hand identity and joint refinement run together. The comparison video plays ViDiHand2 separately.</li>
+<li>EHLE measures 2D tracking. The 3D comparison uses 19 landmarks on matched hands. Eight HOT3D participants also appear in separate training recordings. EgoHands uses an assumed 54° horizontal field of view.</li>
+<li>We have no comparable local results for EgoStandard or Ego-Exo4D. HART-21 has no paired predictions in this study.</li>
+</ul>
+<details><summary>Source frames and checkpoint</summary>
+<p>Each link opens the corresponding published clip. Frame ranges are inclusive. Left and right count frames with a returned pose, including frames where both hands appeared.</p>
+<code>@@HASH@@</code>
+<div class="wide"><table><thead><tr><th>Recording</th><th>Source frames</th><th>FPS</th><th>Left</th><th>Right</th><th>Neither</th></tr></thead><tbody>@@ROWS@@</tbody></table></div></details>
+<h2>Credits and code</h2>
+@@CREDITS@@
+<p><a href="https://github.com/Fenon-Robotics/hand-pose-evals">Repository</a> · <a href="replay/replays.csv">Clip manifest</a> · <a href="replay/frames.csv">Frame outputs</a> · <a href="replay/results/ehle.csv">EHLE results</a> · <a id="ensemble" href="ensemble.html">Earlier ensemble study</a></p>
+</section>
+<footer><span class="mono">Fenon &nbsp; / &nbsp; FenHands</span><a href="#top">Back to top ↑</a></footer>
+</main>
+<script>@@JS@@</script>
+</body></html>

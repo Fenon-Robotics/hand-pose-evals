@@ -30,7 +30,7 @@ class TestEnsemble(unittest.TestCase):
         with (DOCS / "ensemble.csv").open() as f:
             cls.rows = list(csv.DictReader(f))
         cls.gallery = Gallery()
-        cls.gallery.feed((DOCS / "index.html").read_text())
+        cls.gallery.feed((DOCS / "ensemble.html").read_text())
 
     def test_reference_coverage(self):
         expected = [
