@@ -1,0 +1,10 @@
+panel,group,eligible,misses,best_region_50,generic_50,dense_50,matched,weak_region,box_overlap,inactive_side,different_region,after_box_update,no_joint_coverage,localized_incorrect,correct,coverage,accuracy_covered,bystander_matches,wrong_side,unmatched
+Fresh,all,15686,1398,15400,15377,12318,14288,139,118,299,768,74,,,,,,,,
+Fresh,hidden,6858,667,6709,6693,5123,6191,70,73,140,343,41,,,,,,,,
+Fresh,candidate,17115,8326,,,,,,,,,,4788,3538,8789,0.7202453987730061,0.7129877504664558,3,32,1230
+Fresh,original,17115,9614,,,,,,,,,,5418,4196,7501,0.6834355828220859,0.641275540736941,38,31,1385
+Historical,all,10600,2599,9567,9368,7831,8001,590,415,549,866,179,,,,,,,,
+Historical,small,1427,421,1227,1201,844,1006,107,84,55,149,26,,,,,,,,
+Historical,hidden,2604,681,2333,2286,1866,1923,140,121,199,204,17,,,,,,,,
+Historical,candidate,71190,37432,,,,,,,,,,26019,11413,33758,0.6345132743362832,0.7473378937814085,1060,105,1519
+Historical,original,71190,49183,,,,,,,,,,27888,21295,22007,0.608259587020649,0.508221329268856,1504,111,2173

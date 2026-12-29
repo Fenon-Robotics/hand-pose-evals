@@ -1,0 +1,2 @@
+docs/analysis/traces/*.js -diff -text
+docs/weights/*.pt binary

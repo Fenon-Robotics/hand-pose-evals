@@ -1,0 +1,28 @@
+dataset,metric,label,unit,direction,local_windows,hart_target,original,candidate,change_favorable,original_above_target,candidate_above_target,candidate_margin,original_archive_delta,hart_min,hart_max,limit
+HOT3D,recall,Hand recall,fraction,higher,13,0.89,0.9925053533190579,0.9925053533190579,0.0,True,True,0.10250535331905786,0.0,0.84,0.89,"Native landmarks, 7 selected Aria and 6 Quest windows."
+HOT3D,mpjpe_mm,MPJPE,mm,lower,13,14.0,13.431310299616968,13.44360947655807,-0.012299176941102274,True,True,0.5563905234419302,0.0,14.0,21.0,"Native landmarks, 7 selected Aria and 6 Quest windows."
+HOT3D,pa_mpjpe_mm,PA-MPJPE,mm,lower,13,7.5,6.019687474840645,6.073623069136798,-0.0539355942961528,True,True,1.426376930863202,0.0,7.5,8.7,"Native landmarks, 7 selected Aria and 6 Quest windows."
+HOT3D,box_ap50,Box AP50,fraction,higher,13,0.94,0.9880933938191018,0.9880933938191018,0.0,True,True,0.048093393819101826,0.0,0.84,0.94,"Native landmarks, 7 selected Aria and 6 Quest windows."
+HOT3D,pck2d,2D PCK,fraction,higher,13,0.83,0.9256733911867463,0.9257860926405951,0.00011270145384878472,True,True,0.09578609264059512,0.0,0.74,0.83,"Native landmarks, 7 selected Aria and 6 Quest windows."
+HOT3D,pck20,PCK at 20 mm,fraction,higher,13,0.74,0.8020398963146624,0.8015890904992674,-0.00045080581539502784,True,True,0.06158909049926742,0.0,0.53,0.74,"Native landmarks, 7 selected Aria and 6 Quest windows."
+EgoDex,recall,Hand recall,fraction,higher,20,0.96,0.9994977398292315,0.9994977398292315,0.0,True,True,0.03949773982923155,0.0,0.88,0.96,Local windows and approximate scoring.
+EgoDex,mpjpe_mm,MPJPE,mm,lower,20,26.0,20.826427733343877,20.8180463050848,0.00838142825907795,True,True,5.181953694915201,0.0,26.0,32.0,Local windows and approximate scoring.
+EgoDex,pa_mpjpe_mm,PA-MPJPE,mm,lower,20,8.5,5.53869996804383,5.470177578650803,0.0685223893930269,True,True,3.0298224213491967,0.0,8.5,9.3,Local windows and approximate scoring.
+EgoDex,box_ap50,Box AP50,fraction,higher,20,0.74,0.8891591505010201,0.8891591505010201,0.0,True,True,0.14915915050102013,0.0,0.44,0.74,Local windows and approximate scoring.
+EgoDex,pck2d,2D PCK,fraction,higher,20,0.56,0.6362314626344868,0.6362843321261467,5.28694916598349e-05,True,True,0.0762843321261466,0.0,0.29,0.56,Local windows and approximate scoring.
+EgoDex,pck20,PCK at 20 mm,fraction,higher,20,0.38,0.5289328293108462,0.5292500462608052,0.0003172169499590094,True,True,0.14925004626080518,0.0,0.25,0.38,Local windows and approximate scoring.
+EHLE,wearer_recall,Wearer recall,fraction,higher,69,0.88,0.7233018867924528,0.754811320754717,0.031509433962264244,False,False,-0.12518867924528299,0.0,0.71,0.88,Selected left-view clips. Conditions overlap. 41 of the 69 local clips include bystanders.
+EHLE,wearer_ap50,Wearer AP50,fraction,higher,69,0.84,0.689824986099236,0.6858840822670711,-0.003940903832164944,False,False,-0.15411591773292888,0.0,0.62,0.84,Selected left-view clips. Conditions overlap. 41 of the 69 local clips include bystanders.
+EHLE,kp_recall@0.1,Keypoint recall at 0.1,fraction,higher,69,0.55,0.3091304958561596,0.4741958140188229,0.1650653181626633,False,False,-0.07580418598117716,0.0,0.19,0.55,Selected left-view clips. Conditions overlap. 41 of the 69 local clips include bystanders.
+InterHand2.6M,recall,Hand recall,fraction,higher,120,0.2,0.9654534238124615,0.9654534238124615,0.0,True,True,0.7654534238124615,0.0,0.2,0.2,Local one-hour aggregate at 1 fps across multiple views.
+InterHand2.6M,mpjpe_mm,MPJPE,mm,lower,120,46.0,30.638521799654775,30.634126807273375,0.004394992381399732,True,True,15.365873192726625,0.0,46.0,46.0,Local one-hour aggregate at 1 fps across multiple views.
+InterHand2.6M,pa_mpjpe_mm,PA-MPJPE,mm,lower,120,9.7,7.925371891154001,7.863881042836009,0.061490848317992786,True,True,1.8361189571639907,0.0,9.7,9.7,Local one-hour aggregate at 1 fps across multiple views.
+InterHand2.6M,box_ap50,Box AP50,fraction,higher,120,0.4,0.7474933689084519,0.7474933689084519,0.0,True,True,0.34749336890845184,0.0,0.4,0.4,Local one-hour aggregate at 1 fps across multiple views.
+InterHand2.6M,pck2d,2D PCK,fraction,higher,120,0.17,0.8305951491931556,0.8305951491931556,0.0,True,True,0.6605951491931555,0.0,0.17,0.17,Local one-hour aggregate at 1 fps across multiple views.
+InterHand2.6M,pck20,PCK at 20 mm,fraction,higher,120,0.06,0.369882139030488,0.3694600474041365,-0.000422091626351484,True,True,0.3094600474041365,0.0,0.06,0.06,Local one-hour aggregate at 1 fps across multiple views.
+GigaHands,recall,Hand recall,fraction,higher,15,0.79,0.8503344481605352,0.8503344481605352,0.0,True,True,0.060334448160535126,0.0,0.79,0.79,15 local studio windows. Reference alignment discrepancies.
+GigaHands,mpjpe_mm,MPJPE,mm,lower,15,127.0,59.465377900481656,59.38922000052028,0.07615789996137323,True,True,67.61077999947972,0.0,127.0,127.0,15 local studio windows. Reference alignment discrepancies.
+GigaHands,pa_mpjpe_mm,PA-MPJPE,mm,lower,15,6.3,6.979664324088354,6.970042518218629,0.009621805869724831,False,False,-0.6700425182186294,0.0,6.3,6.3,15 local studio windows. Reference alignment discrepancies.
+GigaHands,box_ap50,Box AP50,fraction,higher,15,0.65,0.6526071705873614,0.6526071705873614,0.0,True,True,0.0026071705873613737,0.0,0.65,0.65,15 local studio windows. Reference alignment discrepancies.
+GigaHands,pck2d,2D PCK,fraction,higher,15,0.43,0.48274951593029397,0.48288153494103153,0.00013201901073756073,True,True,0.05288153494103154,0.0,0.43,0.43,15 local studio windows. Reference alignment discrepancies.
+GigaHands,pck20,PCK at 20 mm,fraction,higher,15,0.003,0.1482573490582644,0.14843337440591445,0.00017602534765004396,True,True,0.14543337440591445,0.0,0.003,0.003,15 local studio windows. Reference alignment discrepancies.

@@ -15,3 +15,7 @@ __pycache__/
 *.pt
 *.pth
 *.safetensors
+
+# Two audited public research checkpoints only
+!/docs/weights/FenHands-original.pt
+!/docs/weights/FenHands-candidate.pt

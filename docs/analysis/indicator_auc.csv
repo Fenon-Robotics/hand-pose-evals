@@ -1,0 +1,2016 @@
+clip,panel,flag,feature,auc
+072f259f,Fresh,All flags,distance_to_cutoff,0.7424242424242424
+072f259f,Fresh,All flags,state_entropy,0.702020202020202
+072f259f,Fresh,All flags,unclaimed_regions,0.8191919191919191
+072f259f,Fresh,All flags,visible_outputs,0.5
+072f259f,Fresh,All flags,low_emitted_confidence,0.7424242424242424
+072f259f,Fresh,Miss,distance_to_cutoff,0.7424242424242424
+072f259f,Fresh,Miss,state_entropy,0.702020202020202
+072f259f,Fresh,Miss,unclaimed_regions,0.8191919191919191
+072f259f,Fresh,Miss,visible_outputs,0.5
+072f259f,Fresh,Miss,low_emitted_confidence,0.7424242424242424
+07fe1243,Fresh,All flags,distance_to_cutoff,0.8128019323671497
+07fe1243,Fresh,All flags,state_entropy,0.5809178743961353
+07fe1243,Fresh,All flags,unclaimed_regions,0.5815217391304348
+07fe1243,Fresh,All flags,visible_outputs,0.4420289855072464
+07fe1243,Fresh,All flags,low_emitted_confidence,0.5471014492753623
+0889b0c9,Fresh,All flags,distance_to_cutoff,0.8541666666666666
+0889b0c9,Fresh,All flags,state_entropy,0.8708333333333333
+0889b0c9,Fresh,All flags,unclaimed_regions,0.15
+0889b0c9,Fresh,All flags,visible_outputs,0.5
+0889b0c9,Fresh,All flags,low_emitted_confidence,0.8541666666666666
+0889b0c9,Fresh,Miss,distance_to_cutoff,0.8541666666666666
+0889b0c9,Fresh,Miss,state_entropy,0.8708333333333333
+0889b0c9,Fresh,Miss,unclaimed_regions,0.15
+0889b0c9,Fresh,Miss,visible_outputs,0.5
+0889b0c9,Fresh,Miss,low_emitted_confidence,0.8541666666666666
+0accf181,Fresh,All flags,distance_to_cutoff,0.9079401611047181
+0accf181,Fresh,All flags,state_entropy,0.8354430379746836
+0accf181,Fresh,All flags,unclaimed_regions,0.8285385500575374
+0accf181,Fresh,All flags,visible_outputs,0.5
+0accf181,Fresh,All flags,low_emitted_confidence,0.9079401611047181
+0accf181,Fresh,Miss,distance_to_cutoff,0.9251700680272109
+0accf181,Fresh,Miss,state_entropy,0.8367346938775511
+0accf181,Fresh,Miss,unclaimed_regions,0.8503401360544217
+0accf181,Fresh,Miss,visible_outputs,0.5
+0accf181,Fresh,Miss,low_emitted_confidence,0.9251700680272109
+0e2cb4ce,Fresh,All flags,distance_to_cutoff,0.512945914844649
+0e2cb4ce,Fresh,All flags,state_entropy,0.4016110471806674
+0e2cb4ce,Fresh,All flags,unclaimed_regions,0.27071346375143845
+0e2cb4ce,Fresh,All flags,visible_outputs,0.7407940161104718
+0e2cb4ce,Fresh,All flags,low_emitted_confidence,0.8866513233601842
+0e2cb4ce,Fresh,Miss,distance_to_cutoff,0.3304195804195804
+0e2cb4ce,Fresh,Miss,state_entropy,0.23863636363636365
+0e2cb4ce,Fresh,Miss,unclaimed_regions,0.10882867132867133
+0e2cb4ce,Fresh,Miss,visible_outputs,0.7993881118881119
+0e2cb4ce,Fresh,Miss,low_emitted_confidence,0.8024475524475524
+0e2cb4ce,Fresh,Joint error,distance_to_cutoff,0.2603092783505155
+0e2cb4ce,Fresh,Joint error,state_entropy,0.2912371134020619
+0e2cb4ce,Fresh,Joint error,unclaimed_regions,0.19845360824742267
+0e2cb4ce,Fresh,Joint error,visible_outputs,0.6378865979381443
+0e2cb4ce,Fresh,Joint error,low_emitted_confidence,0.6907216494845361
+0e82dec5,Fresh,All flags,distance_to_cutoff,0.638986013986014
+0e82dec5,Fresh,All flags,state_entropy,0.3723776223776224
+0e82dec5,Fresh,All flags,unclaimed_regions,0.6682692307692307
+0e82dec5,Fresh,All flags,visible_outputs,0.4230769230769231
+0e82dec5,Fresh,All flags,low_emitted_confidence,0.5961538461538461
+0e82dec5,Fresh,Miss,distance_to_cutoff,0.6760299625468165
+0e82dec5,Fresh,Miss,state_entropy,0.33801498127340823
+0e82dec5,Fresh,Miss,unclaimed_regions,0.6891385767790262
+0e82dec5,Fresh,Miss,visible_outputs,0.4166666666666667
+0e82dec5,Fresh,Miss,low_emitted_confidence,0.6301498127340824
+0faca613,Fresh,All flags,distance_to_cutoff,0.7887700534759359
+0faca613,Fresh,All flags,state_entropy,0.7811942959001783
+0faca613,Fresh,All flags,unclaimed_regions,0.7221479500891266
+0faca613,Fresh,All flags,visible_outputs,0.3602941176470588
+0faca613,Fresh,All flags,low_emitted_confidence,0.6920677361853832
+0faca613,Fresh,Miss,distance_to_cutoff,0.7887700534759359
+0faca613,Fresh,Miss,state_entropy,0.7811942959001783
+0faca613,Fresh,Miss,unclaimed_regions,0.7221479500891266
+0faca613,Fresh,Miss,visible_outputs,0.3602941176470588
+0faca613,Fresh,Miss,low_emitted_confidence,0.6920677361853832
+136e8973,Fresh,All flags,distance_to_cutoff,0.20068027210884354
+136e8973,Fresh,All flags,state_entropy,0.11564625850340136
+136e8973,Fresh,All flags,unclaimed_regions,0.7653061224489796
+136e8973,Fresh,All flags,visible_outputs,0.28061224489795916
+136e8973,Fresh,All flags,low_emitted_confidence,0.09183673469387756
+136e8973,Fresh,Miss,distance_to_cutoff,0.20068027210884354
+136e8973,Fresh,Miss,state_entropy,0.11564625850340136
+136e8973,Fresh,Miss,unclaimed_regions,0.7653061224489796
+136e8973,Fresh,Miss,visible_outputs,0.28061224489795916
+136e8973,Fresh,Miss,low_emitted_confidence,0.09183673469387756
+136e8973,Fresh,No joint coverage,distance_to_cutoff,0.20068027210884354
+136e8973,Fresh,No joint coverage,state_entropy,0.11564625850340136
+136e8973,Fresh,No joint coverage,unclaimed_regions,0.7653061224489796
+136e8973,Fresh,No joint coverage,visible_outputs,0.28061224489795916
+136e8973,Fresh,No joint coverage,low_emitted_confidence,0.09183673469387756
+17e4738f,Fresh,All flags,distance_to_cutoff,0.6904761904761905
+17e4738f,Fresh,All flags,state_entropy,0.5126050420168067
+17e4738f,Fresh,All flags,unclaimed_regions,0.47619047619047616
+17e4738f,Fresh,All flags,visible_outputs,0.8273809523809523
+17e4738f,Fresh,All flags,low_emitted_confidence,0.9159663865546218
+17e4738f,Fresh,Miss,distance_to_cutoff,0.30350877192982456
+17e4738f,Fresh,Miss,state_entropy,0.15964912280701754
+17e4738f,Fresh,Miss,unclaimed_regions,0.13859649122807016
+17e4738f,Fresh,Miss,visible_outputs,0.856140350877193
+17e4738f,Fresh,Miss,low_emitted_confidence,0.7280701754385965
+1f88d495,Fresh,All flags,distance_to_cutoff,0.3945578231292517
+1f88d495,Fresh,All flags,state_entropy,0.9693877551020408
+1f88d495,Fresh,All flags,unclaimed_regions,0.6190476190476191
+1f88d495,Fresh,All flags,visible_outputs,0.5
+1f88d495,Fresh,All flags,low_emitted_confidence,0.3945578231292517
+1f88d495,Fresh,Miss,distance_to_cutoff,0.3945578231292517
+1f88d495,Fresh,Miss,state_entropy,0.9693877551020408
+1f88d495,Fresh,Miss,unclaimed_regions,0.6190476190476191
+1f88d495,Fresh,Miss,visible_outputs,0.5
+1f88d495,Fresh,Miss,low_emitted_confidence,0.3945578231292517
+23b76f54,Fresh,All flags,distance_to_cutoff,0.9090157154673284
+23b76f54,Fresh,All flags,state_entropy,0.6819685690653433
+23b76f54,Fresh,All flags,unclaimed_regions,0.6747311827956989
+23b76f54,Fresh,All flags,visible_outputs,0.4230769230769231
+23b76f54,Fresh,All flags,low_emitted_confidence,0.8540115798180314
+23b76f54,Fresh,Miss,distance_to_cutoff,0.9090157154673284
+23b76f54,Fresh,Miss,state_entropy,0.6819685690653433
+23b76f54,Fresh,Miss,unclaimed_regions,0.6747311827956989
+23b76f54,Fresh,Miss,visible_outputs,0.4230769230769231
+23b76f54,Fresh,Miss,low_emitted_confidence,0.8540115798180314
+2968bd68,Fresh,All flags,distance_to_cutoff,0.7329910141206675
+2968bd68,Fresh,All flags,state_entropy,0.7843388960205392
+2968bd68,Fresh,All flags,unclaimed_regions,0.5898587933247753
+2968bd68,Fresh,All flags,visible_outputs,0.4858793324775353
+2968bd68,Fresh,All flags,low_emitted_confidence,0.7406931964056482
+2968bd68,Fresh,Miss,distance_to_cutoff,0.5900537634408602
+2968bd68,Fresh,Miss,state_entropy,0.7258064516129032
+2968bd68,Fresh,Miss,unclaimed_regions,0.5987903225806451
+2968bd68,Fresh,Miss,visible_outputs,0.5161290322580645
+2968bd68,Fresh,Miss,low_emitted_confidence,0.6115591397849462
+2968bd68,Fresh,No joint coverage,distance_to_cutoff,0.5701754385964912
+2968bd68,Fresh,No joint coverage,state_entropy,0.8
+2968bd68,Fresh,No joint coverage,unclaimed_regions,0.5482456140350878
+2968bd68,Fresh,No joint coverage,visible_outputs,0.5157894736842106
+2968bd68,Fresh,No joint coverage,low_emitted_confidence,0.5912280701754385
+2968bd68,Fresh,Joint error,distance_to_cutoff,0.7553191489361702
+2968bd68,Fresh,Joint error,state_entropy,0.8100303951367781
+2968bd68,Fresh,Joint error,unclaimed_regions,0.5258358662613982
+2968bd68,Fresh,Joint error,visible_outputs,0.439209726443769
+2968bd68,Fresh,Joint error,low_emitted_confidence,0.7386018237082067
+29803ec2,Fresh,All flags,distance_to_cutoff,0.7971758664955071
+29803ec2,Fresh,All flags,state_entropy,0.6643132220795892
+29803ec2,Fresh,All flags,unclaimed_regions,0.7422978177150192
+29803ec2,Fresh,All flags,visible_outputs,0.2785622593068036
+29803ec2,Fresh,All flags,low_emitted_confidence,0.392811296534018
+29803ec2,Fresh,Miss,distance_to_cutoff,0.763235294117647
+29803ec2,Fresh,Miss,state_entropy,0.6316176470588235
+29803ec2,Fresh,Miss,unclaimed_regions,0.7625
+29803ec2,Fresh,Miss,visible_outputs,0.21544117647058825
+29803ec2,Fresh,Miss,low_emitted_confidence,0.2867647058823529
+2f86c9f8,Fresh,All flags,distance_to_cutoff,0.7448979591836735
+2f86c9f8,Fresh,All flags,state_entropy,0.8537414965986394
+2f86c9f8,Fresh,All flags,unclaimed_regions,0.20918367346938777
+2f86c9f8,Fresh,All flags,visible_outputs,0.5
+2f86c9f8,Fresh,All flags,low_emitted_confidence,0.7448979591836735
+2f86c9f8,Fresh,Joint error,distance_to_cutoff,0.7448979591836735
+2f86c9f8,Fresh,Joint error,state_entropy,0.8537414965986394
+2f86c9f8,Fresh,Joint error,unclaimed_regions,0.20918367346938777
+2f86c9f8,Fresh,Joint error,visible_outputs,0.5
+2f86c9f8,Fresh,Joint error,low_emitted_confidence,0.7448979591836735
+35d672b0,Fresh,All flags,distance_to_cutoff,0.3713768115942029
+35d672b0,Fresh,All flags,state_entropy,0.5489130434782609
+35d672b0,Fresh,All flags,unclaimed_regions,0.46716485507246375
+35d672b0,Fresh,All flags,visible_outputs,0.5
+35d672b0,Fresh,All flags,low_emitted_confidence,0.3713768115942029
+35d672b0,Fresh,Miss,distance_to_cutoff,0.3713768115942029
+35d672b0,Fresh,Miss,state_entropy,0.5489130434782609
+35d672b0,Fresh,Miss,unclaimed_regions,0.46716485507246375
+35d672b0,Fresh,Miss,visible_outputs,0.5
+35d672b0,Fresh,Miss,low_emitted_confidence,0.3713768115942029
+3b12622b,Fresh,All flags,distance_to_cutoff,0.7657004830917874
+3b12622b,Fresh,All flags,state_entropy,0.783816425120773
+3b12622b,Fresh,All flags,unclaimed_regions,0.41183574879227053
+3b12622b,Fresh,All flags,visible_outputs,0.7572463768115942
+3b12622b,Fresh,All flags,low_emitted_confidence,0.9589371980676329
+42ca5c1d,Fresh,All flags,distance_to_cutoff,0.34344422700587085
+42ca5c1d,Fresh,All flags,state_entropy,0.8478473581213307
+42ca5c1d,Fresh,All flags,unclaimed_regions,0.9009295499021527
+42ca5c1d,Fresh,All flags,visible_outputs,0.09271037181996086
+42ca5c1d,Fresh,All flags,low_emitted_confidence,0.09809197651663405
+42ca5c1d,Fresh,Miss,distance_to_cutoff,0.39145299145299145
+42ca5c1d,Fresh,Miss,state_entropy,0.7974358974358975
+42ca5c1d,Fresh,Miss,unclaimed_regions,0.9038461538461539
+42ca5c1d,Fresh,Miss,visible_outputs,0.036965811965811966
+42ca5c1d,Fresh,Miss,low_emitted_confidence,0.04722222222222222
+42ca5c1d,Fresh,No joint coverage,distance_to_cutoff,0.7422680412371134
+42ca5c1d,Fresh,No joint coverage,state_entropy,0.4072164948453608
+42ca5c1d,Fresh,No joint coverage,unclaimed_regions,0.7319587628865979
+42ca5c1d,Fresh,No joint coverage,visible_outputs,0.29896907216494845
+42ca5c1d,Fresh,No joint coverage,low_emitted_confidence,0.29896907216494845
+51580d7a,Fresh,All flags,distance_to_cutoff,0.617056856187291
+51580d7a,Fresh,All flags,state_entropy,0.6750278706800446
+51580d7a,Fresh,All flags,unclaimed_regions,0.7003901895206243
+51580d7a,Fresh,All flags,visible_outputs,0.6039576365663322
+51580d7a,Fresh,All flags,low_emitted_confidence,0.7229654403567447
+51580d7a,Fresh,Miss,distance_to_cutoff,0.33762886597938147
+51580d7a,Fresh,Miss,state_entropy,0.7912371134020618
+51580d7a,Fresh,Miss,unclaimed_regions,0.44458762886597936
+51580d7a,Fresh,Miss,visible_outputs,0.36855670103092786
+51580d7a,Fresh,Miss,low_emitted_confidence,0.14432989690721648
+55aba718,Fresh,All flags,distance_to_cutoff,0.4251207729468599
+55aba718,Fresh,All flags,state_entropy,0.5507246376811594
+55aba718,Fresh,All flags,unclaimed_regions,0.803743961352657
+55aba718,Fresh,All flags,visible_outputs,0.33695652173913043
+55aba718,Fresh,All flags,low_emitted_confidence,0.30193236714975846
+55aba718,Fresh,Miss,distance_to_cutoff,0.35909980430528377
+55aba718,Fresh,Miss,state_entropy,0.711839530332681
+55aba718,Fresh,Miss,unclaimed_regions,0.8806262230919765
+55aba718,Fresh,Miss,visible_outputs,0.2945205479452055
+55aba718,Fresh,Miss,low_emitted_confidence,0.16585127201565558
+563851f5,Fresh,All flags,distance_to_cutoff,0.468075117370892
+563851f5,Fresh,All flags,state_entropy,0.6596244131455399
+563851f5,Fresh,All flags,unclaimed_regions,0.6683098591549296
+563851f5,Fresh,All flags,visible_outputs,0.5
+563851f5,Fresh,All flags,low_emitted_confidence,0.468075117370892
+563851f5,Fresh,Miss,distance_to_cutoff,0.468075117370892
+563851f5,Fresh,Miss,state_entropy,0.6596244131455399
+563851f5,Fresh,Miss,unclaimed_regions,0.6683098591549296
+563851f5,Fresh,Miss,visible_outputs,0.5
+563851f5,Fresh,Miss,low_emitted_confidence,0.468075117370892
+58bea15c,Fresh,All flags,distance_to_cutoff,0.5017559262510974
+58bea15c,Fresh,All flags,state_entropy,0.3854258121158911
+58bea15c,Fresh,All flags,unclaimed_regions,0.6176470588235294
+58bea15c,Fresh,All flags,visible_outputs,0.6152326602282704
+58bea15c,Fresh,All flags,low_emitted_confidence,0.4833187006145742
+58bea15c,Fresh,Miss,distance_to_cutoff,0.5371376811594203
+58bea15c,Fresh,Miss,state_entropy,0.353713768115942
+58bea15c,Fresh,Miss,unclaimed_regions,0.6503623188405797
+58bea15c,Fresh,Miss,visible_outputs,0.5917119565217391
+58bea15c,Fresh,Miss,low_emitted_confidence,0.48143115942028986
+58bea15c,Fresh,No joint coverage,distance_to_cutoff,0.4452887537993921
+58bea15c,Fresh,No joint coverage,state_entropy,0.2948328267477204
+58bea15c,Fresh,No joint coverage,unclaimed_regions,0.46656534954407297
+58bea15c,Fresh,No joint coverage,visible_outputs,0.3586626139817629
+58bea15c,Fresh,No joint coverage,low_emitted_confidence,0.24924012158054712
+60d620ea,Fresh,All flags,distance_to_cutoff,0.8966565349544073
+60d620ea,Fresh,All flags,state_entropy,0.5668693009118541
+60d620ea,Fresh,All flags,unclaimed_regions,0.7629179331306991
+60d620ea,Fresh,All flags,visible_outputs,0.6223404255319149
+60d620ea,Fresh,All flags,low_emitted_confidence,0.9680851063829787
+61eb4b92,Fresh,All flags,distance_to_cutoff,0.9684873949579832
+61eb4b92,Fresh,All flags,state_entropy,0.13165266106442577
+61eb4b92,Fresh,All flags,unclaimed_regions,0.7657563025210085
+61eb4b92,Fresh,All flags,visible_outputs,0.058823529411764705
+61eb4b92,Fresh,All flags,low_emitted_confidence,0.17296918767507002
+61eb4b92,Fresh,Miss,distance_to_cutoff,0.9684873949579832
+61eb4b92,Fresh,Miss,state_entropy,0.13165266106442577
+61eb4b92,Fresh,Miss,unclaimed_regions,0.7657563025210085
+61eb4b92,Fresh,Miss,visible_outputs,0.058823529411764705
+61eb4b92,Fresh,Miss,low_emitted_confidence,0.17296918767507002
+64e6256d,Fresh,All flags,distance_to_cutoff,0.701310861423221
+64e6256d,Fresh,All flags,state_entropy,0.598314606741573
+64e6256d,Fresh,All flags,unclaimed_regions,0.37546816479400746
+64e6256d,Fresh,All flags,visible_outputs,0.6329588014981273
+64e6256d,Fresh,All flags,low_emitted_confidence,0.8717228464419475
+668998dc,Fresh,All flags,distance_to_cutoff,0.638974358974359
+668998dc,Fresh,All flags,state_entropy,0.5379487179487179
+668998dc,Fresh,All flags,unclaimed_regions,0.4897435897435897
+668998dc,Fresh,All flags,visible_outputs,0.6410256410256411
+668998dc,Fresh,All flags,low_emitted_confidence,0.7041025641025641
+668998dc,Fresh,Miss,distance_to_cutoff,0.6789473684210526
+668998dc,Fresh,Miss,state_entropy,0.6578947368421053
+668998dc,Fresh,Miss,unclaimed_regions,0.6929824561403509
+668998dc,Fresh,Miss,visible_outputs,0.38596491228070173
+668998dc,Fresh,Miss,low_emitted_confidence,0.5017543859649123
+6acb2150,Fresh,All flags,distance_to_cutoff,0.9667832167832168
+6acb2150,Fresh,All flags,state_entropy,0.9912587412587412
+6acb2150,Fresh,All flags,unclaimed_regions,0.8636363636363636
+6acb2150,Fresh,All flags,visible_outputs,0.2692307692307692
+6acb2150,Fresh,All flags,low_emitted_confidence,0.8898601398601399
+6acb2150,Fresh,Miss,distance_to_cutoff,0.9667832167832168
+6acb2150,Fresh,Miss,state_entropy,0.9912587412587412
+6acb2150,Fresh,Miss,unclaimed_regions,0.8636363636363636
+6acb2150,Fresh,Miss,visible_outputs,0.2692307692307692
+6acb2150,Fresh,Miss,low_emitted_confidence,0.8898601398601399
+753bc114,Fresh,All flags,distance_to_cutoff,0.15206185567010308
+753bc114,Fresh,All flags,state_entropy,0.24742268041237114
+753bc114,Fresh,All flags,unclaimed_regions,0.9188144329896907
+753bc114,Fresh,All flags,visible_outputs,0.4381443298969072
+753bc114,Fresh,All flags,low_emitted_confidence,0.11597938144329897
+753bc114,Fresh,Miss,distance_to_cutoff,0.23541666666666666
+753bc114,Fresh,Miss,state_entropy,0.2
+753bc114,Fresh,Miss,unclaimed_regions,0.8927083333333333
+753bc114,Fresh,Miss,visible_outputs,0.4375
+753bc114,Fresh,Miss,low_emitted_confidence,0.1875
+753bc114,Fresh,No joint coverage,distance_to_cutoff,0.43125
+753bc114,Fresh,No joint coverage,state_entropy,0.9
+753bc114,Fresh,No joint coverage,unclaimed_regions,0.7354166666666667
+753bc114,Fresh,No joint coverage,visible_outputs,0.45729166666666665
+753bc114,Fresh,No joint coverage,low_emitted_confidence,0.42291666666666666
+753bc114,Fresh,Joint error,distance_to_cutoff,0.6684210526315789
+753bc114,Fresh,Joint error,state_entropy,0.8228070175438597
+753bc114,Fresh,Joint error,unclaimed_regions,0.44912280701754387
+753bc114,Fresh,Joint error,visible_outputs,0.4745614035087719
+753bc114,Fresh,Joint error,low_emitted_confidence,0.6614035087719298
+785da73b,Fresh,All flags,distance_to_cutoff,0.6547202797202797
+785da73b,Fresh,All flags,state_entropy,0.8505244755244755
+785da73b,Fresh,All flags,unclaimed_regions,0.6302447552447552
+785da73b,Fresh,All flags,visible_outputs,0.46153846153846156
+785da73b,Fresh,All flags,low_emitted_confidence,0.6276223776223776
+785da73b,Fresh,Miss,distance_to_cutoff,0.6676029962546817
+785da73b,Fresh,Miss,state_entropy,0.8342696629213483
+785da73b,Fresh,Miss,unclaimed_regions,0.6526217228464419
+785da73b,Fresh,Miss,visible_outputs,0.4583333333333333
+785da73b,Fresh,Miss,low_emitted_confidence,0.6385767790262172
+785da73b,Fresh,Joint error,distance_to_cutoff,0.5170068027210885
+785da73b,Fresh,Joint error,state_entropy,0.9421768707482994
+785da73b,Fresh,Joint error,unclaimed_regions,0.5204081632653061
+785da73b,Fresh,Joint error,visible_outputs,0.5051020408163265
+785da73b,Fresh,Joint error,low_emitted_confidence,0.5204081632653061
+79e10f65,Fresh,All flags,distance_to_cutoff,0.5766129032258065
+79e10f65,Fresh,All flags,state_entropy,0.5497311827956989
+79e10f65,Fresh,All flags,unclaimed_regions,0.40793010752688175
+79e10f65,Fresh,All flags,visible_outputs,0.6397849462365591
+79e10f65,Fresh,All flags,low_emitted_confidence,0.7701612903225806
+79e10f65,Fresh,Miss,distance_to_cutoff,0.7603092783505154
+79e10f65,Fresh,Miss,state_entropy,0.9587628865979382
+79e10f65,Fresh,Miss,unclaimed_regions,0.5347938144329897
+79e10f65,Fresh,Miss,visible_outputs,0.634020618556701
+79e10f65,Fresh,Miss,low_emitted_confidence,0.8685567010309279
+7aa283c4,Fresh,All flags,distance_to_cutoff,0.3416666666666667
+7aa283c4,Fresh,All flags,state_entropy,0.4708333333333333
+7aa283c4,Fresh,All flags,unclaimed_regions,0.5625
+7aa283c4,Fresh,All flags,visible_outputs,0.8114583333333333
+7aa283c4,Fresh,All flags,low_emitted_confidence,0.71875
+7db503ba,Fresh,All flags,distance_to_cutoff,0.8430680359435173
+7db503ba,Fresh,All flags,state_entropy,0.6546854942233633
+7db503ba,Fresh,All flags,unclaimed_regions,0.14184852374839538
+7db503ba,Fresh,All flags,visible_outputs,0.9939024390243902
+7db503ba,Fresh,All flags,low_emitted_confidence,0.9993581514762516
+85e9d827,Fresh,All flags,distance_to_cutoff,0.6551470588235294
+85e9d827,Fresh,All flags,state_entropy,0.700735294117647
+85e9d827,Fresh,All flags,unclaimed_regions,0.16286764705882353
+85e9d827,Fresh,All flags,visible_outputs,0.7941176470588235
+85e9d827,Fresh,All flags,low_emitted_confidence,0.85
+85e9d827,Fresh,Miss,distance_to_cutoff,0.07142857142857142
+85e9d827,Fresh,Miss,state_entropy,0.2789115646258503
+85e9d827,Fresh,Miss,unclaimed_regions,0.3401360544217687
+85e9d827,Fresh,Miss,visible_outputs,0.7551020408163265
+85e9d827,Fresh,Miss,low_emitted_confidence,0.2755102040816326
+86602bfb,Fresh,All flags,distance_to_cutoff,0.9690721649484536
+86602bfb,Fresh,All flags,state_entropy,0.5051546391752577
+86602bfb,Fresh,All flags,unclaimed_regions,0.5889175257731959
+86602bfb,Fresh,All flags,visible_outputs,0.375
+86602bfb,Fresh,All flags,low_emitted_confidence,0.9587628865979382
+86602bfb,Fresh,Miss,distance_to_cutoff,0.9690721649484536
+86602bfb,Fresh,Miss,state_entropy,0.5051546391752577
+86602bfb,Fresh,Miss,unclaimed_regions,0.5889175257731959
+86602bfb,Fresh,Miss,visible_outputs,0.375
+86602bfb,Fresh,Miss,low_emitted_confidence,0.9587628865979382
+8b9117e3,Fresh,All flags,distance_to_cutoff,0.753731343283582
+8b9117e3,Fresh,All flags,state_entropy,0.6492537313432836
+8b9117e3,Fresh,All flags,unclaimed_regions,0.5838454784899034
+8b9117e3,Fresh,All flags,visible_outputs,0.42515364354697105
+8b9117e3,Fresh,All flags,low_emitted_confidence,0.6571553994732221
+8b9117e3,Fresh,Miss,distance_to_cutoff,0.6994736842105264
+8b9117e3,Fresh,Miss,state_entropy,0.5936842105263158
+8b9117e3,Fresh,Miss,unclaimed_regions,0.6434210526315789
+8b9117e3,Fresh,Miss,visible_outputs,0.35578947368421054
+8b9117e3,Fresh,Miss,low_emitted_confidence,0.5589473684210526
+8b9117e3,Fresh,No joint coverage,distance_to_cutoff,0.7386018237082067
+8b9117e3,Fresh,No joint coverage,state_entropy,0.33586626139817627
+8b9117e3,Fresh,No joint coverage,unclaimed_regions,0.9171732522796353
+8b9117e3,Fresh,No joint coverage,visible_outputs,0.09042553191489362
+8b9117e3,Fresh,No joint coverage,low_emitted_confidence,0.4696048632218845
+8b9117e3,Fresh,Joint error,distance_to_cutoff,0.7536945812807881
+8b9117e3,Fresh,Joint error,state_entropy,0.47783251231527096
+8b9117e3,Fresh,Joint error,unclaimed_regions,0.6026272577996716
+8b9117e3,Fresh,Joint error,visible_outputs,0.38587848932676516
+8b9117e3,Fresh,Joint error,low_emitted_confidence,0.638752052545156
+8c762ffb,Fresh,All flags,distance_to_cutoff,0.40591397849462363
+8c762ffb,Fresh,All flags,state_entropy,0.6115591397849462
+8c762ffb,Fresh,All flags,unclaimed_regions,0.5067204301075269
+8c762ffb,Fresh,All flags,visible_outputs,0.510752688172043
+8c762ffb,Fresh,All flags,low_emitted_confidence,0.4327956989247312
+8d3b507e,Fresh,All flags,distance_to_cutoff,0.3163163163163163
+8d3b507e,Fresh,All flags,state_entropy,0.43343343343343343
+8d3b507e,Fresh,All flags,unclaimed_regions,0.37787787787787785
+8d3b507e,Fresh,All flags,visible_outputs,0.6436436436436437
+8d3b507e,Fresh,All flags,low_emitted_confidence,0.4169169169169169
+8d3b507e,Fresh,Miss,distance_to_cutoff,0.27705627705627706
+8d3b507e,Fresh,Miss,state_entropy,0.4237012987012987
+8d3b507e,Fresh,Miss,unclaimed_regions,0.38582251082251084
+8d3b507e,Fresh,Miss,visible_outputs,0.6350108225108225
+8d3b507e,Fresh,Miss,low_emitted_confidence,0.36796536796536794
+8d3b507e,Fresh,No joint coverage,distance_to_cutoff,0.7721088435374149
+8d3b507e,Fresh,No joint coverage,state_entropy,0.17346938775510204
+8d3b507e,Fresh,No joint coverage,unclaimed_regions,0.6173469387755102
+8d3b507e,Fresh,No joint coverage,visible_outputs,0.4557823129251701
+8d3b507e,Fresh,No joint coverage,low_emitted_confidence,0.5612244897959183
+8d3b507e,Fresh,Joint error,distance_to_cutoff,0.4895833333333333
+8d3b507e,Fresh,Joint error,state_entropy,0.15
+8d3b507e,Fresh,Joint error,unclaimed_regions,0.703125
+8d3b507e,Fresh,Joint error,visible_outputs,0.6302083333333334
+8d3b507e,Fresh,Joint error,low_emitted_confidence,0.65625
+91889ac4,Fresh,All flags,distance_to_cutoff,0.7655367231638418
+91889ac4,Fresh,All flags,state_entropy,0.4689265536723164
+91889ac4,Fresh,All flags,unclaimed_regions,0.4826472962066182
+91889ac4,Fresh,All flags,visible_outputs,0.4642857142857143
+91889ac4,Fresh,All flags,low_emitted_confidence,0.7029862792574657
+91889ac4,Fresh,Miss,distance_to_cutoff,0.7125668449197861
+91889ac4,Fresh,Miss,state_entropy,0.40418894830659535
+91889ac4,Fresh,Miss,unclaimed_regions,0.47549019607843135
+91889ac4,Fresh,Miss,visible_outputs,0.45454545454545453
+91889ac4,Fresh,Miss,low_emitted_confidence,0.6323529411764706
+91889ac4,Fresh,No joint coverage,distance_to_cutoff,0.9384057971014492
+91889ac4,Fresh,No joint coverage,state_entropy,0.30917874396135264
+91889ac4,Fresh,No joint coverage,unclaimed_regions,0.7964975845410628
+91889ac4,Fresh,No joint coverage,visible_outputs,0.3333333333333333
+91889ac4,Fresh,No joint coverage,low_emitted_confidence,0.643719806763285
+91889ac4,Fresh,Joint error,distance_to_cutoff,0.7820987654320988
+91889ac4,Fresh,Joint error,state_entropy,0.6049382716049383
+91889ac4,Fresh,Joint error,unclaimed_regions,0.4382716049382716
+91889ac4,Fresh,Joint error,visible_outputs,0.5185185185185185
+91889ac4,Fresh,Joint error,low_emitted_confidence,0.8166666666666667
+91adc6af,Fresh,All flags,distance_to_cutoff,0.16752577319587628
+91adc6af,Fresh,All flags,state_entropy,0.9175257731958762
+91adc6af,Fresh,All flags,unclaimed_regions,0.27319587628865977
+91adc6af,Fresh,All flags,visible_outputs,0.5
+91adc6af,Fresh,All flags,low_emitted_confidence,0.16752577319587628
+91adc6af,Fresh,Miss,distance_to_cutoff,0.16752577319587628
+91adc6af,Fresh,Miss,state_entropy,0.9175257731958762
+91adc6af,Fresh,Miss,unclaimed_regions,0.27319587628865977
+91adc6af,Fresh,Miss,visible_outputs,0.5
+91adc6af,Fresh,Miss,low_emitted_confidence,0.16752577319587628
+93ad9609,Fresh,All flags,distance_to_cutoff,0.735897435897436
+93ad9609,Fresh,All flags,state_entropy,0.7707692307692308
+93ad9609,Fresh,All flags,unclaimed_regions,0.47333333333333333
+93ad9609,Fresh,All flags,visible_outputs,0.5
+93ad9609,Fresh,All flags,low_emitted_confidence,0.735897435897436
+93ad9609,Fresh,Miss,distance_to_cutoff,0.6200607902735562
+93ad9609,Fresh,Miss,state_entropy,0.5972644376899696
+93ad9609,Fresh,Miss,unclaimed_regions,0.4787234042553192
+93ad9609,Fresh,Miss,visible_outputs,0.5
+93ad9609,Fresh,Miss,low_emitted_confidence,0.6200607902735562
+93ad9609,Fresh,Joint error,distance_to_cutoff,0.7440476190476191
+93ad9609,Fresh,Joint error,state_entropy,0.7928571428571428
+93ad9609,Fresh,Joint error,unclaimed_regions,0.475
+93ad9609,Fresh,Joint error,visible_outputs,0.5
+93ad9609,Fresh,Joint error,low_emitted_confidence,0.7440476190476191
+9426fd24,Fresh,All flags,distance_to_cutoff,0.16666666666666666
+9426fd24,Fresh,All flags,state_entropy,0.16744186046511628
+9426fd24,Fresh,All flags,unclaimed_regions,0.6255813953488372
+9426fd24,Fresh,All flags,visible_outputs,0.5
+9426fd24,Fresh,All flags,low_emitted_confidence,0.16666666666666666
+9426fd24,Fresh,Miss,distance_to_cutoff,0.16666666666666666
+9426fd24,Fresh,Miss,state_entropy,0.16744186046511628
+9426fd24,Fresh,Miss,unclaimed_regions,0.6255813953488372
+9426fd24,Fresh,Miss,visible_outputs,0.5
+9426fd24,Fresh,Miss,low_emitted_confidence,0.16666666666666666
+9826cf11,Fresh,All flags,distance_to_cutoff,0.6799719887955182
+9826cf11,Fresh,All flags,state_entropy,0.49299719887955185
+9826cf11,Fresh,All flags,unclaimed_regions,0.7111344537815126
+9826cf11,Fresh,All flags,visible_outputs,0.29411764705882354
+9826cf11,Fresh,All flags,low_emitted_confidence,0.3067226890756303
+9826cf11,Fresh,Miss,distance_to_cutoff,0.958966565349544
+9826cf11,Fresh,Miss,state_entropy,0.9665653495440729
+9826cf11,Fresh,Miss,unclaimed_regions,0.9832826747720365
+9826cf11,Fresh,Miss,visible_outputs,0.0
+9826cf11,Fresh,Miss,low_emitted_confidence,0.044072948328267476
+9826cf11,Fresh,Joint error,distance_to_cutoff,0.45054945054945056
+9826cf11,Fresh,Joint error,state_entropy,0.15164835164835164
+9826cf11,Fresh,Joint error,unclaimed_regions,0.4818681318681319
+9826cf11,Fresh,Joint error,visible_outputs,0.5384615384615384
+9826cf11,Fresh,Joint error,low_emitted_confidence,0.5263736263736264
+9b7b5681,Fresh,All flags,distance_to_cutoff,0.7468102073365231
+9b7b5681,Fresh,All flags,state_entropy,0.8309409888357256
+9b7b5681,Fresh,All flags,unclaimed_regions,0.3845693779904306
+9b7b5681,Fresh,All flags,visible_outputs,0.5
+9b7b5681,Fresh,All flags,low_emitted_confidence,0.7468102073365231
+9b7b5681,Fresh,Miss,distance_to_cutoff,0.7455284552845528
+9b7b5681,Fresh,Miss,state_entropy,0.7926829268292683
+9b7b5681,Fresh,Miss,unclaimed_regions,0.4170731707317073
+9b7b5681,Fresh,Miss,visible_outputs,0.5
+9b7b5681,Fresh,Miss,low_emitted_confidence,0.7455284552845528
+9b7b5681,Fresh,No joint coverage,distance_to_cutoff,0.5878489326765188
+9b7b5681,Fresh,No joint coverage,state_entropy,0.7857142857142857
+9b7b5681,Fresh,No joint coverage,unclaimed_regions,0.3464696223316913
+9b7b5681,Fresh,No joint coverage,visible_outputs,0.5
+9b7b5681,Fresh,No joint coverage,low_emitted_confidence,0.5878489326765188
+9b7b5681,Fresh,Joint error,distance_to_cutoff,0.5510204081632653
+9b7b5681,Fresh,Joint error,state_entropy,0.8741496598639455
+9b7b5681,Fresh,Joint error,unclaimed_regions,0.20918367346938777
+9b7b5681,Fresh,Joint error,visible_outputs,0.5
+9b7b5681,Fresh,Joint error,low_emitted_confidence,0.5510204081632653
+a8ae8f10,Fresh,All flags,distance_to_cutoff,0.75
+a8ae8f10,Fresh,All flags,state_entropy,0.6314432989690721
+a8ae8f10,Fresh,All flags,unclaimed_regions,0.8041237113402062
+a8ae8f10,Fresh,All flags,visible_outputs,0.5
+a8ae8f10,Fresh,All flags,low_emitted_confidence,0.75
+a8ae8f10,Fresh,Miss,distance_to_cutoff,0.75
+a8ae8f10,Fresh,Miss,state_entropy,0.6314432989690721
+a8ae8f10,Fresh,Miss,unclaimed_regions,0.8041237113402062
+a8ae8f10,Fresh,Miss,visible_outputs,0.5
+a8ae8f10,Fresh,Miss,low_emitted_confidence,0.75
+a94e4f05,Fresh,All flags,distance_to_cutoff,0.8241758241758241
+a94e4f05,Fresh,All flags,state_entropy,0.8098901098901099
+a94e4f05,Fresh,All flags,unclaimed_regions,0.6065934065934065
+a94e4f05,Fresh,All flags,visible_outputs,0.5
+a94e4f05,Fresh,All flags,low_emitted_confidence,0.8241758241758241
+a94e4f05,Fresh,Miss,distance_to_cutoff,0.8241758241758241
+a94e4f05,Fresh,Miss,state_entropy,0.8098901098901099
+a94e4f05,Fresh,Miss,unclaimed_regions,0.6065934065934065
+a94e4f05,Fresh,Miss,visible_outputs,0.5
+a94e4f05,Fresh,Miss,low_emitted_confidence,0.8241758241758241
+ada1888b,Fresh,All flags,distance_to_cutoff,0.5545977011494253
+ada1888b,Fresh,All flags,state_entropy,0.5106732348111659
+ada1888b,Fresh,All flags,unclaimed_regions,0.5110837438423645
+ada1888b,Fresh,All flags,visible_outputs,0.5307881773399015
+ada1888b,Fresh,All flags,low_emitted_confidence,0.6338259441707718
+ada1888b,Fresh,Miss,distance_to_cutoff,0.5571428571428572
+ada1888b,Fresh,Miss,state_entropy,0.5681318681318681
+ada1888b,Fresh,Miss,unclaimed_regions,0.6796703296703297
+ada1888b,Fresh,Miss,visible_outputs,0.3824175824175824
+ada1888b,Fresh,Miss,low_emitted_confidence,0.5571428571428572
+ada1888b,Fresh,Joint error,distance_to_cutoff,0.2925170068027211
+ada1888b,Fresh,Joint error,state_entropy,0.5408163265306123
+ada1888b,Fresh,Joint error,unclaimed_regions,0.5
+ada1888b,Fresh,Joint error,visible_outputs,0.4897959183673469
+ada1888b,Fresh,Joint error,low_emitted_confidence,0.7006802721088435
+aeb06a80,Fresh,All flags,distance_to_cutoff,0.8647416413373861
+aeb06a80,Fresh,All flags,state_entropy,0.9240121580547113
+aeb06a80,Fresh,All flags,unclaimed_regions,0.7651975683890577
+aeb06a80,Fresh,All flags,visible_outputs,0.29103343465045595
+aeb06a80,Fresh,All flags,low_emitted_confidence,0.7689969604863222
+aeb06a80,Fresh,Joint error,distance_to_cutoff,0.8994845360824743
+aeb06a80,Fresh,Joint error,state_entropy,0.9716494845360825
+aeb06a80,Fresh,Joint error,unclaimed_regions,0.8608247422680413
+aeb06a80,Fresh,Joint error,visible_outputs,0.13015463917525774
+aeb06a80,Fresh,Joint error,low_emitted_confidence,0.7268041237113402
+afc2a811,Fresh,All flags,distance_to_cutoff,0.41228070175438597
+afc2a811,Fresh,All flags,state_entropy,0.6491228070175439
+afc2a811,Fresh,All flags,unclaimed_regions,0.4070175438596491
+afc2a811,Fresh,All flags,visible_outputs,0.5
+afc2a811,Fresh,All flags,low_emitted_confidence,0.41228070175438597
+afc2a811,Fresh,Miss,distance_to_cutoff,0.41228070175438597
+afc2a811,Fresh,Miss,state_entropy,0.6491228070175439
+afc2a811,Fresh,Miss,unclaimed_regions,0.4070175438596491
+afc2a811,Fresh,Miss,visible_outputs,0.5
+afc2a811,Fresh,Miss,low_emitted_confidence,0.41228070175438597
+b439f797,Fresh,All flags,distance_to_cutoff,0.7444444444444445
+b439f797,Fresh,All flags,state_entropy,0.4696969696969697
+b439f797,Fresh,All flags,unclaimed_regions,0.447979797979798
+b439f797,Fresh,All flags,visible_outputs,0.5414141414141415
+b439f797,Fresh,All flags,low_emitted_confidence,0.797979797979798
+b439f797,Fresh,Miss,distance_to_cutoff,0.6458966565349544
+b439f797,Fresh,Miss,state_entropy,0.48024316109422494
+b439f797,Fresh,Miss,unclaimed_regions,0.4369300911854103
+b439f797,Fresh,Miss,visible_outputs,0.5790273556231003
+b439f797,Fresh,Miss,low_emitted_confidence,0.7036474164133738
+b63323f2,Fresh,All flags,distance_to_cutoff,0.8707482993197279
+b63323f2,Fresh,All flags,state_entropy,0.6870748299319728
+b63323f2,Fresh,All flags,unclaimed_regions,0.6122448979591837
+b63323f2,Fresh,All flags,visible_outputs,0.358843537414966
+b63323f2,Fresh,All flags,low_emitted_confidence,0.8333333333333334
+bacf415b,Fresh,All flags,distance_to_cutoff,0.7759197324414716
+bacf415b,Fresh,All flags,state_entropy,0.6744704570791528
+bacf415b,Fresh,All flags,unclaimed_regions,0.8093645484949833
+bacf415b,Fresh,All flags,visible_outputs,0.32998885172798215
+bacf415b,Fresh,All flags,low_emitted_confidence,0.564659977703456
+bacf415b,Fresh,Miss,distance_to_cutoff,0.7759197324414716
+bacf415b,Fresh,Miss,state_entropy,0.6744704570791528
+bacf415b,Fresh,Miss,unclaimed_regions,0.8093645484949833
+bacf415b,Fresh,Miss,visible_outputs,0.32998885172798215
+bacf415b,Fresh,Miss,low_emitted_confidence,0.564659977703456
+bcc367ad,Fresh,All flags,distance_to_cutoff,0.6757767548906789
+bcc367ad,Fresh,All flags,state_entropy,0.5794016110471807
+bcc367ad,Fresh,All flags,unclaimed_regions,0.6795166858457997
+bcc367ad,Fresh,All flags,visible_outputs,0.2551783659378596
+bcc367ad,Fresh,All flags,low_emitted_confidence,0.3302646720368239
+bcc367ad,Fresh,Miss,distance_to_cutoff,0.7099264705882353
+bcc367ad,Fresh,Miss,state_entropy,0.5441176470588235
+bcc367ad,Fresh,Miss,unclaimed_regions,0.8198529411764706
+bcc367ad,Fresh,Miss,visible_outputs,0.14080882352941176
+bcc367ad,Fresh,Miss,low_emitted_confidence,0.16323529411764706
+bcc367ad,Fresh,No joint coverage,distance_to_cutoff,0.7669082125603864
+bcc367ad,Fresh,No joint coverage,state_entropy,0.6461352657004831
+bcc367ad,Fresh,No joint coverage,unclaimed_regions,0.8466183574879227
+bcc367ad,Fresh,No joint coverage,visible_outputs,0.12620772946859904
+bcc367ad,Fresh,No joint coverage,low_emitted_confidence,0.15821256038647344
+bcec0da9,Fresh,All flags,distance_to_cutoff,0.5250219490781387
+bcec0da9,Fresh,All flags,state_entropy,0.14969271290605796
+bcec0da9,Fresh,All flags,unclaimed_regions,0.591747146619842
+bcec0da9,Fresh,All flags,visible_outputs,0.5616769095697981
+bcec0da9,Fresh,All flags,low_emitted_confidence,0.48507462686567165
+bcec0da9,Fresh,Miss,distance_to_cutoff,0.522077922077922
+bcec0da9,Fresh,Miss,state_entropy,0.1329004329004329
+bcec0da9,Fresh,Miss,unclaimed_regions,0.6084415584415584
+bcec0da9,Fresh,Miss,visible_outputs,0.5465367965367965
+bcec0da9,Fresh,Miss,low_emitted_confidence,0.4766233766233766
+bdea4828,Fresh,All flags,distance_to_cutoff,0.5083333333333333
+bdea4828,Fresh,All flags,state_entropy,0.35714285714285715
+bdea4828,Fresh,All flags,unclaimed_regions,0.33630952380952384
+bdea4828,Fresh,All flags,visible_outputs,0.6654761904761904
+bdea4828,Fresh,All flags,low_emitted_confidence,0.7351190476190477
+bdea4828,Fresh,Miss,distance_to_cutoff,0.8435374149659864
+bdea4828,Fresh,Miss,state_entropy,0.6598639455782312
+bdea4828,Fresh,Miss,unclaimed_regions,0.8010204081632653
+bdea4828,Fresh,Miss,visible_outputs,0.14285714285714285
+bdea4828,Fresh,Miss,low_emitted_confidence,0.14285714285714285
+bdea4828,Fresh,No joint coverage,distance_to_cutoff,0.44646464646464645
+bdea4828,Fresh,No joint coverage,state_entropy,0.41818181818181815
+bdea4828,Fresh,No joint coverage,unclaimed_regions,0.4727272727272727
+bdea4828,Fresh,No joint coverage,visible_outputs,0.503030303030303
+bdea4828,Fresh,No joint coverage,low_emitted_confidence,0.6222222222222222
+c3715822,Fresh,All flags,distance_to_cutoff,0.9410112359550562
+c3715822,Fresh,All flags,state_entropy,0.3211610486891386
+c3715822,Fresh,All flags,unclaimed_regions,0.9667602996254682
+c3715822,Fresh,All flags,visible_outputs,0.02247191011235955
+c3715822,Fresh,All flags,low_emitted_confidence,0.10393258426966293
+c3715822,Fresh,Miss,distance_to_cutoff,0.9410112359550562
+c3715822,Fresh,Miss,state_entropy,0.3211610486891386
+c3715822,Fresh,Miss,unclaimed_regions,0.9667602996254682
+c3715822,Fresh,Miss,visible_outputs,0.02247191011235955
+c3715822,Fresh,Miss,low_emitted_confidence,0.10393258426966293
+c390238b,Fresh,All flags,distance_to_cutoff,0.553968253968254
+c390238b,Fresh,All flags,state_entropy,0.5876984126984127
+c390238b,Fresh,All flags,unclaimed_regions,0.5748015873015873
+c390238b,Fresh,All flags,visible_outputs,0.5087301587301587
+c390238b,Fresh,All flags,low_emitted_confidence,0.5549603174603175
+c390238b,Fresh,Miss,distance_to_cutoff,0.4717647058823529
+c390238b,Fresh,Miss,state_entropy,0.548235294117647
+c390238b,Fresh,Miss,unclaimed_regions,0.5343137254901961
+c390238b,Fresh,Miss,visible_outputs,0.4858823529411765
+c390238b,Fresh,Miss,low_emitted_confidence,0.45666666666666667
+c5e48113,Fresh,All flags,distance_to_cutoff,0.22495894909688013
+c5e48113,Fresh,All flags,state_entropy,0.49507389162561577
+c5e48113,Fresh,All flags,unclaimed_regions,0.7282430213464697
+c5e48113,Fresh,All flags,visible_outputs,0.5
+c5e48113,Fresh,All flags,low_emitted_confidence,0.22495894909688013
+c5e48113,Fresh,Miss,distance_to_cutoff,0.22495894909688013
+c5e48113,Fresh,Miss,state_entropy,0.49507389162561577
+c5e48113,Fresh,Miss,unclaimed_regions,0.7282430213464697
+c5e48113,Fresh,Miss,visible_outputs,0.5
+c5e48113,Fresh,Miss,low_emitted_confidence,0.22495894909688013
+c8362121,Fresh,All flags,distance_to_cutoff,0.7462450592885376
+c8362121,Fresh,All flags,state_entropy,0.5849802371541502
+c8362121,Fresh,All flags,unclaimed_regions,0.6745059288537549
+c8362121,Fresh,All flags,visible_outputs,0.4909090909090909
+c8362121,Fresh,All flags,low_emitted_confidence,0.7284584980237154
+c8362121,Fresh,Miss,distance_to_cutoff,0.7462450592885376
+c8362121,Fresh,Miss,state_entropy,0.5849802371541502
+c8362121,Fresh,Miss,unclaimed_regions,0.6745059288537549
+c8362121,Fresh,Miss,visible_outputs,0.4909090909090909
+c8362121,Fresh,Miss,low_emitted_confidence,0.7284584980237154
+ccc0fdb4,Fresh,All flags,distance_to_cutoff,0.27583586626139817
+ccc0fdb4,Fresh,All flags,state_entropy,0.20972644376899696
+ccc0fdb4,Fresh,All flags,unclaimed_regions,0.4270516717325228
+ccc0fdb4,Fresh,All flags,visible_outputs,0.7758358662613982
+ccc0fdb4,Fresh,All flags,low_emitted_confidence,0.790273556231003
+ccc0fdb4,Fresh,Miss,distance_to_cutoff,0.13541666666666666
+ccc0fdb4,Fresh,Miss,state_entropy,0.16041666666666668
+ccc0fdb4,Fresh,Miss,unclaimed_regions,0.47291666666666665
+ccc0fdb4,Fresh,Miss,visible_outputs,0.8385416666666666
+ccc0fdb4,Fresh,Miss,low_emitted_confidence,0.71875
+challenge_323a1b4d,Historical,All flags,distance_to_cutoff,0.7878787878787878
+challenge_323a1b4d,Historical,All flags,state_entropy,0.6782296650717703
+challenge_323a1b4d,Historical,All flags,unclaimed_regions,0.6513157894736842
+challenge_323a1b4d,Historical,All flags,visible_outputs,0.26136363636363635
+challenge_323a1b4d,Historical,All flags,low_emitted_confidence,0.5713716108452951
+challenge_323a1b4d,Historical,Miss,distance_to_cutoff,0.7134581105169341
+challenge_323a1b4d,Historical,Miss,state_entropy,0.6180926916221033
+challenge_323a1b4d,Historical,Miss,unclaimed_regions,0.5741978609625669
+challenge_323a1b4d,Historical,Miss,visible_outputs,0.18181818181818182
+challenge_323a1b4d,Historical,Miss,low_emitted_confidence,0.4353832442067736
+challenge_323a1b4d,Historical,No joint coverage,distance_to_cutoff,0.7521645021645021
+challenge_323a1b4d,Historical,No joint coverage,state_entropy,0.5800865800865801
+challenge_323a1b4d,Historical,No joint coverage,unclaimed_regions,0.4921536796536797
+challenge_323a1b4d,Historical,No joint coverage,visible_outputs,0.19913419913419914
+challenge_323a1b4d,Historical,No joint coverage,low_emitted_confidence,0.48538961038961037
+challenge_323a1b4d,Historical,Joint error,distance_to_cutoff,0.6789473684210526
+challenge_323a1b4d,Historical,Joint error,state_entropy,0.7350877192982456
+challenge_323a1b4d,Historical,Joint error,unclaimed_regions,0.5543859649122806
+challenge_323a1b4d,Historical,Joint error,visible_outputs,0.5219298245614035
+challenge_323a1b4d,Historical,Joint error,low_emitted_confidence,0.643859649122807
+challenge_cc8cfb4a,Historical,All flags,distance_to_cutoff,0.9247311827956989
+challenge_cc8cfb4a,Historical,All flags,state_entropy,0.853494623655914
+challenge_cc8cfb4a,Historical,All flags,unclaimed_regions,0.17204301075268819
+challenge_cc8cfb4a,Historical,All flags,visible_outputs,0.9408602150537635
+challenge_cc8cfb4a,Historical,All flags,low_emitted_confidence,0.9919354838709677
+challenge_d9bdd82a,Historical,All flags,distance_to_cutoff,0.6594262295081967
+challenge_d9bdd82a,Historical,All flags,state_entropy,0.4930327868852459
+challenge_d9bdd82a,Historical,All flags,unclaimed_regions,0.5856557377049181
+challenge_d9bdd82a,Historical,All flags,visible_outputs,0.23381147540983607
+challenge_d9bdd82a,Historical,All flags,low_emitted_confidence,0.3282786885245902
+challenge_d9bdd82a,Historical,Miss,distance_to_cutoff,0.6224082934609251
+challenge_d9bdd82a,Historical,Miss,state_entropy,0.45534290271132377
+challenge_d9bdd82a,Historical,Miss,unclaimed_regions,0.5713716108452951
+challenge_d9bdd82a,Historical,Miss,visible_outputs,0.21311802232854865
+challenge_d9bdd82a,Historical,Miss,low_emitted_confidence,0.2687400318979266
+challenge_d9bdd82a,Historical,Joint error,distance_to_cutoff,0.7164948453608248
+challenge_d9bdd82a,Historical,Joint error,state_entropy,0.7319587628865979
+challenge_d9bdd82a,Historical,Joint error,unclaimed_regions,0.5773195876288659
+challenge_d9bdd82a,Historical,Joint error,visible_outputs,0.6804123711340206
+challenge_d9bdd82a,Historical,Joint error,low_emitted_confidence,0.9175257731958762
+challenge_e9410bac,Historical,All flags,distance_to_cutoff,0.7562893081761006
+challenge_e9410bac,Historical,All flags,state_entropy,0.7912735849056604
+challenge_e9410bac,Historical,All flags,unclaimed_regions,0.7446933962264151
+challenge_e9410bac,Historical,All flags,visible_outputs,0.3411949685534591
+challenge_e9410bac,Historical,All flags,low_emitted_confidence,0.46147798742138363
+challenge_e9410bac,Historical,Miss,distance_to_cutoff,0.7330575256107171
+challenge_e9410bac,Historical,Miss,state_entropy,0.7572892040977147
+challenge_e9410bac,Historical,Miss,unclaimed_regions,0.7494089834515366
+challenge_e9410bac,Historical,Miss,visible_outputs,0.30772261623325453
+challenge_e9410bac,Historical,Miss,low_emitted_confidence,0.3892828999211978
+challenge_e9410bac,Historical,No joint coverage,distance_to_cutoff,0.6451048951048951
+challenge_e9410bac,Historical,No joint coverage,state_entropy,0.7631118881118881
+challenge_e9410bac,Historical,No joint coverage,unclaimed_regions,0.6722027972027972
+challenge_e9410bac,Historical,No joint coverage,visible_outputs,0.42832167832167833
+challenge_e9410bac,Historical,No joint coverage,low_emitted_confidence,0.4117132867132867
+challenge_e9410bac,Historical,Joint error,distance_to_cutoff,0.7009408602150538
+challenge_e9410bac,Historical,Joint error,state_entropy,0.6841397849462365
+challenge_e9410bac,Historical,Joint error,unclaimed_regions,0.5201612903225806
+challenge_e9410bac,Historical,Joint error,visible_outputs,0.6505376344086021
+challenge_e9410bac,Historical,Joint error,low_emitted_confidence,0.8481182795698925
+d742aa78,Fresh,All flags,distance_to_cutoff,0.5060606060606061
+d742aa78,Fresh,All flags,state_entropy,0.6294372294372295
+d742aa78,Fresh,All flags,unclaimed_regions,0.5277056277056277
+d742aa78,Fresh,All flags,visible_outputs,0.4720779220779221
+d742aa78,Fresh,All flags,low_emitted_confidence,0.48008658008658006
+d742aa78,Fresh,Miss,distance_to_cutoff,0.7620772946859904
+d742aa78,Fresh,Miss,state_entropy,0.788647342995169
+d742aa78,Fresh,Miss,unclaimed_regions,0.7022946859903382
+d742aa78,Fresh,Miss,visible_outputs,0.4033816425120773
+d742aa78,Fresh,Miss,low_emitted_confidence,0.5966183574879227
+d742aa78,Fresh,Other person,distance_to_cutoff,0.6666666666666666
+d742aa78,Fresh,Other person,state_entropy,0.7789115646258503
+d742aa78,Fresh,Other person,unclaimed_regions,0.4098639455782313
+d742aa78,Fresh,Other person,visible_outputs,0.923469387755102
+d742aa78,Fresh,Other person,low_emitted_confidence,0.8979591836734694
+d81f8a63,Fresh,All flags,distance_to_cutoff,0.856156501726122
+d81f8a63,Fresh,All flags,state_entropy,0.9010356731875719
+d81f8a63,Fresh,All flags,unclaimed_regions,0.7091484464902187
+d81f8a63,Fresh,All flags,visible_outputs,0.1970655926352129
+d81f8a63,Fresh,All flags,low_emitted_confidence,0.7140391254315305
+d81f8a63,Fresh,Miss,distance_to_cutoff,0.8396358543417367
+d81f8a63,Fresh,Miss,state_entropy,0.9698879551820728
+d81f8a63,Fresh,Miss,unclaimed_regions,0.7111344537815126
+d81f8a63,Fresh,Miss,visible_outputs,0.09453781512605042
+d81f8a63,Fresh,Miss,low_emitted_confidence,0.6435574229691877
+e01e8a5d,Fresh,All flags,distance_to_cutoff,0.9637964774951077
+e01e8a5d,Fresh,All flags,state_entropy,0.7544031311154599
+e01e8a5d,Fresh,All flags,unclaimed_regions,0.9723581213307241
+e01e8a5d,Fresh,All flags,visible_outputs,0.0
+e01e8a5d,Fresh,All flags,low_emitted_confidence,0.5601761252446184
+e01e8a5d,Fresh,Miss,distance_to_cutoff,0.9637964774951077
+e01e8a5d,Fresh,Miss,state_entropy,0.7544031311154599
+e01e8a5d,Fresh,Miss,unclaimed_regions,0.9723581213307241
+e01e8a5d,Fresh,Miss,visible_outputs,0.0
+e01e8a5d,Fresh,Miss,low_emitted_confidence,0.5601761252446184
+ea49686a,Fresh,All flags,distance_to_cutoff,0.7725048923679061
+ea49686a,Fresh,All flags,state_entropy,0.6144814090019569
+ea49686a,Fresh,All flags,unclaimed_regions,0.6350293542074364
+ea49686a,Fresh,All flags,visible_outputs,0.5900195694716243
+ea49686a,Fresh,All flags,low_emitted_confidence,0.848825831702544
+ea49686a,Fresh,Miss,distance_to_cutoff,0.6659340659340659
+ea49686a,Fresh,Miss,state_entropy,0.5527472527472528
+ea49686a,Fresh,Miss,unclaimed_regions,0.545054945054945
+ea49686a,Fresh,Miss,visible_outputs,0.5461538461538461
+ea49686a,Fresh,Miss,low_emitted_confidence,0.7406593406593407
+ea49686a,Fresh,Joint error,distance_to_cutoff,0.717687074829932
+ea49686a,Fresh,Joint error,state_entropy,0.445578231292517
+ea49686a,Fresh,Joint error,unclaimed_regions,0.23979591836734693
+ea49686a,Fresh,Joint error,visible_outputs,0.6275510204081632
+ea49686a,Fresh,Joint error,low_emitted_confidence,0.8163265306122449
+ea549944,Fresh,All flags,distance_to_cutoff,0.732487922705314
+ea549944,Fresh,All flags,state_entropy,0.3647342995169082
+ea549944,Fresh,All flags,unclaimed_regions,0.2530193236714976
+ea549944,Fresh,All flags,visible_outputs,0.8822463768115942
+ea549944,Fresh,All flags,low_emitted_confidence,0.9130434782608695
+ea955104,Fresh,All flags,distance_to_cutoff,0.7514005602240896
+ea955104,Fresh,All flags,state_entropy,0.6400560224089635
+ea955104,Fresh,All flags,unclaimed_regions,0.623249299719888
+ea955104,Fresh,All flags,visible_outputs,0.5059523809523809
+ea955104,Fresh,All flags,low_emitted_confidence,0.7626050420168067
+ea955104,Fresh,Miss,distance_to_cutoff,0.7360294117647059
+ea955104,Fresh,Miss,state_entropy,0.6110294117647059
+ea955104,Fresh,Miss,unclaimed_regions,0.6022058823529411
+ea955104,Fresh,Miss,visible_outputs,0.5058823529411764
+ea955104,Fresh,Miss,low_emitted_confidence,0.7470588235294118
+eaab982d,Fresh,All flags,distance_to_cutoff,0.5523809523809524
+eaab982d,Fresh,All flags,state_entropy,0.8376623376623377
+eaab982d,Fresh,All flags,unclaimed_regions,0.7316017316017316
+eaab982d,Fresh,All flags,visible_outputs,0.5067099567099567
+eaab982d,Fresh,All flags,low_emitted_confidence,0.5225108225108225
+eaab982d,Fresh,Miss,distance_to_cutoff,0.5408252853380158
+eaab982d,Fresh,Miss,state_entropy,0.8208955223880597
+eaab982d,Fresh,Miss,unclaimed_regions,0.7458296751536435
+eaab982d,Fresh,Miss,visible_outputs,0.48507462686567165
+eaab982d,Fresh,Miss,low_emitted_confidence,0.5105355575065847
+eaab982d,Fresh,No joint coverage,distance_to_cutoff,0.6868686868686869
+eaab982d,Fresh,No joint coverage,state_entropy,0.9606060606060606
+eaab982d,Fresh,No joint coverage,unclaimed_regions,0.8368686868686869
+eaab982d,Fresh,No joint coverage,visible_outputs,0.4888888888888889
+eaab982d,Fresh,No joint coverage,low_emitted_confidence,0.6909090909090909
+eb4f7521,Fresh,All flags,distance_to_cutoff,0.7444168734491315
+eb4f7521,Fresh,All flags,state_entropy,0.5425971877584781
+eb4f7521,Fresh,All flags,unclaimed_regions,0.7189826302729528
+eb4f7521,Fresh,All flags,visible_outputs,0.2692307692307692
+eb4f7521,Fresh,All flags,low_emitted_confidence,0.3937138130686518
+eb4f7521,Fresh,Miss,distance_to_cutoff,0.7444168734491315
+eb4f7521,Fresh,Miss,state_entropy,0.5425971877584781
+eb4f7521,Fresh,Miss,unclaimed_regions,0.7189826302729528
+eb4f7521,Fresh,Miss,visible_outputs,0.2692307692307692
+eb4f7521,Fresh,Miss,low_emitted_confidence,0.3937138130686518
+eb4f7521,Fresh,No joint coverage,distance_to_cutoff,0.7228464419475655
+eb4f7521,Fresh,No joint coverage,state_entropy,0.42696629213483145
+eb4f7521,Fresh,No joint coverage,unclaimed_regions,0.9906367041198502
+eb4f7521,Fresh,No joint coverage,visible_outputs,0.033707865168539325
+eb4f7521,Fresh,No joint coverage,low_emitted_confidence,0.10486891385767791
+events_32308a8d,Historical,All flags,distance_to_cutoff,0.7889150943396226
+events_32308a8d,Historical,All flags,state_entropy,0.7232704402515723
+events_32308a8d,Historical,All flags,unclaimed_regions,0.8364779874213837
+events_32308a8d,Historical,All flags,visible_outputs,0.14583333333333334
+events_32308a8d,Historical,All flags,low_emitted_confidence,0.3805031446540881
+events_32308a8d,Historical,Miss,distance_to_cutoff,0.7889150943396226
+events_32308a8d,Historical,Miss,state_entropy,0.7232704402515723
+events_32308a8d,Historical,Miss,unclaimed_regions,0.8364779874213837
+events_32308a8d,Historical,Miss,visible_outputs,0.14583333333333334
+events_32308a8d,Historical,Miss,low_emitted_confidence,0.3805031446540881
+events_52c2f09b,Historical,All flags,distance_to_cutoff,0.7836021505376344
+events_52c2f09b,Historical,All flags,state_entropy,0.3225806451612903
+events_52c2f09b,Historical,All flags,unclaimed_regions,0.6754032258064516
+events_52c2f09b,Historical,All flags,visible_outputs,0.23790322580645162
+events_52c2f09b,Historical,All flags,low_emitted_confidence,0.3924731182795699
+events_52c2f09b,Historical,Miss,distance_to_cutoff,0.7492401215805471
+events_52c2f09b,Historical,Miss,state_entropy,0.2993920972644377
+events_52c2f09b,Historical,Miss,unclaimed_regions,0.736322188449848
+events_52c2f09b,Historical,Miss,visible_outputs,0.1831306990881459
+events_52c2f09b,Historical,Miss,low_emitted_confidence,0.3069908814589666
+events_62318ab6,Historical,All flags,distance_to_cutoff,0.7744533947065593
+events_62318ab6,Historical,All flags,state_entropy,0.31645569620253167
+events_62318ab6,Historical,All flags,unclaimed_regions,0.41714614499424624
+events_62318ab6,Historical,All flags,visible_outputs,0.4772727272727273
+events_62318ab6,Historical,All flags,low_emitted_confidence,0.7307249712313003
+events_62318ab6,Historical,Miss,distance_to_cutoff,0.7820987654320988
+events_62318ab6,Historical,Miss,state_entropy,0.32098765432098764
+events_62318ab6,Historical,Miss,unclaimed_regions,0.42685185185185187
+events_62318ab6,Historical,Miss,visible_outputs,0.475
+events_62318ab6,Historical,Miss,low_emitted_confidence,0.7339506172839506
+events_d07cb52f,Historical,All flags,distance_to_cutoff,0.6276881720430108
+events_d07cb52f,Historical,All flags,state_entropy,0.36693548387096775
+events_d07cb52f,Historical,All flags,unclaimed_regions,0.3474462365591398
+events_d07cb52f,Historical,All flags,visible_outputs,0.5
+events_d07cb52f,Historical,All flags,low_emitted_confidence,0.6276881720430108
+events_d07cb52f,Historical,Miss,distance_to_cutoff,0.5065934065934066
+events_d07cb52f,Historical,Miss,state_entropy,0.38571428571428573
+events_d07cb52f,Historical,Miss,unclaimed_regions,0.2703296703296703
+events_d07cb52f,Historical,Miss,visible_outputs,0.5
+events_d07cb52f,Historical,Miss,low_emitted_confidence,0.5065934065934066
+events_d07cb52f,Historical,No joint coverage,distance_to_cutoff,0.6498599439775911
+events_d07cb52f,Historical,No joint coverage,state_entropy,0.5140056022408963
+events_d07cb52f,Historical,No joint coverage,unclaimed_regions,0.3949579831932773
+events_d07cb52f,Historical,No joint coverage,visible_outputs,0.5
+events_d07cb52f,Historical,No joint coverage,low_emitted_confidence,0.6498599439775911
+events_d07cb52f,Historical,Joint error,distance_to_cutoff,0.8373655913978495
+events_d07cb52f,Historical,Joint error,state_entropy,0.4932795698924731
+events_d07cb52f,Historical,Joint error,unclaimed_regions,0.4986559139784946
+events_d07cb52f,Historical,Joint error,visible_outputs,0.5
+events_d07cb52f,Historical,Joint error,low_emitted_confidence,0.8373655913978495
+events_d07cb52f,Historical,Other person,distance_to_cutoff,0.45656565656565656
+events_d07cb52f,Historical,Other person,state_entropy,0.3616161616161616
+events_d07cb52f,Historical,Other person,unclaimed_regions,0.24292929292929294
+events_d07cb52f,Historical,Other person,visible_outputs,0.5
+events_d07cb52f,Historical,Other person,low_emitted_confidence,0.45656565656565656
+events_d1b43624,Historical,All flags,distance_to_cutoff,0.9300395256916996
+events_d1b43624,Historical,All flags,state_entropy,0.5229249011857707
+events_d1b43624,Historical,All flags,unclaimed_regions,0.88300395256917
+events_d1b43624,Historical,All flags,visible_outputs,0.16304347826086957
+events_d1b43624,Historical,All flags,low_emitted_confidence,0.7790513833992095
+events_d1b43624,Historical,Miss,distance_to_cutoff,0.8857949959644875
+events_d1b43624,Historical,Miss,state_entropy,0.46569814366424533
+events_d1b43624,Historical,Miss,unclaimed_regions,0.8611783696529459
+events_d1b43624,Historical,Miss,visible_outputs,0.13095238095238096
+events_d1b43624,Historical,Miss,low_emitted_confidence,0.7130750605326877
+events_d1b43624,Historical,No joint coverage,distance_to_cutoff,0.8261538461538461
+events_d1b43624,Historical,No joint coverage,state_entropy,0.6128205128205129
+events_d1b43624,Historical,No joint coverage,unclaimed_regions,0.7364102564102564
+events_d1b43624,Historical,No joint coverage,visible_outputs,0.16282051282051282
+events_d1b43624,Historical,No joint coverage,low_emitted_confidence,0.6035897435897436
+events_d1b43624,Historical,Joint error,distance_to_cutoff,0.8791666666666667
+events_d1b43624,Historical,Joint error,state_entropy,0.8875
+events_d1b43624,Historical,Joint error,unclaimed_regions,0.6260416666666667
+events_d1b43624,Historical,Joint error,visible_outputs,0.6614583333333334
+events_d1b43624,Historical,Joint error,low_emitted_confidence,0.975
+events_e6185556,Historical,All flags,distance_to_cutoff,0.8462469733656174
+events_e6185556,Historical,All flags,state_entropy,0.46973365617433416
+events_e6185556,Historical,All flags,unclaimed_regions,0.905367231638418
+events_e6185556,Historical,All flags,visible_outputs,0.16666666666666666
+events_e6185556,Historical,All flags,low_emitted_confidence,0.2542372881355932
+events_e6185556,Historical,Miss,distance_to_cutoff,0.9070945945945946
+events_e6185556,Historical,Miss,state_entropy,0.5033783783783784
+events_e6185556,Historical,Miss,unclaimed_regions,0.9100506756756757
+events_e6185556,Historical,Miss,visible_outputs,0.12162162162162163
+events_e6185556,Historical,Miss,low_emitted_confidence,0.24070945945945946
+events_e6185556,Historical,No joint coverage,distance_to_cutoff,0.8266129032258065
+events_e6185556,Historical,No joint coverage,state_entropy,0.8293010752688172
+events_e6185556,Historical,No joint coverage,unclaimed_regions,0.8918010752688172
+events_e6185556,Historical,No joint coverage,visible_outputs,0.3790322580645161
+events_e6185556,Historical,No joint coverage,low_emitted_confidence,0.4959677419354839
+events_e6185556,Historical,Joint error,distance_to_cutoff,0.2674772036474164
+events_e6185556,Historical,Joint error,state_entropy,0.3343465045592705
+events_e6185556,Historical,Joint error,unclaimed_regions,0.5752279635258358
+events_e6185556,Historical,Joint error,visible_outputs,0.648936170212766
+events_e6185556,Historical,Joint error,low_emitted_confidence,0.5182370820668692
+events_e7648ba4,Historical,Miss,distance_to_cutoff,0.25835866261398177
+events_e7648ba4,Historical,Miss,state_entropy,0.23252279635258358
+events_e7648ba4,Historical,Miss,unclaimed_regions,0.6398176291793313
+events_e7648ba4,Historical,Miss,visible_outputs,0.30851063829787234
+events_e7648ba4,Historical,Miss,low_emitted_confidence,0.09270516717325228
+events_e7648ba4,Historical,No joint coverage,distance_to_cutoff,0.9263285024154589
+events_e7648ba4,Historical,No joint coverage,state_entropy,0.677536231884058
+events_e7648ba4,Historical,No joint coverage,unclaimed_regions,1.0
+events_e7648ba4,Historical,No joint coverage,visible_outputs,0.0
+events_e7648ba4,Historical,No joint coverage,low_emitted_confidence,0.0
+events_fb537d1d,Historical,All flags,distance_to_cutoff,0.9223363286264442
+events_fb537d1d,Historical,All flags,state_entropy,0.7008985879332478
+events_fb537d1d,Historical,All flags,unclaimed_regions,0.6848523748395379
+events_fb537d1d,Historical,All flags,visible_outputs,0.05263157894736842
+events_fb537d1d,Historical,All flags,low_emitted_confidence,0.7053915275994865
+events_fb537d1d,Historical,Miss,distance_to_cutoff,0.9509803921568627
+events_fb537d1d,Historical,Miss,state_entropy,0.6890756302521008
+events_fb537d1d,Historical,Miss,unclaimed_regions,0.7107843137254902
+events_fb537d1d,Historical,Miss,visible_outputs,0.0
+events_fb537d1d,Historical,Miss,low_emitted_confidence,0.7072829131652661
+fae87263,Fresh,All flags,distance_to_cutoff,0.8638262322472848
+fae87263,Fresh,All flags,state_entropy,0.6950710108604845
+fae87263,Fresh,All flags,unclaimed_regions,0.6779448621553885
+fae87263,Fresh,All flags,visible_outputs,0.39536340852130325
+fae87263,Fresh,All flags,low_emitted_confidence,0.7552213868003341
+fae87263,Fresh,Miss,distance_to_cutoff,0.8410886742756805
+fae87263,Fresh,Miss,state_entropy,0.6562774363476734
+fae87263,Fresh,Miss,unclaimed_regions,0.6894205443371378
+fae87263,Fresh,Miss,visible_outputs,0.3882791922739245
+fae87263,Fresh,Miss,low_emitted_confidence,0.7098331870061457
+fae87263,Fresh,No joint coverage,distance_to_cutoff,0.8158803222094362
+fae87263,Fresh,No joint coverage,state_entropy,0.6777905638665133
+fae87263,Fresh,No joint coverage,unclaimed_regions,0.5776754890678941
+fae87263,Fresh,No joint coverage,visible_outputs,0.43296892980437285
+fae87263,Fresh,No joint coverage,low_emitted_confidence,0.761795166858458
+fc1dea2c,Fresh,All flags,distance_to_cutoff,0.9251207729468599
+fc1dea2c,Fresh,All flags,state_entropy,0.9009661835748792
+fc1dea2c,Fresh,All flags,unclaimed_regions,0.9679951690821256
+fc1dea2c,Fresh,All flags,visible_outputs,0.05555555555555555
+fc1dea2c,Fresh,All flags,low_emitted_confidence,0.6557971014492754
+fc1dea2c,Fresh,Miss,distance_to_cutoff,0.9251207729468599
+fc1dea2c,Fresh,Miss,state_entropy,0.9009661835748792
+fc1dea2c,Fresh,Miss,unclaimed_regions,0.9679951690821256
+fc1dea2c,Fresh,Miss,visible_outputs,0.05555555555555555
+fc1dea2c,Fresh,Miss,low_emitted_confidence,0.6557971014492754
+holdout_0c6db713,Historical,All flags,distance_to_cutoff,0.8798122065727699
+holdout_0c6db713,Historical,All flags,state_entropy,0.6211267605633802
+holdout_0c6db713,Historical,All flags,unclaimed_regions,0.5671361502347417
+holdout_0c6db713,Historical,All flags,visible_outputs,0.22183098591549297
+holdout_0c6db713,Historical,All flags,low_emitted_confidence,0.560093896713615
+holdout_0c6db713,Historical,Miss,distance_to_cutoff,0.8428428428428428
+holdout_0c6db713,Historical,Miss,state_entropy,0.5960960960960962
+holdout_0c6db713,Historical,Miss,unclaimed_regions,0.6011011011011012
+holdout_0c6db713,Historical,Miss,visible_outputs,0.17417417417417416
+holdout_0c6db713,Historical,Miss,low_emitted_confidence,0.4944944944944945
+holdout_0c6db713,Historical,No joint coverage,distance_to_cutoff,0.7875
+holdout_0c6db713,Historical,No joint coverage,state_entropy,0.5541666666666667
+holdout_0c6db713,Historical,No joint coverage,unclaimed_regions,0.7833333333333333
+holdout_0c6db713,Historical,No joint coverage,visible_outputs,0.1875
+holdout_0c6db713,Historical,No joint coverage,low_emitted_confidence,0.23958333333333334
+holdout_252c2612,Historical,All flags,distance_to_cutoff,0.7895395395395396
+holdout_252c2612,Historical,All flags,state_entropy,0.7522522522522522
+holdout_252c2612,Historical,All flags,unclaimed_regions,0.8293293293293293
+holdout_252c2612,Historical,All flags,visible_outputs,0.27702702702702703
+holdout_252c2612,Historical,All flags,low_emitted_confidence,0.40790790790790793
+holdout_252c2612,Historical,Miss,distance_to_cutoff,0.766044061302682
+holdout_252c2612,Historical,Miss,state_entropy,0.7562260536398467
+holdout_252c2612,Historical,Miss,unclaimed_regions,0.8441091954022989
+holdout_252c2612,Historical,Miss,visible_outputs,0.2708333333333333
+holdout_252c2612,Historical,Miss,low_emitted_confidence,0.3773946360153257
+holdout_252c2612,Historical,No joint coverage,distance_to_cutoff,0.8591638513513513
+holdout_252c2612,Historical,No joint coverage,state_entropy,0.7774493243243243
+holdout_252c2612,Historical,No joint coverage,unclaimed_regions,0.796875
+holdout_252c2612,Historical,No joint coverage,visible_outputs,0.2421875
+holdout_252c2612,Historical,No joint coverage,low_emitted_confidence,0.40244932432432434
+holdout_252c2612,Historical,Joint error,distance_to_cutoff,0.748792270531401
+holdout_252c2612,Historical,Joint error,state_entropy,0.785024154589372
+holdout_252c2612,Historical,Joint error,unclaimed_regions,0.4746376811594203
+holdout_252c2612,Historical,Joint error,visible_outputs,0.6793478260869565
+holdout_252c2612,Historical,Joint error,low_emitted_confidence,0.8236714975845411
+holdout_550377aa,Historical,All flags,distance_to_cutoff,0.17473118279569894
+holdout_550377aa,Historical,All flags,state_entropy,0.8803763440860215
+holdout_550377aa,Historical,All flags,unclaimed_regions,0.24260752688172044
+holdout_550377aa,Historical,All flags,visible_outputs,0.9516129032258065
+holdout_550377aa,Historical,All flags,low_emitted_confidence,0.20967741935483872
+holdout_550377aa,Historical,Miss,distance_to_cutoff,0.35737704918032787
+holdout_550377aa,Historical,Miss,state_entropy,0.6762295081967213
+holdout_550377aa,Historical,Miss,unclaimed_regions,0.45778688524590166
+holdout_550377aa,Historical,Miss,visible_outputs,0.7125
+holdout_550377aa,Historical,Miss,low_emitted_confidence,0.3971311475409836
+holdout_550377aa,Historical,No joint coverage,distance_to_cutoff,0.3732849071832123
+holdout_550377aa,Historical,No joint coverage,state_entropy,0.6997578692493946
+holdout_550377aa,Historical,No joint coverage,unclaimed_regions,0.4410815173527038
+holdout_550377aa,Historical,No joint coverage,visible_outputs,0.7023809523809523
+holdout_550377aa,Historical,No joint coverage,low_emitted_confidence,0.41121872477804683
+holdout_550377aa,Historical,Joint error,distance_to_cutoff,0.6836734693877551
+holdout_550377aa,Historical,Joint error,state_entropy,0.564625850340136
+holdout_550377aa,Historical,Joint error,unclaimed_regions,0.42346938775510207
+holdout_550377aa,Historical,Joint error,visible_outputs,0.5867346938775511
+holdout_550377aa,Historical,Joint error,low_emitted_confidence,0.7040816326530612
+holdout_550377aa,Historical,Other person,distance_to_cutoff,0.34358288770053474
+holdout_550377aa,Historical,Other person,state_entropy,0.7067736185383244
+holdout_550377aa,Historical,Other person,unclaimed_regions,0.3874777183600713
+holdout_550377aa,Historical,Other person,visible_outputs,0.6000445632798574
+holdout_550377aa,Historical,Other person,low_emitted_confidence,0.3324420677361854
+holdout_684979c6,Historical,All flags,distance_to_cutoff,0.480184331797235
+holdout_684979c6,Historical,All flags,state_entropy,0.423963133640553
+holdout_684979c6,Historical,All flags,unclaimed_regions,0.5527649769585253
+holdout_684979c6,Historical,All flags,visible_outputs,0.712442396313364
+holdout_684979c6,Historical,All flags,low_emitted_confidence,0.6976958525345622
+holdout_684979c6,Historical,Miss,distance_to_cutoff,0.597027972027972
+holdout_684979c6,Historical,Miss,state_entropy,0.5952797202797203
+holdout_684979c6,Historical,Miss,unclaimed_regions,0.6726398601398601
+holdout_684979c6,Historical,Miss,visible_outputs,0.36582167832167833
+holdout_684979c6,Historical,Miss,low_emitted_confidence,0.45454545454545453
+holdout_684979c6,Historical,Joint error,distance_to_cutoff,0.5816326530612245
+holdout_684979c6,Historical,Joint error,state_entropy,0.5986394557823129
+holdout_684979c6,Historical,Joint error,unclaimed_regions,0.7891156462585034
+holdout_684979c6,Historical,Joint error,visible_outputs,0.5867346938775511
+holdout_684979c6,Historical,Joint error,low_emitted_confidence,0.7448979591836735
+holdout_684979c6,Historical,Other person,distance_to_cutoff,0.35374149659863946
+holdout_684979c6,Historical,Other person,state_entropy,0.35034013605442177
+holdout_684979c6,Historical,Other person,unclaimed_regions,0.5119047619047619
+holdout_684979c6,Historical,Other person,visible_outputs,0.5867346938775511
+holdout_684979c6,Historical,Other person,low_emitted_confidence,0.6360544217687075
+holdout_a866d592,Historical,All flags,distance_to_cutoff,0.9524691358024692
+holdout_a866d592,Historical,All flags,state_entropy,0.9765432098765432
+holdout_a866d592,Historical,All flags,unclaimed_regions,0.9280864197530864
+holdout_a866d592,Historical,All flags,visible_outputs,0.1669753086419753
+holdout_a866d592,Historical,All flags,low_emitted_confidence,0.7950617283950617
+holdout_a866d592,Historical,Miss,distance_to_cutoff,0.9477941176470588
+holdout_a866d592,Historical,Miss,state_entropy,0.9926470588235294
+holdout_a866d592,Historical,Miss,unclaimed_regions,0.9051470588235294
+holdout_a866d592,Historical,Miss,visible_outputs,0.10551470588235294
+holdout_a866d592,Historical,Miss,low_emitted_confidence,0.7433823529411765
+holdout_fde866d8,Historical,All flags,distance_to_cutoff,0.6485421591804571
+holdout_fde866d8,Historical,All flags,state_entropy,0.355397951142632
+holdout_fde866d8,Historical,All flags,unclaimed_regions,0.3955870764381403
+holdout_fde866d8,Historical,All flags,visible_outputs,0.6225374310480694
+holdout_fde866d8,Historical,All flags,low_emitted_confidence,0.735224586288416
+holdout_fde866d8,Historical,Miss,distance_to_cutoff,0.6180392156862745
+holdout_fde866d8,Historical,Miss,state_entropy,0.35019607843137257
+holdout_fde866d8,Historical,Miss,unclaimed_regions,0.39254901960784316
+holdout_fde866d8,Historical,Miss,visible_outputs,0.5952941176470589
+holdout_fde866d8,Historical,Miss,low_emitted_confidence,0.6803921568627451
+holdout_fde866d8,Historical,No joint coverage,distance_to_cutoff,0.6424731182795699
+holdout_fde866d8,Historical,No joint coverage,state_entropy,0.5241935483870968
+holdout_fde866d8,Historical,No joint coverage,unclaimed_regions,0.6821236559139785
+holdout_fde866d8,Historical,No joint coverage,visible_outputs,0.32661290322580644
+holdout_fde866d8,Historical,No joint coverage,low_emitted_confidence,0.29435483870967744
+holdout_fde866d8,Historical,Joint error,distance_to_cutoff,0.6779026217228464
+holdout_fde866d8,Historical,Joint error,state_entropy,0.3445692883895131
+holdout_fde866d8,Historical,Joint error,unclaimed_regions,0.31413857677902624
+holdout_fde866d8,Historical,Joint error,visible_outputs,0.6189138576779026
+holdout_fde866d8,Historical,Joint error,low_emitted_confidence,0.8258426966292135
+overlap_06daac30,Historical,All flags,distance_to_cutoff,0.4787234042553192
+overlap_06daac30,Historical,All flags,state_entropy,0.8936170212765957
+overlap_06daac30,Historical,All flags,unclaimed_regions,0.6793313069908815
+overlap_06daac30,Historical,All flags,visible_outputs,0.5630699088145896
+overlap_06daac30,Historical,All flags,low_emitted_confidence,0.5106382978723404
+overlap_06daac30,Historical,Miss,distance_to_cutoff,0.4431924882629108
+overlap_06daac30,Historical,Miss,state_entropy,0.5384976525821596
+overlap_06daac30,Historical,Miss,unclaimed_regions,0.6767605633802817
+overlap_06daac30,Historical,Miss,visible_outputs,0.4300469483568075
+overlap_06daac30,Historical,Miss,low_emitted_confidence,0.2704225352112676
+overlap_06daac30,Historical,No joint coverage,distance_to_cutoff,0.5494223363286265
+overlap_06daac30,Historical,No joint coverage,state_entropy,0.7766367137355584
+overlap_06daac30,Historical,No joint coverage,unclaimed_regions,0.788831835686778
+overlap_06daac30,Historical,No joint coverage,visible_outputs,0.40917843388960207
+overlap_06daac30,Historical,No joint coverage,low_emitted_confidence,0.3632862644415918
+overlap_06daac30,Historical,Joint error,distance_to_cutoff,0.7244897959183674
+overlap_06daac30,Historical,Joint error,state_entropy,0.8231292517006803
+overlap_06daac30,Historical,Joint error,unclaimed_regions,0.7687074829931972
+overlap_06daac30,Historical,Joint error,visible_outputs,0.5867346938775511
+overlap_06daac30,Historical,Joint error,low_emitted_confidence,0.8537414965986394
+overlap_06daac30,Historical,Other person,distance_to_cutoff,0.6836993243243243
+overlap_06daac30,Historical,Other person,state_entropy,0.6929898648648649
+overlap_06daac30,Historical,Other person,unclaimed_regions,0.6085304054054054
+overlap_06daac30,Historical,Other person,visible_outputs,0.4622043918918919
+overlap_06daac30,Historical,Other person,low_emitted_confidence,0.6465371621621622
+overlap_0a998896,Historical,All flags,distance_to_cutoff,0.4246153846153846
+overlap_0a998896,Historical,All flags,state_entropy,0.6661538461538462
+overlap_0a998896,Historical,All flags,unclaimed_regions,0.5115384615384615
+overlap_0a998896,Historical,All flags,visible_outputs,0.7017948717948718
+overlap_0a998896,Historical,All flags,low_emitted_confidence,0.6466666666666666
+overlap_0a998896,Historical,Miss,distance_to_cutoff,0.4721549636803874
+overlap_0a998896,Historical,Miss,state_entropy,0.4887005649717514
+overlap_0a998896,Historical,Miss,unclaimed_regions,0.44552058111380144
+overlap_0a998896,Historical,Miss,visible_outputs,0.4927360774818402
+overlap_0a998896,Historical,Miss,low_emitted_confidence,0.463680387409201
+overlap_0a998896,Historical,No joint coverage,distance_to_cutoff,0.3373493975903614
+overlap_0a998896,Historical,No joint coverage,state_entropy,0.46251673360107093
+overlap_0a998896,Historical,No joint coverage,unclaimed_regions,0.4380856760374833
+overlap_0a998896,Historical,No joint coverage,visible_outputs,0.46586345381526106
+overlap_0a998896,Historical,No joint coverage,low_emitted_confidence,0.3668005354752343
+overlap_0a998896,Historical,Joint error,distance_to_cutoff,0.6945054945054945
+overlap_0a998896,Historical,Joint error,state_entropy,0.6615384615384615
+overlap_0a998896,Historical,Joint error,unclaimed_regions,0.5516483516483517
+overlap_0a998896,Historical,Joint error,visible_outputs,0.5983516483516483
+overlap_0a998896,Historical,Joint error,low_emitted_confidence,0.7538461538461538
+overlap_0e04f06e,Historical,All flags,distance_to_cutoff,0.5201550387596899
+overlap_0e04f06e,Historical,All flags,state_entropy,0.7062015503875969
+overlap_0e04f06e,Historical,All flags,unclaimed_regions,0.6155038759689923
+overlap_0e04f06e,Historical,All flags,visible_outputs,0.6941860465116279
+overlap_0e04f06e,Historical,All flags,low_emitted_confidence,0.7511627906976744
+overlap_0e04f06e,Historical,Miss,distance_to_cutoff,0.5774891774891775
+overlap_0e04f06e,Historical,Miss,state_entropy,0.6095238095238096
+overlap_0e04f06e,Historical,Miss,unclaimed_regions,0.5800865800865801
+overlap_0e04f06e,Historical,Miss,visible_outputs,0.45064935064935063
+overlap_0e04f06e,Historical,Miss,low_emitted_confidence,0.47316017316017317
+overlap_0e04f06e,Historical,No joint coverage,distance_to_cutoff,0.6398467432950191
+overlap_0e04f06e,Historical,No joint coverage,state_entropy,0.6772030651340997
+overlap_0e04f06e,Historical,No joint coverage,unclaimed_regions,0.6180555555555556
+overlap_0e04f06e,Historical,No joint coverage,visible_outputs,0.367816091954023
+overlap_0e04f06e,Historical,No joint coverage,low_emitted_confidence,0.47270114942528735
+overlap_0e04f06e,Historical,Joint error,distance_to_cutoff,0.4293924466338259
+overlap_0e04f06e,Historical,Joint error,state_entropy,0.36535303776683087
+overlap_0e04f06e,Historical,Joint error,unclaimed_regions,0.541871921182266
+overlap_0e04f06e,Historical,Joint error,visible_outputs,0.5640394088669951
+overlap_0e04f06e,Historical,Joint error,low_emitted_confidence,0.6215106732348111
+overlap_0e04f06e,Historical,Other person,distance_to_cutoff,0.33868092691622104
+overlap_0e04f06e,Historical,Other person,state_entropy,0.5062388591800356
+overlap_0e04f06e,Historical,Other person,unclaimed_regions,0.30280748663101603
+overlap_0e04f06e,Historical,Other person,visible_outputs,0.7667112299465241
+overlap_0e04f06e,Historical,Other person,low_emitted_confidence,0.5343137254901961
+overlap_181720d1,Historical,All flags,distance_to_cutoff,0.5253164556962026
+overlap_181720d1,Historical,All flags,state_entropy,0.6380897583429229
+overlap_181720d1,Historical,All flags,unclaimed_regions,0.6144994246260069
+overlap_181720d1,Historical,All flags,visible_outputs,0.38722669735327964
+overlap_181720d1,Historical,All flags,low_emitted_confidence,0.48849252013808975
+overlap_181720d1,Historical,Miss,distance_to_cutoff,0.48717948717948717
+overlap_181720d1,Historical,Miss,state_entropy,0.6440170940170941
+overlap_181720d1,Historical,Miss,unclaimed_regions,0.7239316239316239
+overlap_181720d1,Historical,Miss,visible_outputs,0.25384615384615383
+overlap_181720d1,Historical,Miss,low_emitted_confidence,0.3888888888888889
+overlap_181720d1,Historical,No joint coverage,distance_to_cutoff,0.5426470588235294
+overlap_181720d1,Historical,No joint coverage,state_entropy,0.8485294117647059
+overlap_181720d1,Historical,No joint coverage,unclaimed_regions,0.8849264705882353
+overlap_181720d1,Historical,No joint coverage,visible_outputs,0.17683823529411766
+overlap_181720d1,Historical,No joint coverage,low_emitted_confidence,0.18161764705882352
+overlap_181720d1,Historical,Joint error,distance_to_cutoff,0.7041666666666667
+overlap_181720d1,Historical,Joint error,state_entropy,0.4
+overlap_181720d1,Historical,Joint error,unclaimed_regions,0.13645833333333332
+overlap_181720d1,Historical,Joint error,visible_outputs,0.7885416666666667
+overlap_181720d1,Historical,Joint error,low_emitted_confidence,0.7354166666666667
+overlap_19eddbba,Historical,All flags,distance_to_cutoff,0.7042105263157895
+overlap_19eddbba,Historical,All flags,state_entropy,0.8978947368421053
+overlap_19eddbba,Historical,All flags,unclaimed_regions,0.6047368421052631
+overlap_19eddbba,Historical,All flags,visible_outputs,0.4589473684210526
+overlap_19eddbba,Historical,All flags,low_emitted_confidence,0.6931578947368421
+overlap_19eddbba,Historical,Miss,distance_to_cutoff,0.7808080808080808
+overlap_19eddbba,Historical,Miss,state_entropy,0.804040404040404
+overlap_19eddbba,Historical,Miss,unclaimed_regions,0.8227272727272728
+overlap_19eddbba,Historical,Miss,visible_outputs,0.29393939393939394
+overlap_19eddbba,Historical,Miss,low_emitted_confidence,0.6161616161616161
+overlap_19eddbba,Historical,No joint coverage,distance_to_cutoff,0.729381443298969
+overlap_19eddbba,Historical,No joint coverage,state_entropy,0.7860824742268041
+overlap_19eddbba,Historical,No joint coverage,unclaimed_regions,0.7087628865979382
+overlap_19eddbba,Historical,No joint coverage,visible_outputs,0.5927835051546392
+overlap_19eddbba,Historical,No joint coverage,low_emitted_confidence,0.8685567010309279
+overlap_19eddbba,Historical,Other person,distance_to_cutoff,0.3901098901098901
+overlap_19eddbba,Historical,Other person,state_entropy,0.9428571428571428
+overlap_19eddbba,Historical,Other person,unclaimed_regions,0.4868131868131868
+overlap_19eddbba,Historical,Other person,visible_outputs,0.5989010989010989
+overlap_19eddbba,Historical,Other person,low_emitted_confidence,0.4989010989010989
+overlap_1a79626d,Historical,All flags,distance_to_cutoff,0.7705882352941177
+overlap_1a79626d,Historical,All flags,state_entropy,0.5367647058823529
+overlap_1a79626d,Historical,All flags,unclaimed_regions,0.7481617647058824
+overlap_1a79626d,Historical,All flags,visible_outputs,0.5411764705882353
+overlap_1a79626d,Historical,All flags,low_emitted_confidence,0.8213235294117647
+overlap_1a79626d,Historical,Miss,distance_to_cutoff,0.5045592705167173
+overlap_1a79626d,Historical,Miss,state_entropy,0.3282674772036474
+overlap_1a79626d,Historical,Miss,unclaimed_regions,0.7241641337386018
+overlap_1a79626d,Historical,Miss,visible_outputs,0.5372340425531915
+overlap_1a79626d,Historical,Miss,low_emitted_confidence,0.5638297872340425
+overlap_1a79626d,Historical,No joint coverage,distance_to_cutoff,0.4614035087719298
+overlap_1a79626d,Historical,No joint coverage,state_entropy,0.356140350877193
+overlap_1a79626d,Historical,No joint coverage,unclaimed_regions,0.7771929824561403
+overlap_1a79626d,Historical,No joint coverage,visible_outputs,0.5368421052631579
+overlap_1a79626d,Historical,No joint coverage,low_emitted_confidence,0.5175438596491229
+overlap_1a79626d,Historical,Other person,distance_to_cutoff,0.4614035087719298
+overlap_1a79626d,Historical,Other person,state_entropy,0.356140350877193
+overlap_1a79626d,Historical,Other person,unclaimed_regions,0.7771929824561403
+overlap_1a79626d,Historical,Other person,visible_outputs,0.5368421052631579
+overlap_1a79626d,Historical,Other person,low_emitted_confidence,0.5175438596491229
+overlap_1bcbc5b5,Historical,All flags,distance_to_cutoff,0.45822890559732665
+overlap_1bcbc5b5,Historical,All flags,state_entropy,0.9415204678362573
+overlap_1bcbc5b5,Historical,All flags,unclaimed_regions,0.8909774436090225
+overlap_1bcbc5b5,Historical,All flags,visible_outputs,0.5
+overlap_1bcbc5b5,Historical,All flags,low_emitted_confidence,0.45822890559732665
+overlap_1bcbc5b5,Historical,Miss,distance_to_cutoff,0.5028089887640449
+overlap_1bcbc5b5,Historical,Miss,state_entropy,0.7528089887640449
+overlap_1bcbc5b5,Historical,Miss,unclaimed_regions,0.8089887640449438
+overlap_1bcbc5b5,Historical,Miss,visible_outputs,0.5
+overlap_1bcbc5b5,Historical,Miss,low_emitted_confidence,0.5028089887640449
+overlap_266e4408,Historical,Miss,distance_to_cutoff,0.8872549019607843
+overlap_266e4408,Historical,Miss,state_entropy,0.9845938375350141
+overlap_266e4408,Historical,Miss,unclaimed_regions,0.9331232492997199
+overlap_266e4408,Historical,Miss,visible_outputs,0.05392156862745098
+overlap_266e4408,Historical,Miss,low_emitted_confidence,0.3627450980392157
+overlap_266e4408,Historical,No joint coverage,distance_to_cutoff,0.8779411764705882
+overlap_266e4408,Historical,No joint coverage,state_entropy,0.9764705882352941
+overlap_266e4408,Historical,No joint coverage,unclaimed_regions,0.9709558823529412
+overlap_266e4408,Historical,No joint coverage,visible_outputs,0.02389705882352941
+overlap_266e4408,Historical,No joint coverage,low_emitted_confidence,0.32132352941176473
+overlap_266e4408,Historical,Joint error,distance_to_cutoff,0.6877192982456141
+overlap_266e4408,Historical,Joint error,state_entropy,0.756140350877193
+overlap_266e4408,Historical,Joint error,unclaimed_regions,0.6973684210526315
+overlap_266e4408,Historical,Joint error,visible_outputs,0.43859649122807015
+overlap_266e4408,Historical,Joint error,low_emitted_confidence,0.6333333333333333
+overlap_266e4408,Historical,Other person,distance_to_cutoff,0.2192156862745098
+overlap_266e4408,Historical,Other person,state_entropy,0.4717647058823529
+overlap_266e4408,Historical,Other person,unclaimed_regions,0.515686274509804
+overlap_266e4408,Historical,Other person,visible_outputs,0.5329411764705883
+overlap_266e4408,Historical,Other person,low_emitted_confidence,0.23921568627450981
+overlap_28f3f16e,Historical,All flags,distance_to_cutoff,0.5725524475524476
+overlap_28f3f16e,Historical,All flags,state_entropy,0.35926573426573427
+overlap_28f3f16e,Historical,All flags,unclaimed_regions,0.4361888111888112
+overlap_28f3f16e,Historical,All flags,visible_outputs,0.8430944055944056
+overlap_28f3f16e,Historical,All flags,low_emitted_confidence,0.8732517482517482
+overlap_28f3f16e,Historical,Miss,distance_to_cutoff,0.6152073732718893
+overlap_28f3f16e,Historical,Miss,state_entropy,0.3152073732718894
+overlap_28f3f16e,Historical,Miss,unclaimed_regions,0.534331797235023
+overlap_28f3f16e,Historical,Miss,visible_outputs,0.6811059907834102
+overlap_28f3f16e,Historical,Miss,low_emitted_confidence,0.6216589861751152
+overlap_28f3f16e,Historical,No joint coverage,distance_to_cutoff,0.6210653753026635
+overlap_28f3f16e,Historical,No joint coverage,state_entropy,0.4354317998385795
+overlap_28f3f16e,Historical,No joint coverage,unclaimed_regions,0.5996771589991929
+overlap_28f3f16e,Historical,No joint coverage,visible_outputs,0.5355125100887813
+overlap_28f3f16e,Historical,No joint coverage,low_emitted_confidence,0.5219935431799838
+overlap_28f3f16e,Historical,Joint error,distance_to_cutoff,0.3617283950617284
+overlap_28f3f16e,Historical,Joint error,state_entropy,0.2660493827160494
+overlap_28f3f16e,Historical,Joint error,unclaimed_regions,0.3691358024691358
+overlap_28f3f16e,Historical,Joint error,visible_outputs,0.716358024691358
+overlap_28f3f16e,Historical,Joint error,low_emitted_confidence,0.5802469135802469
+overlap_28f3f16e,Historical,Other person,distance_to_cutoff,0.27380952380952384
+overlap_28f3f16e,Historical,Other person,state_entropy,0.0742296918767507
+overlap_28f3f16e,Historical,Other person,unclaimed_regions,0.2552521008403361
+overlap_28f3f16e,Historical,Other person,visible_outputs,0.8739495798319328
+overlap_28f3f16e,Historical,Other person,low_emitted_confidence,0.5798319327731093
+overlap_2d1351ab,Historical,All flags,distance_to_cutoff,0.6017736486486487
+overlap_2d1351ab,Historical,All flags,state_entropy,0.5422297297297297
+overlap_2d1351ab,Historical,All flags,unclaimed_regions,0.5772804054054054
+overlap_2d1351ab,Historical,All flags,visible_outputs,0.5625
+overlap_2d1351ab,Historical,All flags,low_emitted_confidence,0.5092905405405406
+overlap_2d1351ab,Historical,Miss,distance_to_cutoff,0.7137129109863672
+overlap_2d1351ab,Historical,Miss,state_entropy,0.7197273456295108
+overlap_2d1351ab,Historical,Miss,unclaimed_regions,0.6820368885324779
+overlap_2d1351ab,Historical,Miss,visible_outputs,0.30433039294306335
+overlap_2d1351ab,Historical,Miss,low_emitted_confidence,0.4057738572574178
+overlap_2d1351ab,Historical,No joint coverage,distance_to_cutoff,0.5981617647058823
+overlap_2d1351ab,Historical,No joint coverage,state_entropy,0.6808823529411765
+overlap_2d1351ab,Historical,No joint coverage,unclaimed_regions,0.7617647058823529
+overlap_2d1351ab,Historical,No joint coverage,visible_outputs,0.30808823529411766
+overlap_2d1351ab,Historical,No joint coverage,low_emitted_confidence,0.37058823529411766
+overlap_2d1351ab,Historical,Joint error,distance_to_cutoff,0.36231884057971014
+overlap_2d1351ab,Historical,Joint error,state_entropy,0.42995169082125606
+overlap_2d1351ab,Historical,Joint error,unclaimed_regions,0.4601449275362319
+overlap_2d1351ab,Historical,Joint error,visible_outputs,0.6739130434782609
+overlap_2d1351ab,Historical,Joint error,low_emitted_confidence,0.5954106280193237
+overlap_2d1351ab,Historical,Other person,distance_to_cutoff,0.5977011494252874
+overlap_2d1351ab,Historical,Other person,state_entropy,0.3842364532019704
+overlap_2d1351ab,Historical,Other person,unclaimed_regions,0.5250410509031199
+overlap_2d1351ab,Historical,Other person,visible_outputs,0.4909688013136289
+overlap_2d1351ab,Historical,Other person,low_emitted_confidence,0.3949096880131363
+overlap_32569ce4,Historical,All flags,distance_to_cutoff,0.6708333333333333
+overlap_32569ce4,Historical,All flags,state_entropy,0.6285714285714286
+overlap_32569ce4,Historical,All flags,unclaimed_regions,0.36041666666666666
+overlap_32569ce4,Historical,All flags,visible_outputs,0.9285714285714286
+overlap_32569ce4,Historical,All flags,low_emitted_confidence,0.9547619047619048
+overlap_32569ce4,Historical,Miss,distance_to_cutoff,0.7040816326530612
+overlap_32569ce4,Historical,Miss,state_entropy,0.9455782312925171
+overlap_32569ce4,Historical,Miss,unclaimed_regions,0.6326530612244898
+overlap_32569ce4,Historical,Miss,visible_outputs,0.5799319727891157
+overlap_32569ce4,Historical,Miss,low_emitted_confidence,0.891156462585034
+overlap_32569ce4,Historical,Joint error,distance_to_cutoff,0.6237113402061856
+overlap_32569ce4,Historical,Joint error,state_entropy,0.8144329896907216
+overlap_32569ce4,Historical,Joint error,unclaimed_regions,0.452319587628866
+overlap_32569ce4,Historical,Joint error,visible_outputs,0.7976804123711341
+overlap_32569ce4,Historical,Joint error,low_emitted_confidence,0.8711340206185567
+overlap_3e2504d6,Historical,All flags,distance_to_cutoff,0.5213903743315508
+overlap_3e2504d6,Historical,All flags,state_entropy,0.33377896613190733
+overlap_3e2504d6,Historical,All flags,unclaimed_regions,0.7118983957219251
+overlap_3e2504d6,Historical,All flags,visible_outputs,0.6568627450980392
+overlap_3e2504d6,Historical,All flags,low_emitted_confidence,0.8204099821746881
+overlap_3e2504d6,Historical,Miss,distance_to_cutoff,0.44594594594594594
+overlap_3e2504d6,Historical,Miss,state_entropy,0.32052364864864863
+overlap_3e2504d6,Historical,Miss,unclaimed_regions,0.7768158783783784
+overlap_3e2504d6,Historical,Miss,visible_outputs,0.6097972972972973
+overlap_3e2504d6,Historical,Miss,low_emitted_confidence,0.7233952702702703
+overlap_3e2504d6,Historical,No joint coverage,distance_to_cutoff,0.5203463203463203
+overlap_3e2504d6,Historical,No joint coverage,state_entropy,0.6523809523809524
+overlap_3e2504d6,Historical,No joint coverage,unclaimed_regions,0.8634199134199134
+overlap_3e2504d6,Historical,No joint coverage,visible_outputs,0.41125541125541126
+overlap_3e2504d6,Historical,No joint coverage,low_emitted_confidence,0.5307359307359307
+overlap_3e2504d6,Historical,Other person,distance_to_cutoff,0.2088235294117647
+overlap_3e2504d6,Historical,Other person,state_entropy,0.17941176470588235
+overlap_3e2504d6,Historical,Other person,unclaimed_regions,0.5977941176470588
+overlap_3e2504d6,Historical,Other person,visible_outputs,0.7705882352941177
+overlap_3e2504d6,Historical,Other person,low_emitted_confidence,0.6860294117647059
+overlap_3e51b39b,Historical,All flags,distance_to_cutoff,0.8144654088050315
+overlap_3e51b39b,Historical,All flags,state_entropy,0.6332547169811321
+overlap_3e51b39b,Historical,All flags,unclaimed_regions,0.820558176100629
+overlap_3e51b39b,Historical,All flags,visible_outputs,0.3113207547169811
+overlap_3e51b39b,Historical,All flags,low_emitted_confidence,0.6139937106918238
+overlap_3e51b39b,Historical,Miss,distance_to_cutoff,0.79585326953748
+overlap_3e51b39b,Historical,Miss,state_entropy,0.6782296650717703
+overlap_3e51b39b,Historical,Miss,unclaimed_regions,0.817384370015949
+overlap_3e51b39b,Historical,Miss,visible_outputs,0.2727272727272727
+overlap_3e51b39b,Historical,Miss,low_emitted_confidence,0.5590111642743222
+overlap_3e51b39b,Historical,No joint coverage,distance_to_cutoff,0.6869047619047619
+overlap_3e51b39b,Historical,No joint coverage,state_entropy,0.5392857142857143
+overlap_3e51b39b,Historical,No joint coverage,unclaimed_regions,0.7041666666666667
+overlap_3e51b39b,Historical,No joint coverage,visible_outputs,0.38571428571428573
+overlap_3e51b39b,Historical,No joint coverage,low_emitted_confidence,0.5446428571428571
+overlap_3e51b39b,Historical,Joint error,distance_to_cutoff,0.8130699088145896
+overlap_3e51b39b,Historical,Joint error,state_entropy,0.6519756838905775
+overlap_3e51b39b,Historical,Joint error,unclaimed_regions,0.7370820668693009
+overlap_3e51b39b,Historical,Joint error,visible_outputs,0.3829787234042553
+overlap_3e51b39b,Historical,Joint error,low_emitted_confidence,0.7386018237082067
+overlap_3f980849,Historical,Joint error,distance_to_cutoff,0.211340206185567
+overlap_3f980849,Historical,Joint error,state_entropy,0.23711340206185566
+overlap_3f980849,Historical,Joint error,unclaimed_regions,0.5154639175257731
+overlap_3f980849,Historical,Joint error,visible_outputs,0.5
+overlap_3f980849,Historical,Joint error,low_emitted_confidence,0.211340206185567
+overlap_3f980849,Historical,Other person,distance_to_cutoff,0.45564516129032256
+overlap_3f980849,Historical,Other person,state_entropy,0.3655913978494624
+overlap_3f980849,Historical,Other person,unclaimed_regions,0.3057795698924731
+overlap_3f980849,Historical,Other person,visible_outputs,0.5
+overlap_3f980849,Historical,Other person,low_emitted_confidence,0.45564516129032256
+overlap_50f5be01,Historical,All flags,distance_to_cutoff,0.7373696872493986
+overlap_50f5be01,Historical,All flags,state_entropy,0.7125100240577386
+overlap_50f5be01,Historical,All flags,unclaimed_regions,0.6796311146752205
+overlap_50f5be01,Historical,All flags,visible_outputs,0.25862068965517243
+overlap_50f5be01,Historical,All flags,low_emitted_confidence,0.37048917401764236
+overlap_50f5be01,Historical,Miss,distance_to_cutoff,0.8852631578947369
+overlap_50f5be01,Historical,Miss,state_entropy,0.9057894736842105
+overlap_50f5be01,Historical,Miss,unclaimed_regions,0.9489473684210527
+overlap_50f5be01,Historical,Miss,visible_outputs,0.06631578947368422
+overlap_50f5be01,Historical,Miss,low_emitted_confidence,0.12052631578947369
+overlap_50f5be01,Historical,No joint coverage,distance_to_cutoff,0.915273132664437
+overlap_50f5be01,Historical,No joint coverage,state_entropy,0.9035674470457079
+overlap_50f5be01,Historical,No joint coverage,unclaimed_regions,0.9127647714604237
+overlap_50f5be01,Historical,No joint coverage,visible_outputs,0.10869565217391304
+overlap_50f5be01,Historical,No joint coverage,low_emitted_confidence,0.3071348940914158
+overlap_51c4c7df,Historical,All flags,distance_to_cutoff,0.7824302134646962
+overlap_51c4c7df,Historical,All flags,state_entropy,0.8711001642036125
+overlap_51c4c7df,Historical,All flags,unclaimed_regions,0.833743842364532
+overlap_51c4c7df,Historical,All flags,visible_outputs,0.2914614121510673
+overlap_51c4c7df,Historical,All flags,low_emitted_confidence,0.6116584564860427
+overlap_51c4c7df,Historical,Miss,distance_to_cutoff,0.5690448791714614
+overlap_51c4c7df,Historical,Miss,state_entropy,0.7347525891829689
+overlap_51c4c7df,Historical,Miss,unclaimed_regions,0.8944188722669736
+overlap_51c4c7df,Historical,Miss,visible_outputs,0.18814729574223246
+overlap_51c4c7df,Historical,Miss,low_emitted_confidence,0.4039125431530495
+overlap_51c4c7df,Historical,No joint coverage,distance_to_cutoff,0.5635451505016722
+overlap_51c4c7df,Historical,No joint coverage,state_entropy,0.754180602006689
+overlap_51c4c7df,Historical,No joint coverage,unclaimed_regions,0.867335562987737
+overlap_51c4c7df,Historical,No joint coverage,visible_outputs,0.205685618729097
+overlap_51c4c7df,Historical,No joint coverage,low_emitted_confidence,0.4136008918617614
+overlap_51c4c7df,Historical,Joint error,distance_to_cutoff,0.7963525835866262
+overlap_51c4c7df,Historical,Joint error,state_entropy,0.5714285714285714
+overlap_51c4c7df,Historical,Joint error,unclaimed_regions,0.13601823708206687
+overlap_51c4c7df,Historical,Joint error,visible_outputs,0.8829787234042553
+overlap_51c4c7df,Historical,Joint error,low_emitted_confidence,0.9012158054711246
+overlap_51c4c7df,Historical,Other person,distance_to_cutoff,0.6921470342522974
+overlap_51c4c7df,Historical,Other person,state_entropy,0.5739348370927319
+overlap_51c4c7df,Historical,Other person,unclaimed_regions,0.6844193817878028
+overlap_51c4c7df,Historical,Other person,visible_outputs,0.4448621553884712
+overlap_51c4c7df,Historical,Other person,low_emitted_confidence,0.7898913951545531
+overlap_63eb502a,Historical,All flags,distance_to_cutoff,0.4725585149313963
+overlap_63eb502a,Historical,All flags,state_entropy,0.21872477804681195
+overlap_63eb502a,Historical,All flags,unclaimed_regions,0.35008071025020177
+overlap_63eb502a,Historical,All flags,visible_outputs,0.8369652945924132
+overlap_63eb502a,Historical,All flags,low_emitted_confidence,0.6388216303470541
+overlap_63eb502a,Historical,Miss,distance_to_cutoff,0.47411764705882353
+overlap_63eb502a,Historical,Miss,state_entropy,0.25176470588235295
+overlap_63eb502a,Historical,Miss,unclaimed_regions,0.33156862745098037
+overlap_63eb502a,Historical,Miss,visible_outputs,0.7533333333333333
+overlap_63eb502a,Historical,Miss,low_emitted_confidence,0.5705882352941176
+overlap_63eb502a,Historical,No joint coverage,distance_to_cutoff,0.4446883230904302
+overlap_63eb502a,Historical,No joint coverage,state_entropy,0.30114135206321335
+overlap_63eb502a,Historical,No joint coverage,unclaimed_regions,0.478270412642669
+overlap_63eb502a,Historical,No joint coverage,visible_outputs,0.6360842844600527
+overlap_63eb502a,Historical,No joint coverage,low_emitted_confidence,0.4569798068481124
+overlap_63eb502a,Historical,Joint error,distance_to_cutoff,0.4953970080552359
+overlap_63eb502a,Historical,Joint error,state_entropy,0.34925201380897586
+overlap_63eb502a,Historical,Joint error,unclaimed_regions,0.2911392405063291
+overlap_63eb502a,Historical,Joint error,visible_outputs,0.7658227848101266
+overlap_63eb502a,Historical,Joint error,low_emitted_confidence,0.6967779056386652
+overlap_63eb502a,Historical,Other person,distance_to_cutoff,0.46842105263157896
+overlap_63eb502a,Historical,Other person,state_entropy,0.44
+overlap_63eb502a,Historical,Other person,unclaimed_regions,0.36
+overlap_63eb502a,Historical,Other person,visible_outputs,0.7763157894736842
+overlap_63eb502a,Historical,Other person,low_emitted_confidence,0.6926315789473684
+overlap_641e5f51,Historical,All flags,distance_to_cutoff,0.30220646178092986
+overlap_641e5f51,Historical,All flags,state_entropy,0.5941686367218282
+overlap_641e5f51,Historical,All flags,unclaimed_regions,0.3301812450748621
+overlap_641e5f51,Historical,All flags,visible_outputs,0.8209219858156028
+overlap_641e5f51,Historical,All flags,low_emitted_confidence,0.6930654058313632
+overlap_641e5f51,Historical,Miss,distance_to_cutoff,0.6854103343465046
+overlap_641e5f51,Historical,Miss,state_entropy,0.9498480243161094
+overlap_641e5f51,Historical,Miss,unclaimed_regions,0.8503039513677811
+overlap_641e5f51,Historical,Miss,visible_outputs,0.13069908814589665
+overlap_641e5f51,Historical,Miss,low_emitted_confidence,0.22644376899696048
+overlap_641e5f51,Historical,No joint coverage,distance_to_cutoff,0.6854103343465046
+overlap_641e5f51,Historical,No joint coverage,state_entropy,0.9498480243161094
+overlap_641e5f51,Historical,No joint coverage,unclaimed_regions,0.8503039513677811
+overlap_641e5f51,Historical,No joint coverage,visible_outputs,0.13069908814589665
+overlap_641e5f51,Historical,No joint coverage,low_emitted_confidence,0.22644376899696048
+overlap_641e5f51,Historical,Joint error,distance_to_cutoff,0.7074829931972789
+overlap_641e5f51,Historical,Joint error,state_entropy,0.7244897959183674
+overlap_641e5f51,Historical,Joint error,unclaimed_regions,0.2942176870748299
+overlap_641e5f51,Historical,Joint error,visible_outputs,0.7295918367346939
+overlap_641e5f51,Historical,Joint error,low_emitted_confidence,0.891156462585034
+overlap_641e5f51,Historical,Other person,distance_to_cutoff,0.251984126984127
+overlap_641e5f51,Historical,Other person,state_entropy,0.44642857142857145
+overlap_641e5f51,Historical,Other person,unclaimed_regions,0.23789682539682538
+overlap_641e5f51,Historical,Other person,visible_outputs,0.9017857142857143
+overlap_641e5f51,Historical,Other person,low_emitted_confidence,0.7424603174603175
+overlap_6596dc4b,Historical,All flags,distance_to_cutoff,0.6488262910798122
+overlap_6596dc4b,Historical,All flags,state_entropy,0.755868544600939
+overlap_6596dc4b,Historical,All flags,unclaimed_regions,0.7309859154929578
+overlap_6596dc4b,Historical,All flags,visible_outputs,0.3427230046948357
+overlap_6596dc4b,Historical,All flags,low_emitted_confidence,0.6192488262910798
+overlap_6596dc4b,Historical,Miss,distance_to_cutoff,0.45447409733124017
+overlap_6596dc4b,Historical,Miss,state_entropy,0.46075353218210363
+overlap_6596dc4b,Historical,Miss,unclaimed_regions,0.6051805337519623
+overlap_6596dc4b,Historical,Miss,visible_outputs,0.38854003139717425
+overlap_6596dc4b,Historical,Miss,low_emitted_confidence,0.3685243328100471
+overlap_6596dc4b,Historical,No joint coverage,distance_to_cutoff,0.6341341341341341
+overlap_6596dc4b,Historical,No joint coverage,state_entropy,0.6731731731731732
+overlap_6596dc4b,Historical,No joint coverage,unclaimed_regions,0.8683683683683684
+overlap_6596dc4b,Historical,No joint coverage,visible_outputs,0.35835835835835833
+overlap_6596dc4b,Historical,No joint coverage,low_emitted_confidence,0.45095095095095095
+overlap_6596dc4b,Historical,Joint error,distance_to_cutoff,0.6272058823529412
+overlap_6596dc4b,Historical,Joint error,state_entropy,0.9117647058823529
+overlap_6596dc4b,Historical,Joint error,unclaimed_regions,0.7444852941176471
+overlap_6596dc4b,Historical,Joint error,visible_outputs,0.29558823529411765
+overlap_6596dc4b,Historical,Joint error,low_emitted_confidence,0.6948529411764706
+overlap_6596dc4b,Historical,Other person,distance_to_cutoff,0.7021822849807445
+overlap_6596dc4b,Historical,Other person,state_entropy,0.6097560975609756
+overlap_6596dc4b,Historical,Other person,unclaimed_regions,0.722400513478819
+overlap_6596dc4b,Historical,Other person,visible_outputs,0.44255455712451863
+overlap_6596dc4b,Historical,Other person,low_emitted_confidence,0.6046213093709885
+overlap_7df8b0fe,Historical,All flags,distance_to_cutoff,0.35768398268398266
+overlap_7df8b0fe,Historical,All flags,state_entropy,0.3658008658008658
+overlap_7df8b0fe,Historical,All flags,unclaimed_regions,0.24025974025974026
+overlap_7df8b0fe,Historical,All flags,visible_outputs,0.8436147186147186
+overlap_7df8b0fe,Historical,All flags,low_emitted_confidence,0.8076298701298701
+overlap_7df8b0fe,Historical,Miss,distance_to_cutoff,0.4866666666666667
+overlap_7df8b0fe,Historical,Miss,state_entropy,0.5276923076923077
+overlap_7df8b0fe,Historical,Miss,unclaimed_regions,0.6417948717948718
+overlap_7df8b0fe,Historical,Miss,visible_outputs,0.38974358974358975
+overlap_7df8b0fe,Historical,Miss,low_emitted_confidence,0.5135897435897436
+overlap_7df8b0fe,Historical,No joint coverage,distance_to_cutoff,0.5204081632653061
+overlap_7df8b0fe,Historical,No joint coverage,state_entropy,0.42857142857142855
+overlap_7df8b0fe,Historical,No joint coverage,unclaimed_regions,0.5697278911564626
+overlap_7df8b0fe,Historical,No joint coverage,visible_outputs,0.42346938775510207
+overlap_7df8b0fe,Historical,No joint coverage,low_emitted_confidence,0.5748299319727891
+overlap_7df8b0fe,Historical,Joint error,distance_to_cutoff,0.5979381443298969
+overlap_7df8b0fe,Historical,Joint error,state_entropy,0.6726804123711341
+overlap_7df8b0fe,Historical,Joint error,unclaimed_regions,0.5837628865979382
+overlap_7df8b0fe,Historical,Joint error,visible_outputs,0.5322164948453608
+overlap_7df8b0fe,Historical,Joint error,low_emitted_confidence,0.7190721649484536
+overlap_7df8b0fe,Historical,Other person,distance_to_cutoff,0.6421052631578947
+overlap_7df8b0fe,Historical,Other person,state_entropy,0.6666666666666666
+overlap_7df8b0fe,Historical,Other person,unclaimed_regions,0.2394736842105263
+overlap_7df8b0fe,Historical,Other person,visible_outputs,0.793859649122807
+overlap_7df8b0fe,Historical,Other person,low_emitted_confidence,0.8017543859649123
+overlap_7e5d96e1,Historical,All flags,distance_to_cutoff,0.5978354978354978
+overlap_7e5d96e1,Historical,All flags,state_entropy,0.6982683982683983
+overlap_7e5d96e1,Historical,All flags,unclaimed_regions,0.5803030303030303
+overlap_7e5d96e1,Historical,All flags,visible_outputs,0.3474025974025974
+overlap_7e5d96e1,Historical,All flags,low_emitted_confidence,0.42857142857142855
+overlap_7e5d96e1,Historical,Miss,distance_to_cutoff,0.4838455476753349
+overlap_7e5d96e1,Historical,Miss,state_entropy,0.6083530338849488
+overlap_7e5d96e1,Historical,Miss,unclaimed_regions,0.5935776201733649
+overlap_7e5d96e1,Historical,Miss,visible_outputs,0.3752955082742317
+overlap_7e5d96e1,Historical,Miss,low_emitted_confidence,0.322301024428684
+overlap_7e5d96e1,Historical,No joint coverage,distance_to_cutoff,0.6479500891265597
+overlap_7e5d96e1,Historical,No joint coverage,state_entropy,0.8074866310160428
+overlap_7e5d96e1,Historical,No joint coverage,unclaimed_regions,0.7152406417112299
+overlap_7e5d96e1,Historical,No joint coverage,visible_outputs,0.22415329768270945
+overlap_7e5d96e1,Historical,No joint coverage,low_emitted_confidence,0.30436720142602497
+overlap_7e5d96e1,Historical,Joint error,distance_to_cutoff,0.5040404040404041
+overlap_7e5d96e1,Historical,Joint error,state_entropy,0.4686868686868687
+overlap_7e5d96e1,Historical,Joint error,unclaimed_regions,0.5358585858585858
+overlap_7e5d96e1,Historical,Joint error,visible_outputs,0.5318181818181819
+overlap_7e5d96e1,Historical,Joint error,low_emitted_confidence,0.6727272727272727
+overlap_7e5d96e1,Historical,Other person,distance_to_cutoff,0.33653846153846156
+overlap_7e5d96e1,Historical,Other person,state_entropy,0.2062937062937063
+overlap_7e5d96e1,Historical,Other person,unclaimed_regions,0.3151223776223776
+overlap_7e5d96e1,Historical,Other person,visible_outputs,0.6726398601398601
+overlap_7e5d96e1,Historical,Other person,low_emitted_confidence,0.4256993006993007
+overlap_8232905f,Historical,All flags,distance_to_cutoff,0.6720430107526881
+overlap_8232905f,Historical,All flags,state_entropy,0.6061827956989247
+overlap_8232905f,Historical,All flags,unclaimed_regions,0.4737903225806452
+overlap_8232905f,Historical,All flags,visible_outputs,0.5423387096774194
+overlap_8232905f,Historical,All flags,low_emitted_confidence,0.8252688172043011
+overlap_949471bd,Historical,All flags,distance_to_cutoff,0.5086206896551724
+overlap_949471bd,Historical,All flags,state_entropy,0.31082375478927204
+overlap_949471bd,Historical,All flags,unclaimed_regions,0.31561302681992337
+overlap_949471bd,Historical,All flags,visible_outputs,0.8546455938697318
+overlap_949471bd,Historical,All flags,low_emitted_confidence,0.8596743295019157
+overlap_949471bd,Historical,Miss,distance_to_cutoff,0.5215686274509804
+overlap_949471bd,Historical,Miss,state_entropy,0.2447058823529412
+overlap_949471bd,Historical,Miss,unclaimed_regions,0.503921568627451
+overlap_949471bd,Historical,Miss,visible_outputs,0.5984313725490196
+overlap_949471bd,Historical,Miss,low_emitted_confidence,0.587843137254902
+overlap_949471bd,Historical,No joint coverage,distance_to_cutoff,0.6468531468531469
+overlap_949471bd,Historical,No joint coverage,state_entropy,0.31905594405594406
+overlap_949471bd,Historical,No joint coverage,unclaimed_regions,0.5017482517482518
+overlap_949471bd,Historical,No joint coverage,visible_outputs,0.7521853146853147
+overlap_949471bd,Historical,No joint coverage,low_emitted_confidence,0.6267482517482518
+overlap_949471bd,Historical,Other person,distance_to_cutoff,0.5788770053475936
+overlap_949471bd,Historical,Other person,state_entropy,0.5120320855614974
+overlap_949471bd,Historical,Other person,unclaimed_regions,0.28431372549019607
+overlap_949471bd,Historical,Other person,visible_outputs,0.8253119429590018
+overlap_949471bd,Historical,Other person,low_emitted_confidence,0.8547237076648841
+overlap_9689c787,Historical,All flags,distance_to_cutoff,0.30870279146141216
+overlap_9689c787,Historical,All flags,state_entropy,0.44170771756978655
+overlap_9689c787,Historical,All flags,unclaimed_regions,0.31403940886699505
+overlap_9689c787,Historical,All flags,visible_outputs,0.5599343185550082
+overlap_9689c787,Historical,All flags,low_emitted_confidence,0.3579638752052545
+overlap_9689c787,Historical,Miss,distance_to_cutoff,0.3469387755102041
+overlap_9689c787,Historical,Miss,state_entropy,0.5290423861852434
+overlap_9689c787,Historical,Miss,unclaimed_regions,0.6801412872841445
+overlap_9689c787,Historical,Miss,visible_outputs,0.5011773940345369
+overlap_9689c787,Historical,Miss,low_emitted_confidence,0.3469387755102041
+overlap_9689c787,Historical,No joint coverage,distance_to_cutoff,0.336078431372549
+overlap_9689c787,Historical,No joint coverage,state_entropy,0.5415686274509804
+overlap_9689c787,Historical,No joint coverage,unclaimed_regions,0.6817647058823529
+overlap_9689c787,Historical,No joint coverage,visible_outputs,0.5003921568627451
+overlap_9689c787,Historical,No joint coverage,low_emitted_confidence,0.33450980392156865
+overlap_9689c787,Historical,Other person,distance_to_cutoff,0.23209876543209876
+overlap_9689c787,Historical,Other person,state_entropy,0.42345679012345677
+overlap_9689c787,Historical,Other person,unclaimed_regions,0.2978395061728395
+overlap_9689c787,Historical,Other person,visible_outputs,0.6
+overlap_9689c787,Historical,Other person,low_emitted_confidence,0.2975308641975309
+overlap_986219da,Historical,All flags,distance_to_cutoff,0.6617886178861788
+overlap_986219da,Historical,All flags,state_entropy,0.733739837398374
+overlap_986219da,Historical,All flags,unclaimed_regions,0.6154471544715447
+overlap_986219da,Historical,All flags,visible_outputs,0.3699186991869919
+overlap_986219da,Historical,All flags,low_emitted_confidence,0.48089430894308943
+overlap_986219da,Historical,Miss,distance_to_cutoff,0.7079402515723271
+overlap_986219da,Historical,Miss,state_entropy,0.7806603773584906
+overlap_986219da,Historical,Miss,unclaimed_regions,0.6713836477987422
+overlap_986219da,Historical,Miss,visible_outputs,0.3199685534591195
+overlap_986219da,Historical,Miss,low_emitted_confidence,0.46422955974842767
+overlap_986219da,Historical,No joint coverage,distance_to_cutoff,0.5281385281385281
+overlap_986219da,Historical,No joint coverage,state_entropy,0.6531385281385281
+overlap_986219da,Historical,No joint coverage,unclaimed_regions,0.48024891774891776
+overlap_986219da,Historical,No joint coverage,visible_outputs,0.48538961038961037
+overlap_986219da,Historical,No joint coverage,low_emitted_confidence,0.545995670995671
+overlap_986219da,Historical,Joint error,distance_to_cutoff,0.3866995073891626
+overlap_986219da,Historical,Joint error,state_entropy,0.3497536945812808
+overlap_986219da,Historical,Joint error,unclaimed_regions,0.40229885057471265
+overlap_986219da,Historical,Joint error,visible_outputs,0.632183908045977
+overlap_986219da,Historical,Joint error,low_emitted_confidence,0.5426929392446633
+overlap_986219da,Historical,Other person,distance_to_cutoff,0.8605442176870748
+overlap_986219da,Historical,Other person,state_entropy,0.6326530612244898
+overlap_986219da,Historical,Other person,unclaimed_regions,0.6394557823129252
+overlap_986219da,Historical,Other person,visible_outputs,0.6173469387755102
+overlap_986219da,Historical,Other person,low_emitted_confidence,0.9455782312925171
+overlap_a415b2c8,Historical,All flags,distance_to_cutoff,0.7204918032786886
+overlap_a415b2c8,Historical,All flags,state_entropy,0.6127049180327869
+overlap_a415b2c8,Historical,All flags,unclaimed_regions,0.4840163934426229
+overlap_a415b2c8,Historical,All flags,visible_outputs,0.5258196721311476
+overlap_a415b2c8,Historical,All flags,low_emitted_confidence,0.8680327868852459
+overlap_a415b2c8,Historical,Miss,distance_to_cutoff,0.5046029919447641
+overlap_a415b2c8,Historical,Miss,state_entropy,0.3383199079401611
+overlap_a415b2c8,Historical,Miss,unclaimed_regions,0.46029919447640966
+overlap_a415b2c8,Historical,Miss,visible_outputs,0.6406789413118527
+overlap_a415b2c8,Historical,Miss,low_emitted_confidence,0.667433831990794
+overlap_a415b2c8,Historical,No joint coverage,distance_to_cutoff,0.6080808080808081
+overlap_a415b2c8,Historical,No joint coverage,state_entropy,0.3686868686868687
+overlap_a415b2c8,Historical,No joint coverage,unclaimed_regions,0.3813131313131313
+overlap_a415b2c8,Historical,No joint coverage,visible_outputs,0.6015151515151516
+overlap_a415b2c8,Historical,No joint coverage,low_emitted_confidence,0.7111111111111111
+overlap_a415b2c8,Historical,Other person,distance_to_cutoff,0.6264957264957265
+overlap_a415b2c8,Historical,Other person,state_entropy,0.5957264957264957
+overlap_a415b2c8,Historical,Other person,unclaimed_regions,0.3764957264957265
+overlap_a415b2c8,Historical,Other person,visible_outputs,0.46987179487179487
+overlap_a415b2c8,Historical,Other person,low_emitted_confidence,0.711965811965812
+overlap_a88cd749,Historical,All flags,distance_to_cutoff,0.5228395061728395
+overlap_a88cd749,Historical,All flags,state_entropy,0.6876543209876543
+overlap_a88cd749,Historical,All flags,unclaimed_regions,0.32438271604938274
+overlap_a88cd749,Historical,All flags,visible_outputs,0.5814814814814815
+overlap_a88cd749,Historical,All flags,low_emitted_confidence,0.6314814814814815
+overlap_a88cd749,Historical,Miss,distance_to_cutoff,0.2856579984239559
+overlap_a88cd749,Historical,Miss,state_entropy,0.6997635933806147
+overlap_a88cd749,Historical,Miss,unclaimed_regions,0.4377462568951931
+overlap_a88cd749,Historical,Miss,visible_outputs,0.5051221434200157
+overlap_a88cd749,Historical,Miss,low_emitted_confidence,0.28289992119779356
+overlap_a88cd749,Historical,No joint coverage,distance_to_cutoff,0.13970588235294118
+overlap_a88cd749,Historical,No joint coverage,state_entropy,0.24044117647058824
+overlap_a88cd749,Historical,No joint coverage,unclaimed_regions,0.5488970588235295
+overlap_a88cd749,Historical,No joint coverage,visible_outputs,0.5411764705882353
+overlap_a88cd749,Historical,No joint coverage,low_emitted_confidence,0.19117647058823528
+overlap_a88cd749,Historical,Other person,distance_to_cutoff,0.3779342723004695
+overlap_a88cd749,Historical,Other person,state_entropy,0.5615023474178403
+overlap_a88cd749,Historical,Other person,unclaimed_regions,0.2528169014084507
+overlap_a88cd749,Historical,Other person,visible_outputs,0.6166666666666667
+overlap_a88cd749,Historical,Other person,low_emitted_confidence,0.5615023474178403
+overlap_ae530f8c,Historical,All flags,distance_to_cutoff,0.4103174603174603
+overlap_ae530f8c,Historical,All flags,state_entropy,0.6059523809523809
+overlap_ae530f8c,Historical,All flags,unclaimed_regions,0.3382936507936508
+overlap_ae530f8c,Historical,All flags,visible_outputs,0.9402777777777778
+overlap_ae530f8c,Historical,All flags,low_emitted_confidence,0.9202380952380952
+overlap_ae530f8c,Historical,Miss,distance_to_cutoff,0.49375
+overlap_ae530f8c,Historical,Miss,state_entropy,0.6166666666666667
+overlap_ae530f8c,Historical,Miss,unclaimed_regions,0.33229166666666665
+overlap_ae530f8c,Historical,Miss,visible_outputs,0.46145833333333336
+overlap_ae530f8c,Historical,Miss,low_emitted_confidence,0.49375
+overlap_ae530f8c,Historical,Other person,distance_to_cutoff,0.578021978021978
+overlap_ae530f8c,Historical,Other person,state_entropy,0.4956043956043956
+overlap_ae530f8c,Historical,Other person,unclaimed_regions,0.289010989010989
+overlap_ae530f8c,Historical,Other person,visible_outputs,0.676923076923077
+overlap_ae530f8c,Historical,Other person,low_emitted_confidence,0.7395604395604396
+overlap_ba4a538d,Historical,All flags,distance_to_cutoff,0.8116279069767441
+overlap_ba4a538d,Historical,All flags,state_entropy,0.7627906976744186
+overlap_ba4a538d,Historical,All flags,unclaimed_regions,0.8201550387596899
+overlap_ba4a538d,Historical,All flags,visible_outputs,0.38372093023255816
+overlap_ba4a538d,Historical,All flags,low_emitted_confidence,0.7046511627906977
+overlap_ba4a538d,Historical,Miss,distance_to_cutoff,0.7157177225340818
+overlap_ba4a538d,Historical,Miss,state_entropy,0.8011226944667201
+overlap_ba4a538d,Historical,Miss,unclaimed_regions,0.7227345629510826
+overlap_ba4a538d,Historical,Miss,visible_outputs,0.3644747393744988
+overlap_ba4a538d,Historical,Miss,low_emitted_confidence,0.591018444266239
+overlap_ba4a538d,Historical,No joint coverage,distance_to_cutoff,0.687843137254902
+overlap_ba4a538d,Historical,No joint coverage,state_entropy,0.7364705882352941
+overlap_ba4a538d,Historical,No joint coverage,unclaimed_regions,0.6964705882352941
+overlap_ba4a538d,Historical,No joint coverage,visible_outputs,0.35411764705882354
+overlap_ba4a538d,Historical,No joint coverage,low_emitted_confidence,0.5396078431372549
+overlap_ba4a538d,Historical,Joint error,distance_to_cutoff,0.4672970843183609
+overlap_ba4a538d,Historical,Joint error,state_entropy,0.4243498817966903
+overlap_ba4a538d,Historical,Joint error,unclaimed_regions,0.4698581560283688
+overlap_ba4a538d,Historical,Joint error,visible_outputs,0.6308116627265563
+overlap_ba4a538d,Historical,Joint error,low_emitted_confidence,0.6008668242710796
+overlap_ba4a538d,Historical,Other person,distance_to_cutoff,0.6254681647940075
+overlap_ba4a538d,Historical,Other person,state_entropy,0.5636704119850188
+overlap_ba4a538d,Historical,Other person,unclaimed_regions,0.5884831460674157
+overlap_ba4a538d,Historical,Other person,visible_outputs,0.6123595505617978
+overlap_ba4a538d,Historical,Other person,low_emitted_confidence,0.7200374531835206
+overlap_ba63c6f2,Historical,All flags,distance_to_cutoff,0.7770491803278688
+overlap_ba63c6f2,Historical,All flags,state_entropy,0.6881147540983606
+overlap_ba63c6f2,Historical,All flags,unclaimed_regions,0.5627049180327869
+overlap_ba63c6f2,Historical,All flags,visible_outputs,0.4745901639344262
+overlap_ba63c6f2,Historical,All flags,low_emitted_confidence,0.7532786885245901
+overlap_ba63c6f2,Historical,Miss,distance_to_cutoff,0.7057894736842105
+overlap_ba63c6f2,Historical,Miss,state_entropy,0.6357894736842106
+overlap_ba63c6f2,Historical,Miss,unclaimed_regions,0.6221052631578947
+overlap_ba63c6f2,Historical,Miss,visible_outputs,0.43973684210526315
+overlap_ba63c6f2,Historical,Miss,low_emitted_confidence,0.6510526315789473
+overlap_ba63c6f2,Historical,No joint coverage,distance_to_cutoff,0.5531400966183575
+overlap_ba63c6f2,Historical,No joint coverage,state_entropy,0.3272946859903382
+overlap_ba63c6f2,Historical,No joint coverage,unclaimed_regions,0.6908212560386473
+overlap_ba63c6f2,Historical,No joint coverage,visible_outputs,0.41606280193236717
+overlap_ba63c6f2,Historical,No joint coverage,low_emitted_confidence,0.39855072463768115
+overlap_ba63c6f2,Historical,Joint error,distance_to_cutoff,0.8
+overlap_ba63c6f2,Historical,Joint error,state_entropy,0.8203703703703704
+overlap_ba63c6f2,Historical,Joint error,unclaimed_regions,0.5839506172839506
+overlap_ba63c6f2,Historical,Joint error,visible_outputs,0.5120370370370371
+overlap_ba63c6f2,Historical,Joint error,low_emitted_confidence,0.8376543209876544
+overlap_ba63c6f2,Historical,Other person,distance_to_cutoff,0.7074829931972789
+overlap_ba63c6f2,Historical,Other person,state_entropy,0.6870748299319728
+overlap_ba63c6f2,Historical,Other person,unclaimed_regions,0.30952380952380953
+overlap_ba63c6f2,Historical,Other person,visible_outputs,0.5357142857142857
+overlap_ba63c6f2,Historical,Other person,low_emitted_confidence,0.7448979591836735
+overlap_c80bb3c2,Historical,All flags,distance_to_cutoff,0.7446808510638298
+overlap_c80bb3c2,Historical,All flags,state_entropy,0.7864460204885737
+overlap_c80bb3c2,Historical,All flags,unclaimed_regions,0.6392828999211978
+overlap_c80bb3c2,Historical,All flags,visible_outputs,0.43498817966903075
+overlap_c80bb3c2,Historical,All flags,low_emitted_confidence,0.522655634357762
+overlap_c80bb3c2,Historical,Miss,distance_to_cutoff,0.6679748822605965
+overlap_c80bb3c2,Historical,Miss,state_entropy,0.8021978021978022
+overlap_c80bb3c2,Historical,Miss,unclaimed_regions,0.6552197802197802
+overlap_c80bb3c2,Historical,Miss,visible_outputs,0.37127158555729983
+overlap_c80bb3c2,Historical,Miss,low_emitted_confidence,0.4362244897959184
+overlap_c80bb3c2,Historical,No joint coverage,distance_to_cutoff,0.8729166666666667
+overlap_c80bb3c2,Historical,No joint coverage,state_entropy,0.8041666666666667
+overlap_c80bb3c2,Historical,No joint coverage,unclaimed_regions,0.7302083333333333
+overlap_c80bb3c2,Historical,No joint coverage,visible_outputs,0.4791666666666667
+overlap_c80bb3c2,Historical,No joint coverage,low_emitted_confidence,0.6
+overlap_d6f71a6c,Historical,All flags,distance_to_cutoff,0.7802802802802803
+overlap_d6f71a6c,Historical,All flags,state_entropy,0.4269269269269269
+overlap_d6f71a6c,Historical,All flags,unclaimed_regions,0.7615115115115115
+overlap_d6f71a6c,Historical,All flags,visible_outputs,0.27702702702702703
+overlap_d6f71a6c,Historical,All flags,low_emitted_confidence,0.5380380380380381
+overlap_d6f71a6c,Historical,Miss,distance_to_cutoff,0.8777777777777778
+overlap_d6f71a6c,Historical,Miss,state_entropy,0.65
+overlap_d6f71a6c,Historical,Miss,unclaimed_regions,0.7162698412698413
+overlap_d6f71a6c,Historical,Miss,visible_outputs,0.20535714285714285
+overlap_d6f71a6c,Historical,Miss,low_emitted_confidence,0.5563492063492064
+overlap_d6f71a6c,Historical,No joint coverage,distance_to_cutoff,0.7041078305519898
+overlap_d6f71a6c,Historical,No joint coverage,state_entropy,0.5218228498074454
+overlap_d6f71a6c,Historical,No joint coverage,unclaimed_regions,0.5866495507060334
+overlap_d6f71a6c,Historical,No joint coverage,visible_outputs,0.40949935815147626
+overlap_d6f71a6c,Historical,No joint coverage,low_emitted_confidence,0.5853658536585366
+overlap_d6f71a6c,Historical,Joint error,distance_to_cutoff,0.25288831835686776
+overlap_d6f71a6c,Historical,Joint error,state_entropy,0.1803594351732991
+overlap_d6f71a6c,Historical,Joint error,unclaimed_regions,0.4605263157894737
+overlap_d6f71a6c,Historical,Joint error,visible_outputs,0.7012195121951219
+overlap_d6f71a6c,Historical,Joint error,low_emitted_confidence,0.48010269576379977
+overlap_d78cb925,Historical,All flags,distance_to_cutoff,0.5590500641848524
+overlap_d78cb925,Historical,All flags,state_entropy,0.831193838254172
+overlap_d78cb925,Historical,All flags,unclaimed_regions,0.4310012836970475
+overlap_d78cb925,Historical,All flags,visible_outputs,0.4797817715019255
+overlap_d78cb925,Historical,All flags,low_emitted_confidence,0.5706033376123235
+overlap_d78cb925,Historical,Other person,distance_to_cutoff,0.5462184873949579
+overlap_d78cb925,Historical,Other person,state_entropy,0.7976190476190477
+overlap_d78cb925,Historical,Other person,unclaimed_regions,0.39845938375350143
+overlap_d78cb925,Historical,Other person,visible_outputs,0.47654061624649857
+overlap_d78cb925,Historical,Other person,low_emitted_confidence,0.5574229691876751
+overlap_dd150f07,Historical,All flags,distance_to_cutoff,0.624777183600713
+overlap_dd150f07,Historical,All flags,state_entropy,0.6270053475935828
+overlap_dd150f07,Historical,All flags,unclaimed_regions,0.6274509803921569
+overlap_dd150f07,Historical,All flags,visible_outputs,0.9411764705882353
+overlap_dd150f07,Historical,All flags,low_emitted_confidence,0.9485294117647058
+overlap_dd150f07,Historical,Miss,distance_to_cutoff,0.5708333333333333
+overlap_dd150f07,Historical,Miss,state_entropy,0.25416666666666665
+overlap_dd150f07,Historical,Miss,unclaimed_regions,0.8635416666666667
+overlap_dd150f07,Historical,Miss,visible_outputs,0.778125
+overlap_dd150f07,Historical,Miss,low_emitted_confidence,0.671875
+overlap_dd150f07,Historical,No joint coverage,distance_to_cutoff,0.47164948453608246
+overlap_dd150f07,Historical,No joint coverage,state_entropy,0.2963917525773196
+overlap_dd150f07,Historical,No joint coverage,unclaimed_regions,0.8389175257731959
+overlap_dd150f07,Historical,No joint coverage,visible_outputs,0.770618556701031
+overlap_dd150f07,Historical,No joint coverage,low_emitted_confidence,0.6404639175257731
+overlap_dd150f07,Historical,Other person,distance_to_cutoff,0.6
+overlap_dd150f07,Historical,Other person,state_entropy,0.543859649122807
+overlap_dd150f07,Historical,Other person,unclaimed_regions,0.730701754385965
+overlap_dd150f07,Historical,Other person,visible_outputs,0.9026315789473685
+overlap_dd150f07,Historical,Other person,low_emitted_confidence,0.8964912280701754
+overlap_e56afee7,Historical,All flags,distance_to_cutoff,0.3777056277056277
+overlap_e56afee7,Historical,All flags,state_entropy,0.8755411255411255
+overlap_e56afee7,Historical,All flags,unclaimed_regions,0.42857142857142855
+overlap_e56afee7,Historical,All flags,visible_outputs,0.5
+overlap_e56afee7,Historical,All flags,low_emitted_confidence,0.3777056277056277
+overlap_e56afee7,Historical,Miss,distance_to_cutoff,0.3777056277056277
+overlap_e56afee7,Historical,Miss,state_entropy,0.8755411255411255
+overlap_e56afee7,Historical,Miss,unclaimed_regions,0.42857142857142855
+overlap_e56afee7,Historical,Miss,visible_outputs,0.5
+overlap_e56afee7,Historical,Miss,low_emitted_confidence,0.3777056277056277
+overlap_e56afee7,Historical,Other person,distance_to_cutoff,0.3673469387755102
+overlap_e56afee7,Historical,Other person,state_entropy,0.9183673469387755
+overlap_e56afee7,Historical,Other person,unclaimed_regions,0.5663265306122449
+overlap_e56afee7,Historical,Other person,visible_outputs,0.5
+overlap_e56afee7,Historical,Other person,low_emitted_confidence,0.3673469387755102
+overlap_e5705369,Historical,All flags,distance_to_cutoff,0.48154761904761906
+overlap_e5705369,Historical,All flags,state_entropy,0.7107142857142857
+overlap_e5705369,Historical,All flags,unclaimed_regions,0.6803571428571429
+overlap_e5705369,Historical,All flags,visible_outputs,0.5
+overlap_e5705369,Historical,All flags,low_emitted_confidence,0.5416666666666666
+overlap_e5705369,Historical,Miss,distance_to_cutoff,0.48154761904761906
+overlap_e5705369,Historical,Miss,state_entropy,0.7107142857142857
+overlap_e5705369,Historical,Miss,unclaimed_regions,0.6803571428571429
+overlap_e5705369,Historical,Miss,visible_outputs,0.5
+overlap_e5705369,Historical,Miss,low_emitted_confidence,0.5416666666666666
+overlap_e5705369,Historical,No joint coverage,distance_to_cutoff,0.75625
+overlap_e5705369,Historical,No joint coverage,state_entropy,0.8041666666666667
+overlap_e5705369,Historical,No joint coverage,unclaimed_regions,0.428125
+overlap_e5705369,Historical,No joint coverage,visible_outputs,0.5
+overlap_e5705369,Historical,No joint coverage,low_emitted_confidence,0.9291666666666667
+overlap_e5705369,Historical,Other person,distance_to_cutoff,0.48154761904761906
+overlap_e5705369,Historical,Other person,state_entropy,0.7107142857142857
+overlap_e5705369,Historical,Other person,unclaimed_regions,0.6803571428571429
+overlap_e5705369,Historical,Other person,visible_outputs,0.5
+overlap_e5705369,Historical,Other person,low_emitted_confidence,0.5416666666666666
+overlap_ece56a5e,Historical,All flags,distance_to_cutoff,0.31971830985915495
+overlap_ece56a5e,Historical,All flags,state_entropy,0.6192488262910798
+overlap_ece56a5e,Historical,All flags,unclaimed_regions,0.6706572769953052
+overlap_ece56a5e,Historical,All flags,visible_outputs,0.5
+overlap_ece56a5e,Historical,All flags,low_emitted_confidence,0.31971830985915495
+overlap_ece56a5e,Historical,Miss,distance_to_cutoff,0.3366858237547893
+overlap_ece56a5e,Historical,Miss,state_entropy,0.6412835249042146
+overlap_ece56a5e,Historical,Miss,unclaimed_regions,0.6623563218390804
+overlap_ece56a5e,Historical,Miss,visible_outputs,0.5
+overlap_ece56a5e,Historical,Miss,low_emitted_confidence,0.3366858237547893
+overlap_ece56a5e,Historical,No joint coverage,distance_to_cutoff,0.35097813578826237
+overlap_ece56a5e,Historical,No joint coverage,state_entropy,0.6881472957422324
+overlap_ece56a5e,Historical,No joint coverage,unclaimed_regions,0.6890103567318757
+overlap_ece56a5e,Historical,No joint coverage,visible_outputs,0.5
+overlap_ece56a5e,Historical,No joint coverage,low_emitted_confidence,0.35097813578826237
+overlap_ece56a5e,Historical,Other person,distance_to_cutoff,0.3802469135802469
+overlap_ece56a5e,Historical,Other person,state_entropy,0.7450617283950617
+overlap_ece56a5e,Historical,Other person,unclaimed_regions,0.7015432098765432
+overlap_ece56a5e,Historical,Other person,visible_outputs,0.5
+overlap_ece56a5e,Historical,Other person,low_emitted_confidence,0.3802469135802469
+overlap_efbbeebc,Historical,All flags,distance_to_cutoff,0.6569069069069069
+overlap_efbbeebc,Historical,All flags,state_entropy,0.48348348348348347
+overlap_efbbeebc,Historical,All flags,unclaimed_regions,0.5803303303303303
+overlap_efbbeebc,Historical,All flags,visible_outputs,0.5472972972972973
+overlap_efbbeebc,Historical,All flags,low_emitted_confidence,0.5525525525525525
+overlap_efbbeebc,Historical,Miss,distance_to_cutoff,0.6039170506912442
+overlap_efbbeebc,Historical,Miss,state_entropy,0.48110599078341015
+overlap_efbbeebc,Historical,Miss,unclaimed_regions,0.618663594470046
+overlap_efbbeebc,Historical,Miss,visible_outputs,0.4891705069124424
+overlap_efbbeebc,Historical,Miss,low_emitted_confidence,0.4737327188940092
+overlap_efbbeebc,Historical,No joint coverage,distance_to_cutoff,0.5061154598825832
+overlap_efbbeebc,Historical,No joint coverage,state_entropy,0.6996086105675147
+overlap_efbbeebc,Historical,No joint coverage,unclaimed_regions,0.8094422700587084
+overlap_efbbeebc,Historical,No joint coverage,visible_outputs,0.2744618395303327
+overlap_efbbeebc,Historical,No joint coverage,low_emitted_confidence,0.28033268101761255
+overlap_efbbeebc,Historical,Joint error,distance_to_cutoff,0.41156462585034015
+overlap_efbbeebc,Historical,Joint error,state_entropy,0.40816326530612246
+overlap_efbbeebc,Historical,Joint error,unclaimed_regions,0.4336734693877551
+overlap_efbbeebc,Historical,Joint error,visible_outputs,0.8010204081632653
+overlap_efbbeebc,Historical,Joint error,low_emitted_confidence,0.8027210884353742
+overlap_efbbeebc,Historical,Other person,distance_to_cutoff,0.8195876288659794
+overlap_efbbeebc,Historical,Other person,state_entropy,0.5541237113402062
+overlap_efbbeebc,Historical,Other person,unclaimed_regions,0.21005154639175258
+overlap_efbbeebc,Historical,Other person,visible_outputs,0.8556701030927835
+overlap_efbbeebc,Historical,Other person,low_emitted_confidence,0.9407216494845361
+overlap_efc0b60e,Historical,All flags,distance_to_cutoff,0.49293966623876767
+overlap_efc0b60e,Historical,All flags,state_entropy,0.4127086007702182
+overlap_efc0b60e,Historical,All flags,unclaimed_regions,0.48074454428754815
+overlap_efc0b60e,Historical,All flags,visible_outputs,0.5
+overlap_efc0b60e,Historical,All flags,low_emitted_confidence,0.49293966623876767
+overlap_efc0b60e,Historical,Miss,distance_to_cutoff,0.43308823529411766
+overlap_efc0b60e,Historical,Miss,state_entropy,0.42720588235294116
+overlap_efc0b60e,Historical,Miss,unclaimed_regions,0.4591911764705882
+overlap_efc0b60e,Historical,Miss,visible_outputs,0.5
+overlap_efc0b60e,Historical,Miss,low_emitted_confidence,0.43308823529411766
+overlap_efc0b60e,Historical,No joint coverage,distance_to_cutoff,0.43308823529411766
+overlap_efc0b60e,Historical,No joint coverage,state_entropy,0.42720588235294116
+overlap_efc0b60e,Historical,No joint coverage,unclaimed_regions,0.4591911764705882
+overlap_efc0b60e,Historical,No joint coverage,visible_outputs,0.5
+overlap_efc0b60e,Historical,No joint coverage,low_emitted_confidence,0.43308823529411766
+overlap_efc0b60e,Historical,Joint error,distance_to_cutoff,0.7346938775510204
+overlap_efc0b60e,Historical,Joint error,state_entropy,0.43537414965986393
+overlap_efc0b60e,Historical,Joint error,unclaimed_regions,0.5867346938775511
+overlap_efc0b60e,Historical,Joint error,visible_outputs,0.5
+overlap_efc0b60e,Historical,Joint error,low_emitted_confidence,0.7346938775510204
+overlap_efc0b60e,Historical,Other person,distance_to_cutoff,0.3267790262172285
+overlap_efc0b60e,Historical,Other person,state_entropy,0.35767790262172283
+overlap_efc0b60e,Historical,Other person,unclaimed_regions,0.3792134831460674
+overlap_efc0b60e,Historical,Other person,visible_outputs,0.5
+overlap_efc0b60e,Historical,Other person,low_emitted_confidence,0.3267790262172285
+overlap_f09f16f5,Historical,All flags,distance_to_cutoff,0.8681318681318682
+overlap_f09f16f5,Historical,All flags,state_entropy,0.8198587127158555
+overlap_f09f16f5,Historical,All flags,unclaimed_regions,0.8078885400313972
+overlap_f09f16f5,Historical,All flags,visible_outputs,0.3516483516483517
+overlap_f09f16f5,Historical,All flags,low_emitted_confidence,0.7125196232339089
+overlap_f09f16f5,Historical,Miss,distance_to_cutoff,0.6174242424242424
+overlap_f09f16f5,Historical,Miss,state_entropy,0.6590909090909091
+overlap_f09f16f5,Historical,Miss,unclaimed_regions,0.7521645021645021
+overlap_f09f16f5,Historical,Miss,visible_outputs,0.28084415584415584
+overlap_f09f16f5,Historical,Miss,low_emitted_confidence,0.33685064935064934
+overlap_f09f16f5,Historical,No joint coverage,distance_to_cutoff,0.6370967741935484
+overlap_f09f16f5,Historical,No joint coverage,state_entropy,0.7271505376344086
+overlap_f09f16f5,Historical,No joint coverage,unclaimed_regions,0.7298387096774194
+overlap_f09f16f5,Historical,No joint coverage,visible_outputs,0.22379032258064516
+overlap_f09f16f5,Historical,No joint coverage,low_emitted_confidence,0.48118279569892475
+overlap_f09f16f5,Historical,Joint error,distance_to_cutoff,0.7110215053763441
+overlap_f09f16f5,Historical,Joint error,state_entropy,0.5403225806451613
+overlap_f09f16f5,Historical,Joint error,unclaimed_regions,0.706989247311828
+overlap_f09f16f5,Historical,Joint error,visible_outputs,0.5020161290322581
+overlap_f09f16f5,Historical,Joint error,low_emitted_confidence,0.614247311827957
+overlap_fb8a269f,Historical,All flags,distance_to_cutoff,0.7292682926829268
+overlap_fb8a269f,Historical,All flags,state_entropy,0.6414634146341464
+overlap_fb8a269f,Historical,All flags,unclaimed_regions,0.8371951219512195
+overlap_fb8a269f,Historical,All flags,visible_outputs,0.508130081300813
+overlap_fb8a269f,Historical,All flags,low_emitted_confidence,0.7207317073170731
+overlap_fb8a269f,Historical,Miss,distance_to_cutoff,0.6827094474153298
+overlap_fb8a269f,Historical,Miss,state_entropy,0.5450089126559715
+overlap_fb8a269f,Historical,Miss,unclaimed_regions,0.7575757575757576
+overlap_fb8a269f,Historical,Miss,visible_outputs,0.5026737967914439
+overlap_fb8a269f,Historical,Miss,low_emitted_confidence,0.678698752228164
+overlap_fb8a269f,Historical,No joint coverage,distance_to_cutoff,0.6648727984344422
+overlap_fb8a269f,Historical,No joint coverage,state_entropy,0.6565557729941291
+overlap_fb8a269f,Historical,No joint coverage,unclaimed_regions,0.8268101761252447
+overlap_fb8a269f,Historical,No joint coverage,visible_outputs,0.48336594911937375
+overlap_fb8a269f,Historical,No joint coverage,low_emitted_confidence,0.6335616438356164
+overlap_fb8a269f,Historical,Joint error,distance_to_cutoff,0.6333333333333333
+overlap_fb8a269f,Historical,Joint error,state_entropy,0.5895833333333333
+overlap_fb8a269f,Historical,Joint error,unclaimed_regions,0.6947916666666667
+overlap_fb8a269f,Historical,Joint error,visible_outputs,0.4791666666666667
+overlap_fb8a269f,Historical,Joint error,low_emitted_confidence,0.5770833333333333
+overlap_fb8a269f,Historical,Other person,distance_to_cutoff,0.5914502164502164
+overlap_fb8a269f,Historical,Other person,state_entropy,0.5194805194805194
+overlap_fb8a269f,Historical,Other person,unclaimed_regions,0.7324134199134199
+overlap_fb8a269f,Historical,Other person,visible_outputs,0.49567099567099565
+overlap_fb8a269f,Historical,Other person,low_emitted_confidence,0.586038961038961
+panel_71cb874e,Historical,All flags,distance_to_cutoff,0.48075380914194066
+panel_71cb874e,Historical,All flags,state_entropy,0.9426623897353649
+panel_71cb874e,Historical,All flags,unclaimed_regions,0.921411387329591
+panel_71cb874e,Historical,All flags,visible_outputs,0.47674418604651164
+panel_71cb874e,Historical,All flags,low_emitted_confidence,0.4342421812349639
+panel_71cb874e,Historical,Miss,distance_to_cutoff,0.6876923076923077
+panel_71cb874e,Historical,Miss,state_entropy,0.757948717948718
+panel_71cb874e,Historical,Miss,unclaimed_regions,0.7533333333333333
+panel_71cb874e,Historical,Miss,visible_outputs,0.46153846153846156
+panel_71cb874e,Historical,Miss,low_emitted_confidence,0.6169230769230769
+panel_71cb874e,Historical,No joint coverage,distance_to_cutoff,0.7208835341365462
+panel_71cb874e,Historical,No joint coverage,state_entropy,0.7576974564926372
+panel_71cb874e,Historical,No joint coverage,unclaimed_regions,0.7429718875502008
+panel_71cb874e,Historical,No joint coverage,visible_outputs,0.4782463186077644
+panel_71cb874e,Historical,No joint coverage,low_emitted_confidence,0.678045515394913
+panel_71cb874e,Historical,Joint error,distance_to_cutoff,0.8435374149659864
+panel_71cb874e,Historical,Joint error,state_entropy,0.7108843537414966
+panel_71cb874e,Historical,Joint error,unclaimed_regions,0.7908163265306123
+panel_71cb874e,Historical,Joint error,visible_outputs,0.5102040816326531
+panel_71cb874e,Historical,Joint error,low_emitted_confidence,0.8571428571428571
+panel_71cb874e,Historical,Other person,distance_to_cutoff,0.3449119373776908
+panel_71cb874e,Historical,Other person,state_entropy,0.8664383561643836
+panel_71cb874e,Historical,Other person,unclaimed_regions,0.8277886497064579
+panel_71cb874e,Historical,Other person,visible_outputs,0.5136986301369864
+panel_71cb874e,Historical,Other person,low_emitted_confidence,0.3659491193737769
+panel_78893fa0,Historical,All flags,distance_to_cutoff,0.9635258358662614
+panel_78893fa0,Historical,All flags,state_entropy,0.8237082066869301
+panel_78893fa0,Historical,All flags,unclaimed_regions,0.6610942249240122
+panel_78893fa0,Historical,All flags,visible_outputs,0.14285714285714285
+panel_78893fa0,Historical,All flags,low_emitted_confidence,0.6671732522796353
+panel_78893fa0,Historical,Miss,distance_to_cutoff,0.9789473684210527
+panel_78893fa0,Historical,Miss,state_entropy,0.7859649122807018
+panel_78893fa0,Historical,Miss,unclaimed_regions,0.6570175438596492
+panel_78893fa0,Historical,Miss,visible_outputs,0.08333333333333333
+panel_78893fa0,Historical,Miss,low_emitted_confidence,0.6298245614035087
+panel_87c6eb70,Historical,All flags,distance_to_cutoff,0.7707070707070707
+panel_87c6eb70,Historical,All flags,state_entropy,0.14242424242424243
+panel_87c6eb70,Historical,All flags,unclaimed_regions,0.7833333333333333
+panel_87c6eb70,Historical,All flags,visible_outputs,0.3181818181818182
+panel_87c6eb70,Historical,All flags,low_emitted_confidence,0.5040404040404041
+panel_87c6eb70,Historical,Miss,distance_to_cutoff,0.7707070707070707
+panel_87c6eb70,Historical,Miss,state_entropy,0.14242424242424243
+panel_87c6eb70,Historical,Miss,unclaimed_regions,0.7833333333333333
+panel_87c6eb70,Historical,Miss,visible_outputs,0.3181818181818182
+panel_87c6eb70,Historical,Miss,low_emitted_confidence,0.5040404040404041
+panel_a87559ab,Historical,All flags,distance_to_cutoff,0.9319640564826701
+panel_a87559ab,Historical,All flags,state_entropy,0.9512195121951219
+panel_a87559ab,Historical,All flags,unclaimed_regions,0.5
+panel_a87559ab,Historical,All flags,visible_outputs,0.42105263157894735
+panel_a87559ab,Historical,All flags,low_emitted_confidence,0.9191270860077022
+panel_a87559ab,Historical,Miss,distance_to_cutoff,0.9376899696048632
+panel_a87559ab,Historical,Miss,state_entropy,0.9164133738601824
+panel_a87559ab,Historical,Miss,unclaimed_regions,0.4749240121580547
+panel_a87559ab,Historical,Miss,visible_outputs,0.2857142857142857
+panel_a87559ab,Historical,Miss,low_emitted_confidence,0.8844984802431611
+panel_a87559ab,Historical,No joint coverage,distance_to_cutoff,0.9145833333333333
+panel_a87559ab,Historical,No joint coverage,state_entropy,0.9375
+panel_a87559ab,Historical,No joint coverage,unclaimed_regions,0.3854166666666667
+panel_a87559ab,Historical,No joint coverage,visible_outputs,0.2
+panel_a87559ab,Historical,No joint coverage,low_emitted_confidence,0.8333333333333334
+panel_a87559ab,Historical,Joint error,distance_to_cutoff,0.9139705882352941
+panel_a87559ab,Historical,Joint error,state_entropy,0.924264705882353
+panel_a87559ab,Historical,Joint error,unclaimed_regions,0.524264705882353
+panel_a87559ab,Historical,Joint error,visible_outputs,0.44338235294117645
+panel_a87559ab,Historical,Joint error,low_emitted_confidence,0.9058823529411765
+panel_c36260b9,Historical,All flags,distance_to_cutoff,0.3511520737327189
+panel_c36260b9,Historical,All flags,state_entropy,0.4552995391705069
+panel_c36260b9,Historical,All flags,unclaimed_regions,0.1357142857142857
+panel_c36260b9,Historical,All flags,visible_outputs,0.8695852534562212
+panel_c36260b9,Historical,All flags,low_emitted_confidence,0.843778801843318
+panel_c36260b9,Historical,Miss,distance_to_cutoff,0.8530927835051546
+panel_c36260b9,Historical,Miss,state_entropy,0.6237113402061856
+panel_c36260b9,Historical,Miss,unclaimed_regions,0.7731958762886598
+panel_c36260b9,Historical,Miss,visible_outputs,0.15979381443298968
+panel_c36260b9,Historical,Miss,low_emitted_confidence,0.07989690721649484
+panel_c36260b9,Historical,Joint error,distance_to_cutoff,0.736764705882353
+panel_c36260b9,Historical,Joint error,state_entropy,0.7977941176470589
+panel_c36260b9,Historical,Joint error,unclaimed_regions,0.5147058823529411
+panel_c36260b9,Historical,Joint error,visible_outputs,0.36617647058823527
+panel_c36260b9,Historical,Joint error,low_emitted_confidence,0.8470588235294118
+panel_c36260b9,Historical,Other person,distance_to_cutoff,0.3952380952380952
+panel_c36260b9,Historical,Other person,state_entropy,0.34345238095238095
+panel_c36260b9,Historical,Other person,unclaimed_regions,0.2431547619047619
+panel_c36260b9,Historical,Other person,visible_outputs,0.7154761904761905
+panel_c36260b9,Historical,Other person,low_emitted_confidence,0.6648809523809524
+panel_d1e3e2eb,Historical,All flags,distance_to_cutoff,0.8277080062794349
+panel_d1e3e2eb,Historical,All flags,state_entropy,0.3673469387755102
+panel_d1e3e2eb,Historical,All flags,unclaimed_regions,0.3918759811616955
+panel_d1e3e2eb,Historical,All flags,visible_outputs,0.5
+panel_d1e3e2eb,Historical,All flags,low_emitted_confidence,0.8277080062794349
+panel_d1e3e2eb,Historical,Miss,distance_to_cutoff,0.8149920255183413
+panel_d1e3e2eb,Historical,Miss,state_entropy,0.3616427432216906
+panel_d1e3e2eb,Historical,Miss,unclaimed_regions,0.39413875598086123
+panel_d1e3e2eb,Historical,Miss,visible_outputs,0.5
+panel_d1e3e2eb,Historical,Miss,low_emitted_confidence,0.8149920255183413
+panel_d1e3e2eb,Historical,No joint coverage,distance_to_cutoff,0.7799831081081081
+panel_d1e3e2eb,Historical,No joint coverage,state_entropy,0.3610641891891892
+panel_d1e3e2eb,Historical,No joint coverage,unclaimed_regions,0.46452702702702703
+panel_d1e3e2eb,Historical,No joint coverage,visible_outputs,0.5
+panel_d1e3e2eb,Historical,No joint coverage,low_emitted_confidence,0.7799831081081081
+panel_d1e3e2eb,Historical,Joint error,distance_to_cutoff,0.6029761904761904
+panel_d1e3e2eb,Historical,Joint error,state_entropy,0.49702380952380953
+panel_d1e3e2eb,Historical,Joint error,unclaimed_regions,0.4764880952380952
+panel_d1e3e2eb,Historical,Joint error,visible_outputs,0.5
+panel_d1e3e2eb,Historical,Joint error,low_emitted_confidence,0.6029761904761904
+panel_d1e3e2eb,Historical,Other person,distance_to_cutoff,0.7008032128514057
+panel_d1e3e2eb,Historical,Other person,state_entropy,0.5441767068273092
+panel_d1e3e2eb,Historical,Other person,unclaimed_regions,0.3463855421686747
+panel_d1e3e2eb,Historical,Other person,visible_outputs,0.5
+panel_d1e3e2eb,Historical,Other person,low_emitted_confidence,0.7008032128514057
+panel_f9272eea,Historical,All flags,distance_to_cutoff,0.9210526315789473
+panel_f9272eea,Historical,All flags,state_entropy,0.8778947368421053
+panel_f9272eea,Historical,All flags,unclaimed_regions,0.9297368421052632
+panel_f9272eea,Historical,All flags,visible_outputs,0.22
+panel_f9272eea,Historical,All flags,low_emitted_confidence,0.5852631578947368
+panel_f9272eea,Historical,Miss,distance_to_cutoff,0.9202898550724637
+panel_f9272eea,Historical,Miss,state_entropy,0.8623188405797102
+panel_f9272eea,Historical,Miss,unclaimed_regions,0.9448160535117057
+panel_f9272eea,Historical,Miss,visible_outputs,0.1956521739130435
+panel_f9272eea,Historical,Miss,low_emitted_confidence,0.5540691192865106
+panel_f9272eea,Historical,No joint coverage,distance_to_cutoff,0.9027355623100304
+panel_f9272eea,Historical,No joint coverage,state_entropy,0.9559270516717325
+panel_f9272eea,Historical,No joint coverage,unclaimed_regions,0.9407294832826748
+panel_f9272eea,Historical,No joint coverage,visible_outputs,0.1094224924012158
+panel_f9272eea,Historical,No joint coverage,low_emitted_confidence,0.3609422492401216
+panel_f9272eea,Historical,Joint error,distance_to_cutoff,0.8221649484536082
+panel_f9272eea,Historical,Joint error,state_entropy,0.8556701030927835
+panel_f9272eea,Historical,Joint error,unclaimed_regions,0.7615979381443299
+panel_f9272eea,Historical,Joint error,visible_outputs,0.327319587628866
+panel_f9272eea,Historical,Joint error,low_emitted_confidence,0.6855670103092784

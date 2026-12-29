@@ -260,6 +260,7 @@ def render():
         rates.append(
             (ds, sum(int(r["frames"]) for r in g) / sum(float(r["seconds"]) for r in g))
         )
+    blocks["ANALYSIS"] = (T / "analysis.html").read_text()
     blocks["RUNTIME"] = bar_chart(rates, 12, "")
     html = re.sub(
         r"@@([A-Z_]+)@@", lambda m: blocks[m[1]], (T / "article.html").read_text()

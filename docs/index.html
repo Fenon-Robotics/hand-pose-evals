@@ -287,6 +287,22 @@ section:first-child{margin-top:48px}
 #heat .difference{display:inline-block;font-weight:500;margin-right:12px}
 #heat .difference::after{content:" ·"}
 @media(max-width:960px){#heat .difference{display:block;margin:2px 0}#heat .difference::after{content:none}}
+
+#analysis{margin:84px 0 40px;padding:32px 0;border-block:1px solid var(--line)}
+#analysis h2{margin:16px 0 12px}
+#analysis h3{margin:40px 0 12px;font-size:clamp(23px,3vw,32px)}
+.trace-preview{display:grid;grid-template-columns:1.18fr 1fr;gap:36px;align-items:center;margin:26px 0}
+.trace-preview img{display:block;width:100%;height:auto}
+#analysis .trace-preview h3{margin:12px 0 16px}
+#analysis .trace-preview p{font-size:14px;color:var(--mute);line-height:1.45;margin:12px 0}
+.inspect{border-bottom:1px solid currentColor;text-decoration:none;font-weight:500}
+.tracelinks{display:flex;flex-wrap:wrap;gap:10px 25px;align-items:center;margin:18px 0 6px;font-size:15px}
+.trace-metrics{width:100%;min-width:620px;border-collapse:collapse;text-align:right;font-size:15px}
+.trace-metrics th,.trace-metrics td{padding:12px 8px;text-align:right;border-bottom:1px solid var(--line);font-weight:400}
+.trace-metrics th:first-child{text-align:left}
+.trace-metrics thead{font:12px/1.45 var(--mono);color:var(--mute)}
+.trace-metrics tr:last-child td,.trace-metrics tbody tr:last-child th{background:var(--paper);color:var(--rust)}
+@media(max-width:750px){.trace-preview{grid-template-columns:1fr;gap:18px}.trace-preview .energy{max-width:430px}#analysis{margin:50px 0 10px}}
 </style>
 </head>
 <body id="top">
@@ -295,10 +311,10 @@ section:first-child{margin-top:48px}
 <div class="mono">Research note · Hand pose estimation</div>
 <h1>Humyn HART-21 <span>vs</span> FenHands</h1>
 <p class="lead">FenHands cleared 23 of 27 published HART-21 targets on local samples. The four remaining gaps were wearer recall, detection AP50 and keypoint recall on EHLE, plus hand-shape error on GigaHands.</p>
-<p class="scope">We compared <a href="https://humynlabs.ai/humyn-hart-21">Humyn’s published results</a> with one FenHands checkpoint on different clips. These differences show how far FenHands is from each published target. A head-to-head test would require identical footage and scoring.</p>
+<p class="scope">We compared <a href="https://humynlabs.ai/humyn-hart-21">Humyn’s published results</a> with the original FenHands checkpoint on different clips. These differences show how far FenHands is from each published target. A head-to-head test would require identical footage and scoring.</p>
 </div></div>
 <div class="wrap"><div class="stats"><div><b>23/27</b><span>published HART-21 targets cleared by FenHands on local samples</span></div><div><b>10/11</b><span>measured 3D slices with lower hand-shape error for FenHands</span></div><div><b>5/5</b><span>tracking measures with lower error or fewer flips for HART-21</span></div></div>
-<nav aria-label="Study sections"><a href="#shape">Hand shape</a><a href="#tracking">Left and right</a><a href="#hart">All 27 metrics</a><a href="#overlap">Video replays</a><a href="#notes">Method</a></nav></div>
+<nav aria-label="Study sections"><a href="#shape">Hand shape</a><a href="#tracking">Left and right</a><a href="#hart">All 27 metrics</a><a href="#analysis">Layer analysis</a><a href="analysis/index.html">Frame inspector ↗</a><a href="#weights">Weights</a><a href="#overlap">Video replays</a><a href="#notes">Method</a></nav></div>
 <main class="wrap">
 <section id="shape">
 <h2>Hand-shape error across all 20 slices</h2>
@@ -344,6 +360,34 @@ section:first-child{margin-top:48px}
 <tr><th scope="row">Humyn HART-21</th><td>79.00%</td><td>127.00 mm</td><td>6.30 mm</td><td>65.00%</td><td>43.00%</td><td>0.30%</td></tr><tr><th scope="row">FenHands</th><td>85.03%<small>+6.03 pp</small></td><td>59.47 mm<small>-67.53 mm</small></td><td>6.98 mm<small>+0.68 mm</small></td><td>65.26%<small>+0.26 pp</small></td><td>48.27%<small>+5.27 pp</small></td><td>14.83%<small>+14.53 pp</small></td></tr></tbody></table></div></div>
 <figcaption>AP50 measures detection precision across recall levels with at least 50% box overlap. PCK is the fraction of keypoints within the distance threshold. MPJPE is the mean joint position error. For InterHand2.6M we use Humyn’s primary detector. Humyn also reports 94% recall with an alternative detector. Humyn flags reference issues for GigaHands position error. <a href="replay/results/scores.csv?run=45ec720f5da8">Download ranges, results and local intervals</a></figcaption>
 </section>
+<section id="analysis">
+<div class="mono">Model analysis &nbsp; / &nbsp; Frozen candidate</div>
+<h2>Where FenHands loses a hand</h2>
+<p>In this overlap, three regions covered the wearer’s right hand well enough to count. The best fit had 85% overlap. FenHands picked a much larger region with 12% overlap, so the pose network saw the wrong crop.</p>
+<div class="trace-preview">
+<a href="analysis/index.html#753bc114/89" aria-label="Inspect the right hand on frame 89"><img src="analysis/overlap.svg" alt="Overlapping hands on frame 89. The selected region extends down the forearm." loading="lazy"></a>
+<div>
+<div class="mono">EHLE &nbsp; / &nbsp; Frame 89 &nbsp; / &nbsp; Right hand</div>
+<h3>Inside the pose encoder</h3>
+<img class="energy" src="analysis/energy.svg" alt="Measured activation maps for blocks 0, 7, 15, 23 and 31" loading="lazy">
+<p>Each map shows the strength of the response within the chosen crop. Colors are scaled separately for each block.</p>
+<a class="inspect" href="analysis/index.html#753bc114/89">Inspect this frame ↗</a>
+</div></div>
+<p>The inspector covers <strong>8,727 flagged frames</strong> and 12,171 comparison frames from 312 windows. Step through the video, compare competing regions and inspect the layers that ran on each frame. In 83 windows, a pose diagram replaces the recording.</p>
+<div class="tracelinks"><a href="analysis/report.html">Read the layer analysis</a><a href="analysis/report.pdf">Download PDF</a><a href="analysis/frames.csv">Frame ledger</a><a href="analysis/activation_values.csv.gz" download>Activation measurements</a></div>
+<h3>What changed between checkpoints?</h3>
+<p>The original produced the scorecard above and all 28 video replays below. We traced a second frozen checkpoint with a new hand assignment network and additional joint refinement. Both cleared 23 of 27 published targets on our local samples. The candidate improved keypoint recall but lost a little detection AP50.</p>
+<div class="wide"><table class="trace-metrics"><thead><tr><th>System</th><th>EHLE<br>Recall ↑</th><th>EHLE<br>AP50 ↑</th><th>EHLE<br>Keypoint recall ↑</th><th>GigaHands<br>PA-MPJPE ↓</th></tr></thead><tbody>
+<tr><th scope="row">Humyn HART-21</th><td>88%</td><td>84%</td><td>55%</td><td>6.30 mm</td></tr>
+<tr><th scope="row">FenHands · Original</th><td>72.33%</td><td>68.98%</td><td>30.91%</td><td>6.98 mm</td></tr>
+<tr><th scope="row">FenHands · Candidate</th><td>75.48%</td><td>68.59%</td><td>47.42%</td><td>6.97 mm</td></tr>
+</tbody></table></div>
+<figcaption>Here we show the four remaining gaps. HART-21 used different recordings and scoring. The interventions in the analysis do not change either scorecard. <a href="analysis/hart27.csv">Compare both checkpoints on all 27 measures</a>.</figcaption>
+<h3 id="weights">FenHands weights</h3>
+<p>Each file contains one trained set of FenHands weights. Both require the FAH-H backbone and a separately licensed MANO right-hand template. For noncommercial research under the <a href="weights/WEIGHTS_LICENSE.txt">weight terms</a>.</p>
+<div class="tracelinks"><a href="weights/FenHands-original.pt" download>Original · 3.1 MB ↓</a><a href="weights/FenHands-candidate.pt" download>Candidate · 4.5 MB ↓</a><a href="weights/SHA256SUMS.txt">SHA-256</a><a href="https://github.com/Fenon-Robotics/hand-pose-evals#inference">Run inference ↗</a></div>
+</section>
+
 <div class="replay-intro"><div class="mono">Video replays · 28 clips</div>
 <h2>FenHands in motion</h2>
 <p>Every video shows the same FenHands checkpoint. We have no HART-21 predictions for these clips. Use the arrows to step through source frames or enlarge a video to inspect individual joints.</p>
@@ -827,7 +871,7 @@ section:first-child{margin-top:48px}
 <h2>What this does not show</h2>
 <ul class="limits">
 <li>The 28 replays cover 3,436 frames. The charts also use broader evaluation samples where indicated. The selected videos alone cannot establish overall accuracy.</li>
-<li>One FenHands checkpoint produced the scores and all 28 overlays. It uses a frozen FAH-H backbone, a full-frame wearer-hand detector and temporal pose refinement. It processes video offline and uses future frames.</li>
+<li>The original FenHands checkpoint produced the main scorecard and all 28 overlays. The activation study traces the candidate separately. It uses a frozen FAH-H backbone, a full-frame wearer-hand detector and temporal pose refinement. It processes video offline and uses future frames.</li>
 <li>EHLE measures 2D tracking. The 3D comparison uses 19 landmarks on matched hands. Eight HOT3D participants also appear in separate training recordings. EgoHands uses an assumed 54° horizontal field of view.</li>
 <li>We have no comparable local results for EgoStandard or Ego-Exo4D. HART-21 has no paired predictions in this study.</li>
 </ul>

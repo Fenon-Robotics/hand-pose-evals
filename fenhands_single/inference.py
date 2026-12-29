@@ -18,12 +18,27 @@ CHECKPOINT = (
 )
 
 
+CANDIDATE = "9501285d413b8758bfa86f2c52fb6d0380e8741e65d85405ac4a654814c6307f"
+
+
 def load(path):
-    if hashlib.sha256(path.read_bytes()).hexdigest() != CHECKPOINT:
+    from .candidate import Candidate
+
+    digest = hashlib.sha256(path.read_bytes()).hexdigest()
+    if digest == CANDIDATE:
+        state = torch.load(path, map_location="cpu", weights_only=True)
+        if state["parent"] != CHECKPOINT or state["format"] != 1:
+            raise ValueError("Unexpected candidate metadata")
+        net = Candidate()
+        net.load_state_dict(state["weights"], strict=True)
+        net.checkpoint = digest
+        return net.eval().requires_grad_(False)
+    if digest != CHECKPOINT:
         raise ValueError("This checkpoint does not match the published evaluation")
     net = FenHands()
     net.load_state_dict(torch.load(path, map_location="cpu", weights_only=True))
-    return net.eval()
+    net.checkpoint = digest
+    return net.eval().requires_grad_(False)
 
 
 def encode(model, bgr, cam):
@@ -106,6 +121,8 @@ def infer(encoder, net, frames, k, fps):
     # Reuse the exact detector layers already resident in the pose pipeline.
     net.spatial.cuda().to(memory_format=torch.channels_last)
     spatial = observe(encoder.method.detector.net, net, rgb)
+    if net.checkpoint == CANDIDATE:
+        return net.run(encoder, np.stack(rgb), dict(d, thumb=image), spatial)
     out = net.predict(d, image, spatial)
     return dict(
         **cam,
@@ -165,5 +182,5 @@ if __name__ == "__main__":
     result = infer(fah_hand.build(), net, bgr, k, fps)
     result["frame_ids"] += args.start
     with args.output.open("xb") as f:
-        np.savez_compressed(f, checkpoint=CHECKPOINT, **result)
+        np.savez_compressed(f, checkpoint=net.checkpoint, **result)
     print("Frames", len(bgr), "hands", result["valid"].sum())

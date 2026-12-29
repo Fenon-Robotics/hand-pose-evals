@@ -14,22 +14,39 @@
 
 The [20 hand-shape slices](docs/replay/results/shape-slices.csv) and [five tracking measures](docs/replay/results/systems.csv) are separate comparisons. FenHands had lower aligned error on 10 of the 11 measured slices. HART-21 reported lower error or fewer flips on all five tracking measures. EgoStandard and Ego-Exo4D remain untested here. [Humyn’s published study](https://humynlabs.ai/humyn-hart-21) provides the reference values.
 
-## One checkpoint
+## Layer analysis and weights
 
-The [checkpoint digest](tools/study/checkpoint.sha256) identifies the model used for every score and all 3,436 replay frames. The trained checkpoint stays private. The public code checks its SHA-256 before loading it. No model selection occurs per video or metric.
+[Interactive frame inspector](https://fenon-robotics.github.io/hand-pose-evals/analysis/) · [Layer analysis](https://fenon-robotics.github.io/hand-pose-evals/analysis/report.html) · [PDF](docs/analysis/report.pdf) · [All 27 results for both checkpoints](docs/analysis/hart27.csv)
+
+Both frozen checkpoints cleared 23 of the same 27 published targets on the local samples. Each runs alone. The original produced the main tables and all 28 replays. The layer study traced the candidate. It improved EHLE keypoint recall from 30.91% to 47.42%, while wearer AP50 fell from 68.98% to 68.59%.
+
+| FenHands weights | Use | SHA-256 prefix |
+| --- | --- | --- |
+| [Original](https://fenon-robotics.github.io/hand-pose-evals/weights/FenHands-original.pt) | Main evaluation and video overlays | `45ec720f5da8` |
+| [Candidate](https://fenon-robotics.github.io/hand-pose-evals/weights/FenHands-candidate.pt) | Layer analysis, assignment and joint refinement | `9501285d413b` |
+
+[Weight terms](docs/weights/WEIGHTS_LICENSE.txt) · [Checksums](docs/weights/SHA256SUMS.txt) · [Trace format and validation](tools/analysis)
+
+The inspector covers 8,727 frames flagged for either checkpoint and 12,171 comparison frames across 312 windows. In 851 of 866 historical EHLE misses where a different region was chosen, the best-scoring region already had insufficient overlap before the sequence search. On GigaHands, 76 of 92 large final shape errors with a verified pre-update pose were already large before the video transformer. The report distinguishes interventions and reference-assisted tests from actual model results.
+
+## Inference
+
+The [checkpoint digest](tools/study/checkpoint.sha256) identifies the original model used for the main scorecard and all 3,436 replay frames. The loader checks the SHA-256 digest before loading either file and selects its corresponding architecture. No model selection occurs per video or metric.
 
 The [inference package](fenhands_single) uses one FAH-H backbone. A full-frame head identifies the wearer’s left and right hands. The model compares these locations with projected 3D proposals and uses neighboring frames to refine tracks and poses. It uses future frames, so the reported speed describes offline processing.
 
-For authorized users with the checkpoint and the configured GPU runtime, set the camera intrinsics in decoded pixels and use a short rectified clip at constant frame rate. The command below uses the host-specific [FAH runtime](fah_run.sh), which requires the [FAH setup](fah_setup.sh), CUDA and a separately licensed MANO right-hand template.
+With the GPU runtime configured, set the camera intrinsics in decoded pixels and use a short rectified clip at constant frame rate. The command below uses the host-specific [FAH runtime](fah_run.sh), which requires the [FAH setup](fah_setup.sh), CUDA and a separately licensed MANO right-hand template.
 
 ```sh
+(cd docs/weights && sha256sum -c SHA256SUMS.txt)
+FENHANDS_CHECKPOINT=docs/weights/FenHands-candidate.pt
 ./fah_run.sh -m fenhands_single.inference input.mp4 output.npz \
   --checkpoint "$FENHANDS_CHECKPOINT" --camera "$FX" "$FY" "$CX" "$CY"
 ```
 
 Use `wearer_valid` to read `wearer_xy` in pixels and `valid` to read `xyz` in camera metres. The slots are left then right. Each contains 21 joints starting at the wrist. The GigaHands overlays project the 3D output through the recorded camera intrinsics. The other videos show the 2D wearer output.
 
-This release is for noncommercial research. It uses [FAH-H](https://github.com/noahcao/FAH), based on SAM 3D Body, and FAH’s detector based on Ultralytics YOLOv8. See the [upstream weights terms](fenhands_single/WEIGHTS_LICENSE). The upstream weights and datasets require separate access.
+This release is for noncommercial research. It uses [FAH-H](https://github.com/noahcao/FAH), based on SAM 3D Body, and FAH’s detector based on Ultralytics YOLOv8. See the [upstream weights terms](fenhands_single/WEIGHTS_LICENSE). The files here contain the FenHands parameters, including the spatial head. The full FAH-H backbone and MANO assets require separate access. We acknowledge FAH, Ultralytics YOLOv8, SAM 3D Body and DINOv3. The candidate requires torchvision for non-maximum suppression.
 
 ## Build and check the evaluation page
 
@@ -37,6 +54,7 @@ Python 3.10 or later can build the page from the checked-in measurements and vid
 
 ```sh
 python3 tools/study/build.py
+python3 tools/analysis/check.py
 python3 -m unittest tools.test_study tools.test_comparisons tools.test_ensemble
 python3 -m http.server 8000 --directory docs
 ```

@@ -1,0 +1,240 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>FenHands · Frame inspector</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f4ee;color:#152724;font:15px/1.45 system-ui,sans-serif}main{max-width:1540px;margin:auto;padding:0 3.2% 40px}header,nav,.row,.between,footer{display:flex;gap:12px;align-items:center;flex-wrap:wrap}header,.between,footer{justify-content:space-between}header{padding:21px 0;border-bottom:1px solid #c1c9c4}a{color:#a83913}header b,h1,h2{letter-spacing:-.045em}header b{font-size:21px}small,.caption,.eyebrow{font:12px/1.5 ui-monospace,monospace;color:#465953}h1{font-size:clamp(32px,4.1vw,62px);line-height:1.05;margin:26px 0 14px}h1 span,em{color:#b84014;font-style:normal}h2{font-size:23px;margin:8px 0}h3{font-size:16px;margin:12px 0 6px}p{margin:6px 0 12px}button,input,select{font:inherit;color:inherit;max-width:100%;min-width:0}button,select,input[type=search]{padding:9px 11px;border:1px solid #b6c1ba;border-radius:6px;background:#fff}button{cursor:pointer}button:hover{border-color:#de5a20}button.dark{color:white;background:#152724}button:disabled{opacity:.5}nav{margin:17px 0;gap:6px}#file{flex:1;min-width:190px}#search{width:160px}input{accent-color:#bc4716}#seek{width:100%;margin:7px 0}#strip{width:100%;height:15px;cursor:pointer}#who{max-width:100%;overflow-wrap:anywhere}#count{font-size:17px}.main{display:grid;gap:20px;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:start;margin:14px 0}.card{border:1px solid #d4d9d1;border-radius:10px;background:#fff;overflow:hidden}.in{padding:14px 18px}#photo{display:block;background:#111b1e;width:100%;max-height:51vh}.sub{font-size:13px;color:#435750}.pill{display:inline-block;font:600 12px ui-monospace,monospace;padding:6px;background:#ffeadc;color:#a12e03;margin:3px 4px 6px 0;border-radius:4px}.clean{background:#daebe6;color:#20604c}#map{width:135px;height:135px;image-rendering:pixelated;border-radius:5px}.display{display:grid;gap:18px;grid-template-columns:135px minmax(0,1fr);align-items:center;margin:12px 0}.value{font:500 32px/1.1 ui-monospace,monospace;letter-spacing:-.05em}#layer{font-weight:650;overflow-wrap:anywhere}#line{width:100%;height:68px;cursor:pointer}.rack{display:grid;gap:6px;grid-template-columns:repeat(auto-fill,minmax(69px,1fr));max-height:305px;overflow:auto;padding:1px}button.tile{padding:4px;font:11px ui-monospace,monospace;overflow-wrap:anywhere}button.active{border:2px solid #cb4e18;background:#f9e8dc}button.tile canvas{display:block;width:100%;image-rendering:pixelated;margin-bottom:4px}#lane{max-width:62%}#call{flex:1}.scroll{overflow:auto}table{border-collapse:collapse;font-variant-numeric:tabular-nums;width:100%;white-space:nowrap;font-size:13px}td,th{padding:6px 9px;border-bottom:1px solid #e5e7e3;text-align:right}td:first-child,th:first-child{text-align:left}th{background:#eef0ea}footer{margin:22px 0;border-top:1px solid #b7c2ba;padding-top:15px}#loading{color:#ad3e0e}details{margin:14px 0}summary{cursor:pointer;font-weight:600}.bar{height:8px;background:linear-gradient(90deg,#152035,#11616c,#1a998f,#e2d781,#ff993b);width:135px}.off{font-size:14px;padding:8px 12px;background:#efece1;margin:8px 0}#issue{max-width:46vw}#chart{margin:12px 0}
+@media(max-width:950px){.main{grid-template-columns:100%}#file{flex-basis:95%}#search{flex:1}.in{padding:12px}nav,select,button{font-size:13px}.display{grid-template-columns:100px minmax(0,1fr);gap:12px}#map{width:100px;height:100px}.value{font-size:25px}.bar{width:100px}.row{gap:7px}#call{min-width:112px}#lane{max-width:100%}}
+</style><main>
+<header><b>FenHands <em>/</em> Frame inspector</b><div class=row><a href="report.html">Findings</a><a href="frames.csv">Frame data</a><small><a href="../#analysis">Back to evaluation</a></small></div></header>
+<h1>Frame by frame, <span>layer by layer</span></h1>
+<p id="stats"></p>
+<nav><select id="group" aria-label="Dataset"></select><select id="issue" aria-label="Failure"></select><input type="search" id="search" placeholder="Clip or activity" aria-label="Search clips"><select id="file" aria-label="Video"></select></nav>
+<div class=between><span class=caption id=who></span><div class=row><b id=count></b><button id=back aria-label="Previous frame">←</button><button id=next aria-label="Next frame">→</button><button id=jump class=dark>Next flag ↗</button></div></div>
+<input type=range id=seek min=0 step=1 aria-label="Reviewed frame"><canvas id=strip width=1440 height=15></canvas>
+<div class="between caption"><span>Orange · candidate flag &nbsp; Teal · original only &nbsp; Gray · neither</span><span id=loading></span></div>
+<div class=main id=body>
+<div class=card><svg id=photo role=img aria-label="Hand pose output and available reference landmarks"></svg>
+<div class=in>
+<div class="between sub"><div><span style="color:#008197">● Left</span>　<span style="color:#c72e52">● Right</span>　<span style="color:#99710a">● Bystander</span></div><div class=row><label><input id=truth type=checkbox checked>Reference</label><label><input id=pred type=checkbox checked>Prediction</label></div></div>
+<div class=row id=proposalbar><label><input type=checkbox id=proposals>Show candidate regions</label><select id=region aria-label="Highlight candidate"></select></div><p class=sub id=source></p><div id=flags></div><p id=notes></p><p class=sub id=old></p>
+<div id=diagnosis></div>
+</div></div>
+<div class="card in">
+<div class=between><h2>Activations</h2><button id=peak>Largest deviation</button></div>
+<div class=row><select id=lane aria-label="Branch"></select><select id=call aria-label="Crop"></select></div>
+<div class=display><div><canvas id=map width=6 height=6></canvas><div class=bar></div><div class="between caption"><span id=lo>0</span><span id=hi></span></div></div><div><div class=eyebrow id=layer></div><div class=value id=mag></div><div id=base class=sub></div><div id=info class=sub></div></div></div>
+<div id=chart><canvas width=780 height=85 id=line></canvas><div class="between caption"><span>Frame RMS · mean over reads</span><span id=dev></span></div></div>
+<div class="between sub" style="margin-bottom:8px"><b>Recorded layers in this branch</b><label><input type=checkbox checked id=contrast> Expand contrast</label></div><div id=rack class=rack></div><p id=scale class=sub></p><div id=message></div><h3>Layer deviations over time</h3><canvas id=matrix width=840 style="width:100%;cursor:crosshair"></canvas><div class=between><span class=caption id=ml></span><span class=caption id=mr></span></div><p class=sub id=inspect>Choose a cell to jump to that frame and layer.</p><div class=sub>Rows follow the layer list above. Columns follow scored frames. Blue is lower than the layer median, orange is higher. Color saturates at ±3 robust deviations. Light gray indicates missing or unscaled readings.</div>
+</div></div>
+<details open><summary>How to interpret the evidence</summary>
+<p>The source frame number starts at zero. The arrows move through scored frames in order. Gaps in sampling and changes in frame rate are preserved. Orange flags follow the earlier review criteria. A clear frame can still contain an unmeasured error. The inspector traces the candidate, including frames where only the original checkpoint had a flag.</p>
+<p>Expanded contrast maps the local minimum to blue. Turn it off for a zero baseline. The grid shows activation energy, not attention or the probability of an error. Each tile has its own scale. RMS is the root mean square of the layer output. The line and robust deviation use the frame average across any crop reads. The reference is the median across all scored frames in this window, including flagged frames. A deviation is measured in 1.4826 times the median absolute deviation. It is unavailable when fewer than eight frames have activations or the layer varies too little. A large deviation alone does not identify a cause.</p>
+<p>Temporal reads summarize the current token in call order. A missing pre-update value can indicate a gap fill. Camera reads include initial and repeated crops in execution order. An individual camera crop cannot be assigned to the final left or right track from that order. The wearer branch has explicit left and right crops. A rejected or absent hand may never enter the crop encoder. In that case use the detector and assignment views. The 32 encoder blocks are indexed from 0 to 31.</p>
+</details>
+<p class="sub"><!--CREDITS--></p><footer><a href="report.html">Evaluation and limitations</a><small>FenHands · Research</small></footer></main>
+<script>
+const all=/*INDEX*/, $=id=>document.getElementById(id), set=(k,t)=>$(k).textContent=t, opt=(e,l,v)=>$(e).add(new Option(l,v)), group=o=>o.panel+' · '+o.dataset
+const kinds={video:'Causal video transformer',generic:'Full image · 576',dense:'Wearer centers · detector',pose:'Hand crop · transformer',tracking:'Identity and assignment',geometry:'Camera corrections',image:'Camera detector'}
+const pretty={single:'Before video update',raw:'After video update',camera:'Camera adjustment',canonical:'Canonical shape',offset:'Residual offset',estimate:'Finger correction',anatomy:'Anatomy',parent:'Earlier temporal step',guard:'Wrist guard',palm:'Palm motion',final:'Final fingers',no_path:'Remove path search',no_dense:'Remove wearer centers',no_generic:'Remove generic regions',no_cross_hand:'Remove cross-hand attention',no_memory:'Zero recurrent output',no_residual:'Remove visual adapter',no_aux_context:'Remove detector context',no_appearance:'Zero appearance',isolate_frames:'Reset memory each frame',raw_box:'Remove box offsets',selected:'Selected box',different_region:'another region selected',inactive_side:'side suppressed',weak_region:'no region at 0.30 overlap',box_overlap:'no region at 0.50 overlap',after_box_update:'lost after update or matching'}
+const stages=['raw','camera','canonical','offset','estimate','anatomy','parent','guard','palm','final']
+let list,cur,pos=0,handle,wait,channel='pose',unit='S15',read=0
+const flagged=(f,k)=>k==='Either checkpoint'?f.issues||f.original:k==='Original only'?!f.issues&&f.original:k==='Candidate'?f.issues:f.issues.split(' | ').includes(k)
+const ok=f=>flagged(f,$('issue').value)
+set('stats','Frozen candidate · '+all.reduce((t,c)=>t+c.union,0).toLocaleString()+' flagged frames across '+all.length+' recordings and windows. Review a flag or step through its surrounding frames.')
+opt('group','All datasets','')
+for(let k of [...new Set(all.map(group))].sort())opt('group',k,k)
+for(let k of ['Either checkpoint','Candidate','Original only',...new Set(all.flatMap(c=>c.types))])opt('issue',k,k)
+function open(id,at=null){
+ wait=id;cur=null;set('loading','Loading…');$('body').hidden=true;$('file').value=id
+ if(handle)handle.remove()
+ window.loadTrace=data=>{
+ if(data.meta.id!==wait)return;cur=data
+ for(let s of cur.series){let a=Uint8Array.from(atob(s.raw),x=>x.charCodeAt(0));s.arr=a;s.view=new DataView(a.buffer)}
+ pos=at==='last'?cur.frames.length-1:at==null?cur.frames.findIndex(ok):cur.frames.findIndex(f=>f.id===at)
+ pos=Math.max(0,pos);$('seek').max=cur.frames.length-1
+ set('loading','');$('body').hidden=false;draw()
+ }
+ handle=document.createElement('script');handle.src='traces/'+encodeURIComponent(id)+'.js';handle.onerror=()=>set('loading','Cannot open the trace. Keep the traces folder next to the inspector.');document.body.append(handle)
+}
+function filter(id,at){
+ const k=$('issue').value
+ list=all.filter(v=>(!$('group').value||group(v)===$('group').value)&&[v.id,v.title].join(' ').toLowerCase().includes($('search').value.toLowerCase())&&(k==='Either checkpoint'||(k==='Original only'?v.union>v.candidate:k==='Candidate'?v.candidate:v.types.includes(k))))
+ $('file').replaceChildren();for(let v of list)opt('file',v.id+' · '+v.title+' ('+v.union+')',v.id)
+ if(!list.length){cur=null;wait=null;set('loading','No matching clips');$('body').style.display='none';return}
+ $('body').style.display='';open(list.find(v=>v.id===id)?.id||list[0].id,at)
+}
+function step(i){
+ if(!cur)return
+ if(cur.frames[pos+i]){pos+=i;draw();return}
+ open(list[($('file').selectedIndex+i+list.length)%list.length].id,i>0?null:'last')
+}
+function jump(){
+ if(!cur)return
+ let j=cur.frames.findIndex((f,i)=>i>pos&&ok(f))
+ if(j>=0){pos=j;draw()}else open(list[($('file').selectedIndex+1)%list.length].id)
+}
+function photo(){
+ if(!cur)return
+ let {w,h}=cur.meta,f=cur.frames[pos],t=w/540
+ $('truth').disabled=!f.image
+ set('source',f.image?'Source preview · '+cur.meta.source:'Pose diagram · '+cur.meta.source+' · Source image and reference landmarks omitted in this public view.')
+ let svg=f.image?'<image width="'+w+'" height="'+h+'" href="'+f.image+'"/>' : '<defs><pattern id="grid" width="'+(w/18)+'" height="'+(w/18)+'" patternUnits="userSpaceOnUse"><path d="M0 '+(w/18)+' V0 H'+(w/18)+'" stroke="#48545d" stroke-width="'+t+'" fill="none"/></pattern></defs><rect width="100%" height="100%" fill="#162330"/><rect width="100%" height="100%" fill="url(#grid)"/>'
+ function hand(v,gt){
+ let [side,b,p]=v,c=gt?(side==='O'?'#ffc558':'#fff'):side==='L'?'#00eaff':'#ff4468'
+ if(b?.length===4)svg+='<rect fill="none" stroke="'+c+'" stroke-width="'+t*1.6+'" stroke-dasharray="'+(gt?t*4:0)+'" x="'+b[0]+'" y="'+b[1]+'" width="'+(b[2]-b[0])+'" height="'+(b[3]-b[1])+'"/>'
+ for(let i=0;i<p.length/2;i++){
+ let x=p[2*i],y=p[2*i+1],j=(i%4===1?0:i-1)*2
+ if(x==null||y==null)continue
+ if(!gt&&i&&p[j]!=null)svg+='<line x1="'+x+'" y1="'+y+'" x2="'+p[j]+'" y2="'+p[j+1]+'" stroke="'+c+'" stroke-width="'+t*2+'"/>'
+ svg+='<circle cx="'+x+'" cy="'+y+'" r="'+t*1.75+'" fill="'+c+'" stroke="#173034" stroke-width="'+t*.45+'"/>'
+ }}
+ if(!f.image&&!f.new.out.length)svg+='<text x="50%" y="50%" text-anchor="middle" fill="white" font-size="'+14*t+'">No hand returned</text>'
+ if($('pred').checked)f.new.out.forEach(v=>hand(v,false))
+ if($('truth').checked)f.ref.forEach(v=>hand(v,true))
+ if($('proposals').checked&&f.options)for(let [k,b] of f.options){
+ if($('region').value!=='all'&&k!==+$('region').value)continue
+ let color=k<7?'#bcff61':'#ef96ff'
+ svg+='<rect x="'+b[0]+'" y="'+b[1]+'" width="'+(b[2]-b[0])+'" height="'+(b[3]-b[1])+'" fill="none" stroke="'+color+'" stroke-width="'+t*1.8+'"/><text x="'+b[0]+'" y="'+(b[1]+14*t)+'" fill="'+color+'" stroke="black" paint-order="stroke" stroke-width="'+2*t+'" font-size="'+14*t+'" font-weight="bold">'+regionName(k)+'</text>'
+ }
+ $('photo').setAttribute('viewBox','0 0 '+w+' '+h);$('photo').innerHTML=svg
+}
+function table(h,rows){return '<div class=scroll><table><tr>'+h.map(x=>'<th>'+x+'</th>').join('')+'</tr>'+rows.map(row=>'<tr>'+row.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</table></div>'}
+const regionName=k=>k<7?'G'+(k+1):k<9?(k===7?'D-L':'D-R'):'None'
+$('proposals').onchange=photo
+$('region').onchange=()=>{$('proposals').checked=true;photo()}
+function diagnosis(f){
+ let txt=''
+ if(f.stages){
+ let a=Object.entries(f.stages)
+ if(!a.length)txt='No matched 3D reference hand.'
+ else txt='<h3>Where the error changed · mm</h3>'+table(['Stage',...a.flatMap(([s])=>[s+' shape',s+' depth'])],[['Before video update',...a.flatMap(([s])=>[0,1].map(m=>f.single?.[s]?.[m]?.toFixed(2)??'—'))],...stages.map((k,i)=>[pretty[k],...a.flatMap(([s,v])=>v.map(y=>y[i]?.toFixed(2)??'—'))])])+'<p class=sub>Same final matches throughout. Shape uses aligned joints. Depth is absolute wrist error.</p>'
+ for(let r of f.reason){let [s,m,k]=r.split(' ');txt+='<div class=off>'+s+' · '+m+' error stayed above the flag threshold from '+pretty[k].toLowerCase()+' onward.</div>'}
+ }else{
+ if(f.ranking.length)txt+='<h3>Did the right region survive?</h3>'+table(['Side','Best IoU','Rank','Chosen IoU','Adjusted','Final'],f.ranking.map(([s,b,i,r,q,k,v,w,a,f])=>[s?'R':'L',i.toFixed(2),i>0?r:'—',k<9?v.toFixed(2):'—',a.toFixed(2),f.toFixed(2)]))+'<p class=sub>Rank of the highest-overlap region for this side before sequence assignment. IoU measures overlap with the labeled hand. Zero can reflect a suppressed output.</p>'
+ for(let r of f.reason){let [s,k]=r.split(' ');txt+='<div class=off>'+s+' · '+pretty[k]+'</div>'}
+ txt+='<details><summary>How the model chose each hand</summary><p class=sub>G marks a generic region. D marks a wearer center. Compare each component’s score for this side. Attention gives the average weight across four heads, including the option to read no region. It does not measure correctness.</p>'
+ for(let s=0;f.decision&&s<2;s++){
+ let [k,score,emitted,fill,empty]=f.decision[s]
+ txt+='<b>'+['Left','Right'][s]+' · '+regionName(k)+' · '+(fill?'gap filled':emitted?'retained':'suppressed')+'</b><p class=sub>Sequence score '+score.toFixed(3)+' · cutoff '+f.cutoff.toFixed(2)+' · attention on no region '+empty.toFixed(3)+'</p>'
+ if(f.options.length)txt+=table(['Region','Prior','Auxiliary','Attention','Verify','Adjusted score'],f.options.map(opt=>{let [p,a,v,q,w]=opt[s+2];return [regionName(opt[0])+(k===opt[0]?' ✓':''),...[p,a,w,v,q].map(z=>z.toFixed(3))]}))
+ }
+ txt+='<p class=sub>Prior is the initial side score. The auxiliary head scores wearer identity and supplies context. Verify is the learned score after temporal processing. The model adjusts it for estimated error before joint assignment. The check mark identifies the assigned region before confidence filtering.</p></details>'
+ txt+='<details><summary>Assignment interventions</summary>'+table(['Run','Hits','Outputs','Bystanders'],Object.entries(f.test).filter(([k])=>k!=='final').map(([k,v])=>[pretty[k],v[2],v[1],v[3]]))+'<p class=sub>Each intervention changes one component. Hits require the correct side and IoU ≥ 0.50 before crop refinement. These are diagnostic counts.</p></details>'
+ }
+ $('diagnosis').innerHTML=txt
+}
+const colors=[[21,32,53],[17,97,108],[26,153,143],[226,215,129],[255,153,59]]
+function tile(c,s,i){
+ const ctx=c.getContext('2d'),a=ctx.createImageData(6,6),o=i*48+12
+ const min=$('contrast').checked?Math.min(...s.arr.subarray(o,o+36)):0
+ for(let j=0;j<36;j++){
+ const u=min===255?0:(s.arr[o+j]-min)*4/(255-min),k=Math.min(3,Math.floor(u))
+ for(let p=0;p<3;p++)a.data[4*j+p]=colors[k][p]+(colors[k+1][p]-colors[k][p])*(u-k)
+ a.data[4*j+3]=255
+ }
+ ctx.putImageData(a,0,0)
+}
+const num=x=>x==null?'—':Number(x.toPrecision(4)).toString()
+function heat(s,j){
+ const rows=s.keys.length,N=s.ranges.length
+ const canvas=$('matrix');canvas.height=rows*8
+ const c=canvas.getContext('2d')
+ function delta(i,k){
+ let [a,l]=s.ranges[i]
+ if(!l||!s.mad[k])return null
+ let y=0;for(let b=a;b<a+l;b++)y+=s.view.getFloat32(48*(b*rows+k),true)
+ return (y/l-s.med[k])/s.mad[k]
+ }
+ for(let i=0;i<N;i++)for(let k=0;k<rows;k++){
+ const d=delta(i,k)
+ c.fillStyle=d==null?'#d6d8d6':d<0?'rgba(10,96,173,'+Math.min(1,-d/3)+')':'rgba(223,77,10,'+Math.min(1,d/3)+')'
+ c.fillRect(Math.round(i*840/N),k*8,Math.round((i+1)*840/N)-Math.round(i*840/N),8)
+ }
+ c.strokeStyle='#152724';c.lineWidth=1.7;c.strokeRect(0,8*j,840,8);c.strokeRect(pos*840/N,0,840/N,canvas.height)
+ set('ml','Frame '+cur.frames[0].id);set('mr','Frame '+cur.frames[N-1].id)
+ const point=e=>[Math.min(N-1,Math.floor(e.offsetX/canvas.clientWidth*N)), Math.min(rows-1,Math.floor(e.offsetY/canvas.clientHeight*rows))]
+ canvas.onmousemove=e=>{let [i,k]=point(e);set('inspect','Frame '+cur.frames[i].id+' · '+s.keys[k]+' · '+(delta(i,k)?.toFixed(2)??'unavailable')+' z')}
+ canvas.onclick=e=>{let [i,k]=point(e);pos=i;unit=s.keys[k];draw();$('rack').querySelector('.active')?.scrollIntoView({block:'nearest'})}
+}
+$('contrast').onchange=()=>{if(cur)layer()}
+function layer(){
+ if(!cur)return
+ const s=cur.series.find(x=>x.name===channel)
+ let j=s.keys.indexOf(unit)
+ if(j<0){j=0;unit=s.keys[j]}
+ const [o,n]=s.ranges[pos]
+ $('call').replaceChildren()
+ if(!n)opt('call','No crop here','0')
+ for(let i=0;i<n;i++)opt('call',s.side?(s.side[o+i]?'Right hand':'Left hand'):channel==='video'?'Temporal read '+(i+1)+' / '+n:channel==='pose'?'Crop read '+(i+1)+' / '+n:'Full frame',i)
+ read=Math.max(0,Math.min(n-1,read));$('call').value=read
+ const at=(o+read)*s.keys.length+j
+ set('layer',unit);set('mag',n?num(s.view.getFloat32(48*at,true))+' RMS':'No read')
+ set('hi',n?num(s.view.getFloat32(48*at+8,true)):'—')
+ set('lo',n&&$('contrast').checked?num(s.view.getFloat32(48*at+8,true)*Math.min(...s.arr.subarray(48*at+12,48*at+48))/255):'0')
+ heat(s,j)
+ set('base','Clip median '+num(s.med[j]))
+ set('info',n?'Peak '+num(s.view.getFloat32(48*at+4,true)):'This branch had no input on this frame.')
+ if(n)tile($('map'),s,at);else $('map').getContext('2d').clearRect(0,0,6,6)
+ let y=s.ranges.map(([p,l])=>{
+ if(!l)return null
+ let a=0;for(let r=p;r<p+l;r++)a+=s.view.getFloat32((r*s.keys.length+j)*48,true)
+ return a/l
+ })
+ let v=y.filter(u=>u!=null),low=Math.min(...v),high=Math.max(...v)
+ const c=$('line').getContext('2d');c.clearRect(0,0,780,85)
+ const left=i=>(i+.5)*780/y.length
+ const top=u=>75-65*(u-low)/Math.max(1e-10,high-low)
+ for(let i=0;i<y.length;i++)if(cur.frames[i].issues){c.fillStyle='#f9e8df';c.fillRect(i*780/y.length,0,780/y.length,85)}
+ c.strokeStyle='#11675d';c.lineWidth=2;c.beginPath()
+ y.forEach((a,i)=>{if(a!=null){if(y[i-1]==null)c.moveTo(left(i),top(a));else c.lineTo(left(i),top(a))}})
+ c.stroke();c.fillStyle='#c24414';c.fillRect(left(pos)-1.5,0,3,85)
+ let z=y[pos]!=null&&s.mad[j]?(y[pos]-s.med[j])/s.mad[j]:null
+ set('dev',z==null?'No deviation estimate':(z>0?'+':'')+z.toFixed(2)+' robust z')
+ let rack=$('rack'),scroll=rack.scrollTop
+ rack.replaceChildren()
+ if(n)s.keys.forEach((key,k)=>{
+ let b=document.createElement('button'),c=document.createElement('canvas')
+ c.width=c.height=6;tile(c,s,(o+read)*s.keys.length+k)
+ b.append(c,document.createTextNode(key.replace('regions.','')));b.className='tile'+(j===k?' active':'');b.title=key
+ b.onclick=()=>{unit=key;layer()};rack.append(b)
+ })
+ rack.scrollTop=scroll
+ let spatial=channel==='pose'?(/^S\d/.test(unit)||['Adapter','ray_cond_emb_hand','img_proj','up','stem','fuse'].includes(unit)):['image','generic','dense'].includes(channel)?unit!=='D22':unit.startsWith('locator.')
+ set('scale',spatial?'6 × 6 spatial energy. Bright regions have higher activation magnitude. Each map uses its own maximum.':'36 pooled output bins in tensor order. This grid has no spatial correspondence to the image.')
+ set('message',channel==='video'?'Current time step, pooled across features in tensor order. T marks a causal transformer block.':channel==='pose'?'The crop encoder follows hand localization. A pose activation cannot explain an earlier region choice.':channel==='tracking'?'Frame summary over both sides and competing regions. See the region table for side-specific evidence.':'')
+ $('message').className='sub'
+}
+function draw(){
+ if(!cur)return
+ const f=cur.frames[pos],m=cur.meta
+ set('count','Frame '+f.id+' · '+(pos+1)+' / '+cur.frames.length);set('who',group(m)+' / '+m.id+' / '+m.title)
+ $('seek').value=pos
+ let c=$('strip').getContext('2d'),w=1440/cur.frames.length
+ c.clearRect(0,0,1440,15)
+ cur.frames.forEach((a,i)=>{c.fillStyle=i===pos?'#122924':a.issues?'#e87141':a.original?'#5aab9a':'#ced3ca';c.fillRect(i*w,0,w-1,i===pos?15:10)})
+ $('flags').innerHTML=f.new.flags.length?f.new.flags.map(x=>'<span class=pill>'+x+'</span>').join(''):'<span class="pill clean">No candidate flag</span>'
+ set('notes',f.new.notes.join(' ')||'No scored hand or unmatched output.')
+ set('old','Original checkpoint · '+(f.original||'no flag'))
+ $('proposalbar').style.display=f.options?'flex':'none'
+ let keep=$('region').value
+ $('region').replaceChildren();opt('region','All available','all')
+ for(let a of f.options||[])opt('region',regionName(a[0]),a[0])
+ if(f.options?.some(a=>String(a[0])===keep))$('region').value=keep
+ photo();diagnosis(f)
+ $('lane').replaceChildren()
+ for(let a of cur.series)opt('lane',kinds[a.name],a.name)
+ if(!cur.series.some(s=>s.name===channel))channel=cur.series[0].name
+ $('lane').value=channel;layer()
+ history.replaceState(null,'','#'+m.id+'/'+f.id)
+}
+$('lane').onchange=()=>{channel=$('lane').value;unit=channel==='pose'?'S15':channel==='tracking'?'regions.time':'';read=0;layer()}
+$('call').onchange=()=>{read=+$('call').value;layer()}
+$('peak').onclick=()=>{if(!cur)return;let p=cur.frames[pos].peak;if(!p)return;[channel,unit]=p[0].split('/');$('lane').value=channel;layer();$('rack').querySelector('.active')?.scrollIntoView({block:'nearest'})}
+$('truth').onchange=$('pred').onchange=photo
+$('seek').oninput=()=>{pos=+$('seek').value;draw()}
+for(let k of ['line','strip'])$(k).onclick=e=>{if(!cur)return;pos=Math.min(cur.frames.length-1,Math.floor(e.offsetX/$(k).clientWidth*cur.frames.length));draw()}
+$('back').onclick=()=>step(-1);$('next').onclick=()=>step(1);$('jump').onclick=jump
+$('file').onchange=()=>open($('file').value)
+$('group').onchange=$('issue').onchange=$('search').oninput=()=>filter()
+document.addEventListener('keydown',e=>{if(!['INPUT','SELECT'].includes(e.target.tagName)){if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)}})
+const [first,frame]=decodeURIComponent(location.hash.slice(1)).split('/')
+filter(first||'753bc114',first?Number(frame):89)
+</script></html>
